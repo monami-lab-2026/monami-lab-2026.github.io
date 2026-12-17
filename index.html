@@ -13,10 +13,6 @@
       document.documentElement.classList.add('page-navigation');
       const savedLanguage = localStorage.getItem('site-language');
       document.documentElement.lang = savedLanguage || ((navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en');
-      const hash = window.location.hash;
-      if (!sessionStorage.getItem('monami-intro-seen') && (!hash || hash === '#about')) {
-        document.documentElement.classList.add('intro-active');
-      }
     } catch (_) {
       document.documentElement.dataset.theme = 'dark';
       document.documentElement.classList.add('page-navigation');
@@ -249,24 +245,50 @@
       margin: 0 0 112px; padding: clamp(12px, 2.5vw, 28px);
       border-radius: var(--radius-l); background: var(--surface);
     }
+    .about-overview-visual { padding: 0; overflow: hidden; background: #071a33; }
+    .about-overview-visual svg { display: block; width: 100%; height: auto; }
+    .ov-spin { transform-origin: 280px 255px; animation: ov-spin 20s linear infinite; }
+    .ov-pulse { animation: ov-pulse 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .ov-turb { transform-origin: 1500px 270px; animation: ov-spin 6s linear infinite; }
+    .ov-flow { animation: ov-dash 1.4s linear infinite; }
+        .ov-badge circle { fill: #00b4d8; }
+    .ov-badge text { fill: #071a33; font-size: 15px; font-weight: 700; }
+    .ov-lab text { fill: #fff; font-size: 21px; font-weight: 700; }
+    .ov-h { fill: #fff; font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+    .ov-p { fill: #9fb4c8; font-size: 17px; }
+    .ov-fb { fill: #8fdcf0; font-size: 18px; font-weight: 600; }
+    .ov-link { stroke: rgba(0, 180, 216, .55); stroke-width: 2.5; stroke-dasharray: 4 11; animation: ov-dash 1.6s linear infinite; }
+    .ov-faint { stroke: rgba(255, 255, 255, .22); stroke-width: 1.5; }
+    .ov-app { fill: rgba(0, 180, 216, .13); stroke: #00b4d8; stroke-width: 2; }
+    .ov-app-open { fill: rgba(255, 255, 255, .03); stroke: rgba(255, 255, 255, .4); stroke-dasharray: 6 8; }
+    .ov-ah { fill: #fff; font-size: 27px; font-weight: 700; letter-spacing: -.02em; }
+    .ov-ah-open { fill: #c3d3e2; font-size: 20px; font-weight: 600; }
+    .ov-ap { fill: #8fdcf0; font-size: 16px; }
+    .ov-ai { stroke: rgba(122, 162, 255, .75); }
+    .ov-ai-band { fill: rgba(122, 162, 255, .1); stroke: #7aa2ff; stroke-width: 2; stroke-dasharray: 8 8; }
+    .ov-aih { fill: #fff; font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
+    .ov-chips rect { fill: rgba(122, 162, 255, .18); stroke: #7aa2ff; stroke-width: 1.5; }
+    .ov-chips text { fill: #fff; font-size: 19px; font-weight: 600; }
+    @keyframes ov-spin { to { transform: rotate(360deg); } }
+    @keyframes ov-pulse { 50% { opacity: .55; transform: scale(1.18); } }
+    @keyframes ov-dash { to { stroke-dashoffset: -30; } }
+    @media (max-width: 700px) { .ov-h { font-size: 30px; } .ov-p { font-size: 20px; } .ov-lab text { font-size: 20px; } .ov-ah { font-size: 32px; } .ov-aih { font-size: 30px; } .ov-chips text { font-size: 22px; } .ov-ap { font-size: 20px; } .ov-fb { font-size: 22px; } }
+    @media (prefers-reduced-motion: reduce) { .ov-spin, .ov-pulse, .ov-turb, .ov-flow, .ov-link { animation: none; } }
     .about-overview-visual img { width: 100%; border-radius: var(--radius-m); }
     .about-overview-visual figcaption { margin-top: 14px; color: var(--muted); font-size: 14px; text-align: center; }
     html[data-theme="dark"] .about-overview-visual img { filter: brightness(.94); }
 
-    .research-vision { margin-bottom: 112px; }
+    .research-vision { margin-bottom: 88px; }
+    .research-topics-heading h2 { font-size: clamp(28px, 3vw, 38px); letter-spacing: -0.025em; }
+    .research-vision .about-overview-visual { margin: 44px 0 0; }
     .research-vision h2 { max-width: 20ch; font-size: clamp(28px, 3vw, 38px); font-weight: 700; letter-spacing: -0.025em; }
     .vision-intro { max-width: 58ch; margin-top: 16px; color: var(--muted); font-size: 18px; }
 
     .vision-flow {
       counter-reset: step; position: relative;
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0;
       margin-top: 56px;
     }
-    .vision-flow::before {
-      content: ""; position: absolute; left: 0; right: 0; top: 19px; height: 2px;
-      background: linear-gradient(90deg, var(--navy), var(--cyan));
-    }
-    html[data-theme="dark"] .vision-flow::before { background: linear-gradient(90deg, #2d5a8c, var(--cyan)); }
     .vision-flow article { position: relative; padding: 0 28px 0 0; }
     .vision-flow article > span {
       position: relative; display: grid; place-items: center;
@@ -274,11 +296,7 @@
       border: 2px solid var(--navy); border-radius: 50%;
       background: var(--paper); color: var(--navy); font-size: 14px; font-weight: 700;
     }
-    .vision-flow article:nth-child(2) > span { border-color: #0b5a85; color: #0b5a85; }
-    .vision-flow article:nth-child(3) > span { border-color: #0388b0; color: #0388b0; }
-    .vision-flow article:nth-child(4) > span { border-color: var(--cyan); background: var(--cyan); color: #fff; }
     html[data-theme="dark"] .vision-flow article > span { border-color: #4b7fb5; color: #9cc3ea; }
-    html[data-theme="dark"] .vision-flow article:nth-child(4) > span { border-color: var(--cyan); color: var(--navy-deep); }
     .vision-flow h3 { font-size: 20px; font-weight: 700; }
     .vision-flow p { margin-top: 10px; color: var(--muted); font-size: 16px; line-height: 1.65; }
     .vision-loop { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
@@ -292,7 +310,8 @@
     .news-item p { margin-top: 8px; color: var(--muted); font-size: 16px; }
 
     /* ------------------------------------------------------------------ research */
-    .research-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+    .research-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    @media (max-width: 1100px) { .research-grid { grid-template-columns: 1fr; gap: 20px; } }
 
     .research-card {
       position: relative; display: flex; flex-direction: column;
@@ -414,6 +433,24 @@
       color: #fff; font-size: 14px; font-weight: 600; text-decoration: none;
     }
     .featured-paper-meta a:hover { border-color: #fff; }
+
+    .featured-paper-summary { font-size: 14.5px; line-height: 1.7; }
+    .featured-paper-meta h4 { font-size: clamp(21px, 2vw, 27px); }
+    .featured-paper-anim { margin-top: 20px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,.12); background: linear-gradient(180deg, #0a2447, #06152b); }
+    .featured-paper-anim svg { display: block; width: 100%; height: auto; }
+    .featured-paper-meta .featured-paper-anim + a { margin-top: 20px; }
+        .featured-paper-anim { position: relative; aspect-ratio: 520 / 220; }
+    .publication-figure { position: relative; }
+    .pf-orig { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; opacity: 0; transition: opacity .4s ease; background: #fff; }
+    .pf-orig img, .pf-orig video { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .pf-sim { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; display: block; pointer-events: none; transition: opacity .4s ease; background: linear-gradient(180deg, #0a2447, #06152b); }
+    .publication-figure:hover .pf-orig, .featured-paper-anim:hover .pf-orig, .publication-figure:focus-within .pf-orig { opacity: 1; }
+    .publication-figure:hover .pf-sim, .featured-paper-anim:hover .pf-sim, .publication-figure:focus-within .pf-sim { opacity: 0; }
+    .pf-orig img, .pf-orig video { cursor: zoom-in; }
+    .pf-orig { z-index: 3; }
+    .publication-figure:not(:hover):not(:focus-within) .pf-orig, .featured-paper-anim:not(:hover) .pf-orig { pointer-events: none; }
+    .pf-hint { position: absolute; right: 6px; bottom: 6px; z-index: 4; padding: 2px 8px; border-radius: 999px; background: rgba(6, 21, 43, .72); color: #cfe8ff; font-size: 10px; font-weight: 600; letter-spacing: .02em; pointer-events: none; transition: opacity .3s; }
+    .publication-figure:hover .pf-hint, .featured-paper-anim:hover .pf-hint { opacity: 0; }
     .featured-publications-status { margin-top: 14px; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
 
     .publication-subheading { margin: 0 0 20px; font-size: 24px; font-weight: 700; }
@@ -493,7 +530,11 @@
 
     /* ------------------------------------------------------------------ join */
     .join-welcome { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 48px; align-items: center; margin-bottom: 72px; }
-    .join-intro { max-width: 40ch; color: var(--ink); font-size: clamp(21px, 2.2vw, 26px); font-weight: 500; line-height: 1.6; letter-spacing: -0.02em; }
+    .join-intro { max-width: 36ch; word-break: keep-all; text-wrap: balance; color: var(--ink); font-size: clamp(21px, 2.2vw, 26px); font-weight: 500; line-height: 1.6; letter-spacing: -0.02em; }
+    .join-block .join-value-lead { margin-top: 18px; color: var(--ink); font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
+    .join-value-card p + p { margin-top: 6px; }
+    .join-langs { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; padding: 0; list-style: none; }
+    .join-langs li { padding: 8px 18px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--paper, transparent); color: var(--ink); font-size: 15px; font-weight: 600; }
     .join-welcome-image { width: 220px; aspect-ratio: 1; object-fit: cover; border-radius: 50%; background: var(--surface); }
 
     .join-section h3, .join-block h3, .join-highlights h3 { font-size: 22px; font-weight: 700; }
@@ -589,7 +630,6 @@
       .about-overview-visual, .research-vision { margin-bottom: 72px; }
 
       .vision-flow { grid-template-columns: 1fr; gap: 28px; margin-top: 36px; }
-      .vision-flow::before { left: 19px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; background: linear-gradient(180deg, var(--navy), var(--cyan)); }
       .vision-flow article { display: grid; grid-template-columns: 40px 1fr; gap: 0 20px; padding: 0; }
       .vision-flow article > span { grid-row: span 2; margin: 0; }
       .vision-flow p { margin-top: 4px; }
@@ -756,56 +796,35 @@
     .member-email a:hover { color: var(--accent); border-color: currentColor; }
     .person-name-ko { margin-left: 10px; color: var(--muted); font-size: .5em; font-weight: 500; letter-spacing: 0; white-space: nowrap; }
     .person-name-ko span { margin-left: 4px; }
-    /* welcome intro */
-    .intro { display: none; }
-    html.intro-active { overflow: hidden; }
-    html.intro-active .intro {
-      position: fixed; inset: 0; z-index: 5000; display: grid; place-items: center; isolation: isolate;
-      padding: 32px 24px; overflow: hidden; color: var(--on-dark);
-      background: radial-gradient(110% 90% at 50% 40%, #10345f 0%, var(--navy) 45%, var(--navy-deep) 100%);
-      transition: opacity .8s ease, visibility .8s ease;
+    /* hero stats + recruit banner */
+    .hero-inner { min-height: min(660px, calc(100vh - var(--header-h) - 130px)); padding: 96px 0 48px; }
+    .hero-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); margin: 0; padding: 0; border-top: 1px solid rgba(255, 255, 255, .16); }
+    .hero-stats .stat { padding: 26px 24px 34px; border-left: 1px solid rgba(255, 255, 255, .12); }
+    .hero-stats .stat:first-child { padding-left: 0; border-left: 0; }
+    .stat-num { display: block; margin: 0; color: #fff; font-size: clamp(40px, 5vw, 68px); font-weight: 200; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .hero-stats .stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+    .stat-label small { display: block; margin-top: 3px; font-size: 12px; font-weight: 400; opacity: .65; }
+    .stat-label { display: block; margin-top: 10px; color: var(--on-dark-muted); font-size: 15px; font-weight: 500; }
+    @media (max-width: 720px) {
+      .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-stats .stat { padding: 20px 16px 22px; border-top: 1px solid rgba(255, 255, 255, .1); }
+      .hero-stats .stat:nth-child(odd) { padding-left: 0; border-left: 0; }
+      .hero-stats .stat:nth-child(-n+2) { border-top: 0; }
     }
-    html.intro-active .intro { background: #01193c; }
-    html.intro-active .intro::after {
-      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-      background: radial-gradient(55% 50% at 50% 48%, rgba(1, 20, 48, .82) 0%, rgba(1, 20, 48, .45) 60%, rgba(1, 20, 48, .12) 100%);
+    .recruit {
+      position: relative; isolation: isolate; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 40px;
+      margin-bottom: 56px; padding: 32px 40px; border-radius: var(--radius-l); color: var(--on-dark);
+      background: radial-gradient(90% 170% at 100% 0%, #14457a 0%, var(--navy) 55%, var(--navy-deep) 100%);
     }
-    .intro .particle-field { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; opacity: 0; transition: opacity 1.6s ease; }
-    .intro-gate { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
-    .intro.is-scattering .particle-field { opacity: 1; }
-    .intro-gate { opacity: .42; }
-    .intro.is-leaving { opacity: 0; visibility: hidden; }
-    .intro-content { display: flex; flex-direction: column; align-items: center; text-align: center; }
-    .intro-welcome { margin-bottom: 34px; color: var(--cyan); font-size: clamp(15px, 1.6vw, 19px); font-weight: 600; letter-spacing: .32em; text-transform: uppercase; }
-    .intro .hero-place { justify-content: center; margin-bottom: 26px; }
-    .intro-wordmark { }
-    .intro-wordmark .lab { text-align: center; }
-    .intro .hero-acronym { max-width: none; margin-top: 28px; }
-    .intro-welcome { animation: intro-in 1s .2s cubic-bezier(.2, .7, .2, 1) both; }
-    .intro .hero-place { animation: intro-in 1s .35s cubic-bezier(.2, .7, .2, 1) both; }
-    .intro-wordmark { animation: intro-in 1.2s .5s cubic-bezier(.2, .7, .2, 1) both; }
-    .intro .hero-acronym { animation: intro-in 1s .7s cubic-bezier(.2, .7, .2, 1) both; }
-    .intro-count { position: absolute; left: 50%; bottom: 34px; width: 64px; height: 64px; transform: translateX(-50%); }
-    .intro-count svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-    .intro-ring-track { fill: none; stroke: rgba(255, 255, 255, .14); stroke-width: 3; }
-    .intro-ring-progress { fill: none; stroke: var(--cyan); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1s linear; }
-    .intro-count-number { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 24px; font-weight: 300; font-variant-numeric: tabular-nums; }
-    .intro-skip {
-      position: absolute; right: 28px; bottom: 26px; padding: 9px 18px;
-      border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px; background: rgba(7, 26, 51, .4);
-      color: var(--on-dark); font: 600 14px var(--font); cursor: pointer;
-    }
-    .intro-skip:hover { border-color: #fff; color: #fff; }
-    html.intro-active .hero-inner > * { animation-play-state: paused; }
-    @keyframes intro-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-    @media (max-width: 640px) {
-      .intro-welcome { letter-spacing: .2em; }
-      .intro .hero-place span + span { padding-left: 18px; border-left: 1px solid rgba(255, 255, 255, .22); }
-      .intro-skip { top: 18px; bottom: auto; right: 16px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .intro-welcome, .intro .hero-place, .intro-wordmark, .intro .hero-acronym { animation: none; }
-    }
+    .recruit-kicker { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; color: var(--cyan); font-size: 14px; font-weight: 700; }
+    .recruit-kicker::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 0 rgba(0, 180, 216, .6); animation: recruit-pulse 2s infinite; }
+    .recruit h3 { margin: 0; color: #fff; font-size: clamp(22px, 2.6vw, 32px); font-weight: 700; line-height: 1.3; letter-spacing: -.025em; }
+    .recruit p:not(.recruit-kicker) { max-width: 56ch; margin: 10px 0 0; color: var(--on-dark-muted); font-size: 16px; }
+    .recruit .button { flex: none; background: var(--cyan); border-color: var(--cyan); color: var(--navy-deep); }
+    .recruit .button:hover { background: #45d4ef; border-color: #45d4ef; }
+    @keyframes recruit-pulse { 70% { box-shadow: 0 0 0 10px rgba(0, 180, 216, 0); } 100% { box-shadow: 0 0 0 0 rgba(0, 180, 216, 0); } }
+    @media (max-width: 640px) { .recruit { padding: 26px 22px; } }
+    @media (prefers-reduced-motion: reduce) { .recruit-kicker::before { animation: none; } }
     .hero-gloss { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; padding-left: .2em; }
     .hero-gloss p { margin: 0; color: var(--on-dark); font-size: 16.5px; line-height: 1.55; }
     .hero-gloss em { font-style: normal; color: #fff; font-weight: 600; }
@@ -907,6 +926,28 @@
     .member-interest span { color: var(--accent); font-weight: 600; margin-right: 6px; }
     .member-interest em { font-style: italic; }
     .member-chick { font-style: normal; margin-left: 2px; }
+
+    .lecture-course-icon { position: relative; flex: 0 0 auto; display: grid; place-items: center; width: 60px; height: 60px; margin-right: 6px; border-radius: 18px; border: 1px solid var(--line-strong); }
+    .lecture-course-icon svg { width: 40px; height: 40px; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+    .lecture-course-icon em { position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%); padding: 2px 9px; border-radius: 999px; font-style: normal; font-size: 11.5px; font-weight: 700; letter-spacing: .02em; white-space: nowrap; color: #04202e; }
+    .lecture-course-icon.is-major { background: linear-gradient(145deg, color-mix(in srgb, var(--cyan) 22%, transparent), color-mix(in srgb, var(--cyan) 6%, transparent)); }
+    .lecture-course-icon.is-major svg { stroke: var(--accent); }
+    .lecture-course-icon.is-major .nuc { fill: var(--accent); stroke: none; }
+    .lecture-course-icon.is-major .el { fill: #ffb347; stroke: none; transform-box: view-box; transform-origin: 24px 24px; animation: lc-orbit 5s linear infinite; }
+    .lecture-course-icon.is-major .e2 { animation-duration: 6.5s; animation-delay: -2s; }
+    .lecture-course-icon.is-major .e3 { animation-duration: 8s; animation-delay: -4s; }
+    .lecture-course-icon.is-major em { background: var(--cyan); }
+    .lecture-course-icon.is-general { background: linear-gradient(145deg, rgba(255,179,71,.26), rgba(255,179,71,.06)); }
+    .lecture-course-icon.is-general svg { stroke: #f2a431; }
+    .lecture-course-icon.is-general .bulb { fill: rgba(255,214,120,.35); animation: lc-glow 2.4s ease-in-out infinite; }
+    .lecture-course-icon.is-general .spk { stroke: #ffd166; animation: lc-twinkle 2s ease-in-out infinite; }
+    .lecture-course-icon.is-general .s2 { animation-delay: -1s; }
+    .lecture-course-icon.is-general em { background: #ffb347; }
+    @keyframes lc-orbit { to { transform: rotate(360deg); } }
+    @keyframes lc-glow { 50% { fill: rgba(255,214,120,.7); } }
+    @keyframes lc-twinkle { 50% { opacity: .25; } }
+    @media (prefers-reduced-motion: reduce) { .lecture-course-icon * { animation: none !important; } }
+    @media (max-width: 640px) { .lecture-course-icon { margin-bottom: 8px; } }
     .lecture-course-actions { display: contents; }
     .lecture-course { flex-wrap: wrap; }
     .lecture-course-names { flex: 1 1 320px; }
@@ -949,21 +990,6 @@
 </head>
 
 <body>
-  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Welcome to MONAMI Lab">
-    <canvas class="particle-field" data-fade="none" aria-hidden="true"></canvas>
-    <canvas class="intro-gate" aria-hidden="true"></canvas>
-    <div class="intro-content">
-      <p class="intro-welcome">Welcome to MONAMI LAB</p>
-      <p class="hero-place"><span data-ko="전북대학교">Jeonbuk National University</span><span data-ko="2026년 설립">Since 2026</span></p>
-      <p class="hero-wordmark intro-wordmark" aria-hidden="true">MONAMI<span class="lab">LAB</span></p>
-      <p class="hero-acronym"><span class="acronym-letter">M</span>ultiphysics f<span class="acronym-letter">O</span>r <span class="acronym-letter">N</span>uclear <span class="acronym-letter">A</span>nalysis, <span class="acronym-letter">M</span>odeling and <span class="acronym-letter">I</span>nnovation</p>
-    </div>
-    <div class="intro-count" aria-live="polite">
-      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" class="intro-ring-track"/><circle cx="60" cy="60" r="54" class="intro-ring-progress" pathLength="1"/></svg>
-      <span class="intro-count-number">5</span>
-    </div>
-    <button class="intro-skip" type="button" data-ko="건너뛰기">Skip intro</button>
-  </div>
   <a class="skip-link" href="#main-content" data-ko="본문으로 건너뛰기">Skip to main content</a>
 
   <header class="site-header">
@@ -1013,7 +1039,7 @@
   <main id="main-content">
     <section class="hero" id="about">
       <div class="hero-band">
-        <canvas class="particle-field" aria-hidden="true"></canvas>
+        <canvas class="particle-field" data-gate="figure/intro/jbnu-gate.jpg" aria-hidden="true"></canvas>
         <div class="container hero-inner">
           <p class="hero-place"><span data-ko="전북대학교">Jeonbuk National University</span><span data-ko="2026년 설립">Since 2026</span></p>
           <div class="hero-gloss">
@@ -1023,11 +1049,19 @@
           <h1 class="hero-wordmark">MONAMI<span class="lab">LAB</span></h1>
           <p class="hero-acronym"><span class="acronym-letter">M</span>ultiphysics f<span class="acronym-letter">O</span>r <span class="acronym-letter">N</span>uclear <span class="acronym-letter">A</span>nalysis, <span class="acronym-letter">M</span>odeling and <span class="acronym-letter">I</span>nnovation</p>
           <h2 class="hero-statement" data-ko="계산과학으로 원자력 에너지의 미래를 열어갑니다.">We pursue the future of nuclear energy through computational science.</h2>
-          <p class="hero-summary" data-ko="기초 물리 모델링부터 고정밀 해석까지, 다양한 규모와 분야에 걸쳐 원자력 시스템을 탐구합니다.">From fundamental physical modeling to high-fidelity analysis, we explore nuclear systems across a broad spectrum of scales and disciplines.</p>
+          <p class="hero-summary" data-ko="입자 기반 전산유체해석, 원자력 다물리 연계해석, 차세대 원전 시스템 해석을 연구합니다.">We work on particle-based CFD, nuclear multiphysics coupling, and advanced reactor system analysis.</p>
           <div class="hero-actions">
             <a class="button" href="#research" data-ko="연구 둘러보기">Explore our research</a>
             <a class="button secondary" href="#join" data-ko="MONAMI와 함께하기">Join MONAMI</a>
           </div>
+        </div>
+        <div class="container">
+          <dl class="hero-stats">
+            <div class="stat"><dt class="stat-label" data-ko="저널 논문">Journal papers</dt><dd class="stat-num" data-count="#journal-list > .publication-item" data-to="18">18</dd></div>
+            <div class="stat"><dt class="stat-label" data-ko="피인용 수&lt;small&gt;Google Scholar 기준&lt;/small&gt;">Citations<small>per Google Scholar</small></dt><dd class="stat-num" data-json="citations" data-to="0">0</dd></div>
+            <div class="stat"><dt class="stat-label" data-ko="구성원">Members</dt><dd class="stat-num" data-count=".member-card" data-plus="1" data-to="4">4</dd></div>
+            <div class="stat"><dt class="stat-label" data-ko="개설 강의">Courses</dt><dd class="stat-num" data-count=".lecture-course" data-to="2">2</dd></div>
+          </dl>
         </div>
         <p class="hero-caption" data-ko="SPH 해석기가 유체를 보는 방식으로 그린 실시간 입자 장입니다. 커서를 움직여 보세요.">A live particle field, drawn the way our SPH solvers see fluid. Move your cursor through it.</p>
       </div>
@@ -1039,29 +1073,19 @@
             <h2 data-ko="더 안전하고 지능적인 원자력 시스템을 위한 계산과학.">Computational science for safer, smarter nuclear systems.</h2>
           </div>
           <div class="mission-copy" lang="en">
-            <p data-ko="MONAMI 연구실은 차세대 원자력 시스템 해석을 위한 계산과학과 시뮬레이션 기술을 연구합니다. 원자력 열수력을 중심으로 계통 수준의 모델링과 정밀한 고정밀 수치해석을 연계하고, 복잡한 유동과 다물리 현상을 위한 입자 기반 해석 기법과 GPU 병렬계산 기술을 개발합니다.">MONAMI Lab studies computational science and simulation technologies for the analysis of advanced nuclear systems. With a focus on nuclear thermal hydraulics, we connect system-level modeling with detailed high-fidelity numerical analysis and develop particle-based methods and GPU-parallel computing technologies for complex flow and multiphysics phenomena.</p>
-            <p data-ko="이러한 역량은 정상 운전, 과도 상태, 중대사고 조건에서 차세대 원자로의 거동 예측과 안전성 평가를 뒷받침합니다. 장기적으로는 원자로 물리와 구조역학을 아우르는 다물리·다중스케일 해석으로 연구를 넓혀, 물리 기반 시뮬레이션과 데이터를 결합한 원자력 디지털트윈의 계산 기반을 구축하고자 합니다.">These capabilities support the prediction and safety assessment of advanced reactors under normal operation, transients, and severe accidents. In the long term, we aim to extend our work toward multiphysics and multiscale analysis involving reactor physics and structural mechanics, establishing a computational foundation for nuclear digital twins that combine physics-based simulation with data.</p>
+            <p data-ko="MONAMI 연구실은 차세대 원자력 시스템 해석을 위한 계산과학과 시뮬레이션 기술을 연구합니다. 차세대 원자력 시스템에 적용할 수 있는 다물리 해석 기술과 통합 시스템 해석을 추구합니다.">MONAMI Lab studies computational science and simulation technologies for analyzing advanced nuclear systems. We pursue multiphysics analysis and integrated system analysis that can be applied to next-generation nuclear systems.</p>
+            <p data-ko="직접 코드를 개발하는 일부터 기존 코드를 활용하고 서로 연계하는 일까지, 문제에 맞는 방법을 찾아 창의적으로 연구합니다.">From developing our own codes to using and coupling existing ones, we take a creative approach to finding the right method for each problem.</p>
           </div>
         </div>
 
-        <figure class="about-overview-visual">
-          <img src="figure/about-research-overview.svg" alt="MONAMI Lab research across scales: plant system dynamics, coupled core analysis, particle-resolved local physics, and data-informed digital twins, with predictions feeding back into system models">
-        </figure>
-
-        <section class="research-vision" aria-labelledby="research-vision-title">
-          <p class="section-kicker" data-ko="연구 비전">Research vision</p>
-          <div lang="en">
-            <h2 id="research-vision-title" data-ko="물리, 계산, 예측을 하나로 잇습니다.">Connecting physics, computation, and prediction.</h2>
-            <p class="vision-intro" data-ko="물리 모델에서 고정밀 시뮬레이션, 통합 해석, 원자력 디지털트윈으로 이어지는 신뢰할 수 있는 계산 경로를 구축합니다.">We build reliable computational pathways from physical models to high-fidelity simulation, integrated analysis, and nuclear digital twins.</p>
-            <div class="vision-flow">
-              <article><span>01</span><h3 data-ko="물리 모델링">Physical Modeling</h3><p data-ko="원자로 계통과 구성요소를 지배하는 물리를 모델로 표현합니다.">Represent the governing physics of reactor systems and their components.</p></article>
-              <article><span>02</span><h3 data-ko="고정밀 계산">High-Fidelity Computing</h3><p data-ko="입자 기반 해석과 GPU 병렬화로 복잡한 국소 현상을 정밀하게 해석합니다.">Resolve complex local phenomena using particle methods and GPU parallelization.</p></article>
-              <article><span>03</span><h3 data-ko="다물리 연계">Multiphysics Integration</h3><p data-ko="해석기, 물리 스케일, 피드백을 연결해 원자로 거동을 통합적으로 분석합니다.">Connect solvers, physical scales, and feedback across reactor behavior.</p></article>
-              <article><span>04</span><h3 data-ko="디지털트윈">Digital Twin</h3><p data-ko="물리 기반 시뮬레이션과 데이터를 결합해 빠르고 예측적인 해석을 구현합니다.">Combine physics-based simulation and data for fast, predictive analysis.</p></article>
-            </div>
-            <p class="vision-loop" data-ko="각 단계는 다음 단계로 이어지고, 향상된 예측은 다시 더 나은 물리 모델로 돌아옵니다.">Each level informs the next—and improved predictions feed back into better physical models.</p>
+        <aside class="recruit" aria-labelledby="recruit-title">
+          <div>
+            <p class="recruit-kicker" data-ko="지금 모집 중">Now recruiting</p>
+            <h3 id="recruit-title" data-ko="학부연구생, 석·박사과정생을 모집합니다.">We are recruiting undergraduate researchers and graduate students.</h3>
+            <p data-ko="원자력 열수력, 다물리 해석, 입자 기반 수치해석, GPU 병렬계산, 디지털트윈에 관심 있는 학생을 기다립니다.">If nuclear thermal hydraulics, multiphysics analysis, particle methods, GPU computing, or digital twins interest you, come join us.</p>
           </div>
-        </section>
+          <a class="button" href="#join" data-ko="지원 안내 보기">See how to join</a>
+        </aside>
 
         <div class="about-news">
           <div class="news-heading">
@@ -1092,62 +1116,151 @@
 
     <section class="soft" id="research">
       <div class="container">
-        <div class="section-heading">
+        <section class="research-vision" aria-labelledby="research-vision-title">
+          <p class="section-kicker" data-ko="연구 비전">Research vision</p>
+          <div lang="en">
+            <h2 id="research-vision-title" data-ko="세 가지 연구를 엮어, 원자력의 새로운 응용을 엽니다.">Weaving three research topics into new applications for nuclear energy.</h2>
+            <p class="vision-intro" data-ko="입자 기반 전산유체해석, 다물리 연계해석, 차세대 시스템 해석을 각자 깊게 쌓고, 이를 엮어 중대사고 해석과 차세대 원자로 다물리 해석으로 나아갑니다. 앞으로는 AI를 더해 더 넓은 문제로 확장합니다.">We build depth in particle-based CFD, multiphysics coupled analysis, and advanced system analysis, then combine them for severe accident analysis and advanced reactor multiphysics analysis. Next, we add AI to reach a wider range of problems.</p>
+            <figure class="about-overview-visual">
+          <svg viewBox="0 0 1600 856" role="img" aria-labelledby="ov-title" xmlns="http://www.w3.org/2000/svg">
+<title id="ov-title">MONAMI Lab research map: three separate research topics combine into applications such as severe accident analysis and advanced reactor multiphysics analysis.</title>
+<defs>
+  <radialGradient id="ov-bg" cx="50%" cy="30%" r="85%"><stop offset="0" stop-color="#12386a"/><stop offset=".55" stop-color="#0b2545"/><stop offset="1" stop-color="#071a33"/></radialGradient>
+  <linearGradient id="ov-core" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd678"/><stop offset="1" stop-color="#ff6a2b"/></linearGradient>
+  <filter id="ov-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+  <path id="ov-tri" d="M800,205 L738,310 L862,310 Z"/>
+  <path id="ov-loop" d="M1290,200 H1410 V330 V360 H1290"/>
+</defs>
+<rect width="1600" height="856" fill="url(#ov-bg)"/>
+<g fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.14)">
+  <rect x="60" y="36" width="440" height="300" rx="22"/><rect x="580" y="36" width="440" height="300" rx="22"/><rect x="1100" y="36" width="440" height="300" rx="22"/>
+</g>
+
+<!-- topic 1: particles -->
+<g transform="translate(78.4 1.4) scale(.72)"><g class="ov-spin" style="animation-duration:9s;animation-direction:normal"><circle cx="303.7" cy="256.9" r="1.8" fill="rgb(255,138,61)"/><circle cx="297.9" cy="269.7" r="2.6" fill="rgb(255,138,61)"/><circle cx="292.0" cy="274.6" r="1.8" fill="rgb(255,165,82)"/><circle cx="282.7" cy="282.0" r="1.8" fill="rgb(255,138,61)"/><circle cx="263.3" cy="279.4" r="1.8" fill="rgb(255,138,61)"/><circle cx="257.6" cy="269.7" r="1.8" fill="rgb(255,138,61)"/><circle cx="256.5" cy="257.4" r="2.6" fill="rgb(255,164,81)"/><circle cx="255.2" cy="248.1" r="1.8" fill="rgb(255,138,61)"/><circle cx="258.9" cy="235.3" r="1.8" fill="rgb(243,218,143)"/><circle cx="274.9" cy="232.8" r="1.8" fill="rgb(224,225,181)"/><circle cx="286.9" cy="227.5" r="2.2" fill="rgb(255,138,61)"/><circle cx="298.7" cy="234.9" r="1.8" fill="rgb(255,203,112)"/><circle cx="303.8" cy="247.4" r="2.6" fill="rgb(255,138,61)"/></g><g class="ov-spin" style="animation-duration:13s;animation-direction:reverse"><circle cx="333.7" cy="261.7" r="2.6" fill="rgb(199,235,230)"/><circle cx="324.0" cy="281.6" r="2.2" fill="rgb(194,236,239)"/><circle cx="324.9" cy="288.2" r="2.6" fill="rgb(133,221,238)"/><circle cx="314.5" cy="300.0" r="2.2" fill="rgb(250,216,130)"/><circle cx="295.4" cy="307.0" r="2.2" fill="rgb(206,232,216)"/><circle cx="282.9" cy="306.0" r="2.6" fill="rgb(171,232,245)"/><circle cx="260.7" cy="301.9" r="2.6" fill="rgb(237,221,156)"/><circle cx="244.0" cy="300.7" r="2.6" fill="rgb(199,235,231)"/><circle cx="233.9" cy="290.2" r="2.2" fill="rgb(130,220,238)"/><circle cx="226.3" cy="275.2" r="1.8" fill="rgb(206,232,217)"/><circle cx="228.5" cy="252.8" r="2.2" fill="rgb(167,231,244)"/><circle cx="228.0" cy="234.3" r="2.2" fill="rgb(154,227,242)"/><circle cx="229.5" cy="221.5" r="2.6" fill="rgb(255,214,121)"/><circle cx="242.4" cy="214.9" r="2.2" fill="rgb(185,237,247)"/><circle cx="265.5" cy="205.3" r="1.8" fill="rgb(155,227,242)"/><circle cx="277.0" cy="204.9" r="1.8" fill="rgb(255,211,118)"/><circle cx="287.0" cy="205.4" r="2.2" fill="rgb(195,236,239)"/><circle cx="307.0" cy="208.5" r="2.6" fill="rgb(147,225,241)"/><circle cx="325.7" cy="219.5" r="2.2" fill="rgb(243,219,144)"/><circle cx="335.3" cy="233.3" r="2.6" fill="rgb(255,197,107)"/><circle cx="333.7" cy="244.1" r="2.6" fill="rgb(144,224,240)"/></g><g class="ov-spin" style="animation-duration:17s;animation-direction:normal"><circle cx="359.9" cy="263.0" r="2.2" fill="rgb(196,236,236)"/><circle cx="359.4" cy="275.9" r="1.8" fill="rgb(45,194,224)"/><circle cx="350.9" cy="300.9" r="2.6" fill="rgb(191,238,247)"/><circle cx="350.1" cy="309.0" r="1.8" fill="rgb(136,222,239)"/><circle cx="326.4" cy="331.5" r="2.2" fill="rgb(134,221,239)"/><circle cx="318.9" cy="334.1" r="2.2" fill="rgb(197,235,234)"/><circle cx="292.3" cy="335.8" r="2.6" fill="rgb(60,198,226)"/><circle cx="277.4" cy="336.1" r="1.8" fill="rgb(171,232,245)"/><circle cx="256.9" cy="332.1" r="2.2" fill="rgb(191,238,246)"/><circle cx="245.9" cy="332.3" r="2.6" fill="rgb(41,192,223)"/><circle cx="226.7" cy="322.2" r="2.2" fill="rgb(51,196,225)"/><circle cx="208.1" cy="307.3" r="1.8" fill="rgb(94,209,232)"/><circle cx="199.8" cy="289.7" r="1.8" fill="rgb(90,207,231)"/><circle cx="193.8" cy="269.9" r="1.8" fill="rgb(160,229,243)"/><circle cx="192.6" cy="246.8" r="1.8" fill="rgb(157,228,242)"/><circle cx="197.1" cy="241.8" r="1.8" fill="rgb(155,227,242)"/><circle cx="207.5" cy="213.2" r="2.6" fill="rgb(68,201,227)"/><circle cx="220.8" cy="196.3" r="2.2" fill="rgb(189,238,248)"/><circle cx="235.3" cy="185.8" r="1.8" fill="rgb(72,202,228)"/><circle cx="242.2" cy="182.2" r="2.6" fill="rgb(115,215,235)"/><circle cx="265.9" cy="172.4" r="2.6" fill="rgb(143,224,240)"/><circle cx="267.9" cy="169.9" r="2.6" fill="rgb(184,236,247)"/><circle cx="300.0" cy="173.7" r="2.6" fill="rgb(65,200,227)"/><circle cx="310.4" cy="172.8" r="2.2" fill="rgb(194,236,240)"/><circle cx="329.3" cy="183.4" r="1.8" fill="rgb(50,195,224)"/><circle cx="334.0" cy="196.6" r="2.2" fill="rgb(61,199,226)"/><circle cx="351.9" cy="220.4" r="2.2" fill="rgb(171,232,245)"/><circle cx="359.2" cy="233.2" r="1.8" fill="rgb(126,218,237)"/><circle cx="365.6" cy="236.6" r="1.8" fill="rgb(154,227,242)"/></g><g class="ov-spin" style="animation-duration:22s;animation-direction:reverse"><circle cx="396.2" cy="270.4" r="1.8" fill="rgb(16,185,219)"/><circle cx="380.9" cy="294.9" r="2.2" fill="rgb(2,174,212)"/><circle cx="382.9" cy="306.6" r="2.6" fill="rgb(0,180,216)"/><circle cx="367.9" cy="317.0" r="2.2" fill="rgb(94,209,232)"/><circle cx="350.5" cy="344.5" r="2.6" fill="rgb(78,204,229)"/><circle cx="347.7" cy="350.5" r="2.6" fill="rgb(27,188,221)"/><circle cx="335.1" cy="352.6" r="1.8" fill="rgb(88,207,231)"/><circle cx="306.3" cy="367.3" r="1.8" fill="rgb(4,168,207)"/><circle cx="290.8" cy="369.2" r="2.2" fill="rgb(36,191,222)"/><circle cx="265.6" cy="366.4" r="1.8" fill="rgb(24,187,220)"/><circle cx="243.6" cy="355.3" r="1.8" fill="rgb(3,170,209)"/><circle cx="227.2" cy="353.9" r="1.8" fill="rgb(37,191,222)"/><circle cx="218.1" cy="349.9" r="2.6" fill="rgb(28,189,221)"/><circle cx="210.7" cy="339.5" r="2.2" fill="rgb(28,189,221)"/><circle cx="192.4" cy="319.8" r="2.2" fill="rgb(31,189,221)"/><circle cx="170.9" cy="296.5" r="2.2" fill="rgb(3,171,209)"/><circle cx="180.6" cy="295.9" r="1.8" fill="rgb(18,185,219)"/><circle cx="169.3" cy="264.6" r="2.2" fill="rgb(2,172,210)"/><circle cx="164.0" cy="242.1" r="2.6" fill="rgb(4,168,207)"/><circle cx="172.9" cy="228.1" r="1.8" fill="rgb(2,175,212)"/><circle cx="184.5" cy="203.2" r="2.2" fill="rgb(101,211,233)"/><circle cx="193.8" cy="190.0" r="1.8" fill="rgb(54,197,225)"/><circle cx="190.5" cy="189.1" r="2.2" fill="rgb(30,189,221)"/><circle cx="208.8" cy="170.7" r="2.2" fill="rgb(5,164,204)"/><circle cx="213.5" cy="164.1" r="1.8" fill="rgb(17,185,219)"/><circle cx="239.3" cy="150.4" r="1.8" fill="rgb(1,177,214)"/><circle cx="248.9" cy="142.2" r="1.8" fill="rgb(2,173,211)"/><circle cx="268.4" cy="146.4" r="1.8" fill="rgb(93,208,232)"/><circle cx="291.8" cy="148.1" r="2.6" fill="rgb(14,184,218)"/><circle cx="324.2" cy="155.2" r="2.6" fill="rgb(4,167,207)"/><circle cx="337.3" cy="156.0" r="1.8" fill="rgb(5,163,204)"/><circle cx="353.9" cy="176.0" r="2.2" fill="rgb(92,208,231)"/><circle cx="372.8" cy="189.5" r="1.8" fill="rgb(76,203,229)"/><circle cx="373.9" cy="200.3" r="1.8" fill="rgb(1,175,213)"/><circle cx="381.6" cy="212.5" r="2.2" fill="rgb(36,191,222)"/><circle cx="384.7" cy="235.5" r="1.8" fill="rgb(61,199,226)"/><circle cx="388.9" cy="262.9" r="2.2" fill="rgb(3,170,208)"/></g><g class="ov-spin" style="animation-duration:28s;animation-direction:normal"><circle cx="418.6" cy="277.0" r="2.2" fill="rgb(14,134,181)"/><circle cx="411.3" cy="291.0" r="1.8" fill="rgb(11,143,189)"/><circle cx="395.7" cy="323.5" r="2.6" fill="rgb(17,121,172)"/><circle cx="395.0" cy="328.1" r="2.2" fill="rgb(8,152,195)"/><circle cx="398.9" cy="335.9" r="2.2" fill="rgb(9,149,193)"/><circle cx="375.4" cy="363.7" r="2.2" fill="rgb(13,184,218)"/><circle cx="355.2" cy="379.9" r="2.6" fill="rgb(11,143,188)"/><circle cx="331.5" cy="380.5" r="1.8" fill="rgb(16,185,219)"/><circle cx="309.2" cy="386.0" r="2.2" fill="rgb(5,162,203)"/><circle cx="303.8" cy="387.5" r="2.2" fill="rgb(4,165,205)"/><circle cx="269.4" cy="396.6" r="1.8" fill="rgb(12,139,185)"/><circle cx="256.8" cy="387.5" r="2.2" fill="rgb(14,132,180)"/><circle cx="245.5" cy="387.7" r="2.6" fill="rgb(12,184,218)"/><circle cx="231.8" cy="380.5" r="1.8" fill="rgb(0,180,216)"/><circle cx="213.7" cy="371.5" r="2.2" fill="rgb(10,146,190)"/><circle cx="195.2" cy="368.7" r="1.8" fill="rgb(13,136,184)"/><circle cx="183.4" cy="361.5" r="2.6" fill="rgb(15,129,178)"/><circle cx="177.6" cy="341.9" r="1.8" fill="rgb(12,140,186)"/><circle cx="156.0" cy="331.1" r="1.8" fill="rgb(1,178,214)"/><circle cx="142.3" cy="292.2" r="2.2" fill="rgb(0,179,216)"/><circle cx="138.0" cy="268.5" r="2.2" fill="rgb(8,153,196)"/><circle cx="138.4" cy="249.6" r="2.6" fill="rgb(17,123,173)"/><circle cx="142.0" cy="223.7" r="2.6" fill="rgb(3,169,208)"/><circle cx="141.9" cy="230.2" r="1.8" fill="rgb(8,154,197)"/><circle cx="155.7" cy="188.4" r="2.6" fill="rgb(1,180,216)"/><circle cx="168.7" cy="167.3" r="1.8" fill="rgb(16,125,175)"/><circle cx="166.2" cy="176.4" r="2.2" fill="rgb(16,127,176)"/><circle cx="187.0" cy="148.3" r="2.6" fill="rgb(5,162,203)"/><circle cx="196.7" cy="146.0" r="1.8" fill="rgb(9,151,194)"/><circle cx="227.5" cy="125.2" r="2.6" fill="rgb(7,156,198)"/><circle cx="238.2" cy="118.3" r="1.8" fill="rgb(8,152,195)"/><circle cx="269.9" cy="118.6" r="1.8" fill="rgb(3,171,209)"/><circle cx="286.1" cy="109.4" r="2.2" fill="rgb(8,153,196)"/><circle cx="282.8" cy="110.1" r="1.8" fill="rgb(12,139,186)"/><circle cx="321.5" cy="119.5" r="1.8" fill="rgb(16,125,175)"/><circle cx="331.1" cy="122.7" r="2.6" fill="rgb(4,167,206)"/><circle cx="352.4" cy="142.1" r="2.2" fill="rgb(17,124,174)"/><circle cx="378.3" cy="162.2" r="2.2" fill="rgb(13,134,182)"/><circle cx="379.3" cy="156.0" r="2.2" fill="rgb(8,151,195)"/><circle cx="406.5" cy="182.2" r="2.2" fill="rgb(7,157,199)"/><circle cx="417.6" cy="208.4" r="2.2" fill="rgb(17,121,172)"/><circle cx="408.5" cy="199.3" r="2.2" fill="rgb(17,185,219)"/><circle cx="422.4" cy="227.8" r="1.8" fill="rgb(7,182,217)"/><circle cx="415.7" cy="255.3" r="2.2" fill="rgb(7,155,198)"/></g><g class="ov-spin" style="animation-duration:36s;animation-direction:reverse"><circle cx="449.7" cy="260.6" r="1.8" fill="rgb(19,116,169)"/><circle cx="435.7" cy="302.6" r="2.2" fill="rgb(11,143,188)"/><circle cx="432.6" cy="309.0" r="2.6" fill="rgb(10,146,191)"/><circle cx="425.5" cy="329.9" r="2.2" fill="rgb(26,91,150)"/><circle cx="415.3" cy="343.1" r="2.2" fill="rgb(22,104,160)"/><circle cx="399.5" cy="376.0" r="1.8" fill="rgb(26,90,149)"/><circle cx="385.7" cy="389.2" r="2.2" fill="rgb(23,101,157)"/><circle cx="387.2" cy="380.0" r="1.8" fill="rgb(11,141,187)"/><circle cx="361.2" cy="398.8" r="1.8" fill="rgb(23,100,157)"/><circle cx="344.5" cy="402.1" r="2.6" fill="rgb(16,127,176)"/><circle cx="300.9" cy="416.6" r="2.6" fill="rgb(24,100,156)"/><circle cx="307.4" cy="422.0" r="2.2" fill="rgb(13,135,183)"/><circle cx="263.0" cy="423.9" r="2.6" fill="rgb(16,125,175)"/><circle cx="256.9" cy="422.0" r="2.6" fill="rgb(28,85,145)"/><circle cx="242.9" cy="418.2" r="2.2" fill="rgb(26,91,150)"/><circle cx="219.3" cy="414.8" r="1.8" fill="rgb(18,119,171)"/><circle cx="204.1" cy="400.5" r="2.6" fill="rgb(23,102,158)"/><circle cx="176.0" cy="386.8" r="1.8" fill="rgb(21,109,163)"/><circle cx="175.3" cy="384.7" r="1.8" fill="rgb(21,109,163)"/><circle cx="155.4" cy="356.8" r="2.2" fill="rgb(19,116,168)"/><circle cx="142.3" cy="346.7" r="2.2" fill="rgb(22,104,160)"/><circle cx="133.6" cy="334.5" r="1.8" fill="rgb(24,98,155)"/><circle cx="131.5" cy="317.4" r="2.2" fill="rgb(24,98,155)"/><circle cx="119.7" cy="280.9" r="2.2" fill="rgb(28,83,144)"/><circle cx="112.8" cy="279.6" r="2.2" fill="rgb(25,96,153)"/><circle cx="119.4" cy="260.8" r="2.2" fill="rgb(23,101,157)"/><circle cx="114.0" cy="249.8" r="1.8" fill="rgb(16,125,175)"/><circle cx="111.0" cy="230.5" r="2.6" fill="rgb(21,108,162)"/><circle cx="119.1" cy="195.7" r="1.8" fill="rgb(12,139,186)"/><circle cx="127.6" cy="191.6" r="2.2" fill="rgb(14,134,182)"/><circle cx="155.9" cy="145.0" r="2.6" fill="rgb(27,87,147)"/><circle cx="162.6" cy="129.7" r="1.8" fill="rgb(24,99,155)"/><circle cx="165.1" cy="141.1" r="1.8" fill="rgb(9,148,192)"/><circle cx="200.7" cy="106.2" r="2.2" fill="rgb(16,126,176)"/><circle cx="186.8" cy="113.6" r="1.8" fill="rgb(29,82,143)"/><circle cx="209.4" cy="99.2" r="2.2" fill="rgb(16,126,176)"/><circle cx="259.6" cy="88.7" r="2.2" fill="rgb(18,118,170)"/><circle cx="269.2" cy="94.0" r="2.6" fill="rgb(27,87,146)"/><circle cx="298.6" cy="93.8" r="2.6" fill="rgb(24,100,156)"/><circle cx="280.0" cy="88.6" r="2.2" fill="rgb(9,150,193)"/><circle cx="339.2" cy="98.1" r="2.2" fill="rgb(11,142,188)"/><circle cx="340.7" cy="99.9" r="2.2" fill="rgb(28,84,144)"/><circle cx="364.0" cy="114.5" r="2.2" fill="rgb(28,83,144)"/><circle cx="388.7" cy="127.2" r="1.8" fill="rgb(27,87,147)"/><circle cx="399.2" cy="132.3" r="1.8" fill="rgb(24,97,154)"/><circle cx="412.0" cy="150.0" r="2.2" fill="rgb(22,106,161)"/><circle cx="412.3" cy="149.0" r="2.6" fill="rgb(14,132,180)"/><circle cx="418.1" cy="163.0" r="1.8" fill="rgb(25,95,153)"/><circle cx="428.1" cy="187.8" r="2.2" fill="rgb(14,133,181)"/><circle cx="438.2" cy="199.9" r="1.8" fill="rgb(17,123,174)"/><circle cx="449.7" cy="234.5" r="2.6" fill="rgb(28,86,146)"/><circle cx="444.1" cy="241.1" r="2.6" fill="rgb(25,96,154)"/></g><circle cx="280" cy="255" r="9" fill="#fff" class="ov-pulse"/></g>
+
+<!-- topic 2: coupling -->
+<g transform="translate(224 0) scale(.72)">
+<g style="mix-blend-mode:screen">
+  <circle cx="800" cy="205" r="104" fill="rgba(0,180,216,.28)" stroke="#00b4d8" stroke-width="2"/>
+  <circle cx="738" cy="310" r="104" fill="rgba(255,138,61,.26)" stroke="#ff8a3d" stroke-width="2"/>
+  <circle cx="862" cy="310" r="104" fill="rgba(122,162,255,.28)" stroke="#7aa2ff" stroke-width="2"/>
+</g>
+<g class="ov-lab" text-anchor="middle">
+  <text x="800" y="160" data-ko="노심 물리">Reactor physics</text>
+  <text x="690" y="352" data-ko="열수력">Thermal hydraulics</text>
+  <text x="912" y="352" data-ko="구조역학">Structure</text>
+</g>
+<circle cx="800" cy="275" r="12" fill="#fff" filter="url(#ov-glow)" class="ov-pulse"/><circle cx="800" cy="275" r="6" fill="#fff"/>
+<circle r="5" fill="#ffd678"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#ov-tri"/></animateMotion></circle>
+<circle r="5" fill="#9cf0ff"><animateMotion dur="5s" begin="-1.7s" repeatCount="indefinite"><mpath href="#ov-tri"/></animateMotion></circle>
+<circle r="5" fill="#c5d4ff"><animateMotion dur="5s" begin="-3.4s" repeatCount="indefinite"><mpath href="#ov-tri"/></animateMotion></circle>
+</g>
+
+<!-- topic 3: system -->
+<g transform="translate(333.6 -13) scale(.72)">
+<rect x="1210" y="140" width="80" height="270" rx="38" fill="rgba(0,180,216,.14)" stroke="#00b4d8" stroke-width="2.5"/>
+<rect x="1230" y="235" width="40" height="100" rx="10" fill="url(#ov-core)" class="ov-pulse"/>
+<g stroke="rgba(255,255,255,.55)" stroke-width="2"><path d="M1240 160V230M1250 150V230M1260 160V230"/></g>
+<path d="M1290 200H1410V210" fill="none" stroke="#ff8a3d" stroke-width="7" stroke-linecap="round"/>
+<path d="M1410 330V360H1290" fill="none" stroke="#4aa8ff" stroke-width="7" stroke-linecap="round"/>
+<rect x="1380" y="210" width="60" height="120" rx="10" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+<path d="M1390 232H1430M1390 256H1430M1390 280H1430M1390 304H1430" stroke="rgba(255,255,255,.3)" stroke-width="2"/>
+<circle cx="1350" cy="360" r="17" fill="#0b2545" stroke="#fff" stroke-width="2"/><path d="M1350 350L1360 360L1350 370Z" fill="#fff"/>
+<path d="M1440 270H1470" stroke="rgba(255,255,255,.5)" stroke-width="5"/>
+<g class="ov-turb"><circle cx="1500" cy="270" r="30" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.55)" stroke-width="2"/><path d="M1500 242V298M1472 270H1528M1480 250L1520 290M1520 250L1480 290" stroke="rgba(255,255,255,.55)" stroke-width="2"/></g>
+<circle r="5" fill="#ffd678"><animateMotion dur="4s" repeatCount="indefinite"><mpath href="#ov-loop"/></animateMotion></circle>
+<circle r="5" fill="#ffd678"><animateMotion dur="4s" begin="-1.3s" repeatCount="indefinite"><mpath href="#ov-loop"/></animateMotion></circle>
+<circle r="5" fill="#9cd2ff"><animateMotion dur="4s" begin="-2.6s" repeatCount="indefinite"><mpath href="#ov-loop"/></animateMotion></circle>
+</g>
+
+<g class="ov-badge"><circle cx="96" cy="72" r="16"/><text x="96" y="78" text-anchor="middle">01</text><circle cx="616" cy="72" r="16"/><text x="616" y="78" text-anchor="middle">02</text><circle cx="1136" cy="72" r="16"/><text x="1136" y="78" text-anchor="middle">03</text></g>
+
+<g text-anchor="middle">
+  <text class="ov-h" x="280" y="372" data-ko="입자 기반 전산유체해석">Particle-Based CFD</text>
+  <text class="ov-p" x="280" y="398" data-ko="복잡한 국소 유동을 입자 하나까지">Complex local flow, down to each particle</text>
+  <text class="ov-h" x="800" y="372" data-ko="다물리 연계해석">Multiphysics Coupled Analysis</text>
+  <text class="ov-p" x="800" y="398" data-ko="물리 현상이 서로 주고받는 영향">How physics influence one another</text>
+  <text class="ov-h" x="1320" y="372" data-ko="차세대 시스템 해석">Advanced System Analysis</text>
+  <text class="ov-p" x="1320" y="398" data-ko="노심과 계통을 함께 보는 시선">Core and plant, seen together</text>
+</g>
+
+<!-- links to applications -->
+<g fill="none" stroke-linecap="round"><path class="ov-link" d="M280,414 C280,484 260,460 260,530"/><path class="ov-link" d="M280,414 C280,484 1200,460 1200,530"/><path class="ov-link" d="M800,414 C800,484 330,460 330,530"/><path class="ov-link" d="M800,414 C800,484 1270,460 1270,530"/><path class="ov-link" d="M1320,414 C1320,484 400,460 400,530"/><path class="ov-link" d="M1320,414 C1320,484 1340,460 1340,530"/><path class="ov-link ov-faint" d="M800,414 V530"/></g>
+
+<g>
+  <rect class="ov-app" x="100" y="530" width="460" height="100" rx="20"/>
+  <rect class="ov-app" x="1040" y="530" width="460" height="100" rx="20"/>
+  <rect class="ov-app ov-app-open" x="690" y="540" width="220" height="80" rx="18"/>
+</g>
+<g text-anchor="middle">
+  <text class="ov-ah" x="330" y="575" data-ko="중대사고 해석">Severe Accident Analysis</text>
+  <text class="ov-ap" x="330" y="604" data-ko="응용 연구">Application</text>
+  <text class="ov-ah" x="1270" y="575" data-ko="차세대 원자로 다물리 해석">Advanced Reactor Multiphysics</text>
+  <text class="ov-ap" x="1270" y="604" data-ko="응용 연구">Application</text>
+  <text class="ov-ah ov-ah-open" x="800" y="587" data-ko="새로운 응용">More to come</text>
+</g>
+<g fill="none" stroke-linecap="round"><path class="ov-link ov-ai" d="M330,632V696"/><path class="ov-link ov-ai" d="M800,622V696"/><path class="ov-link ov-ai" d="M1270,632V696"/></g>
+<rect class="ov-ai-band" x="100" y="700" width="1400" height="96" rx="22"/>
+<text class="ov-aih" x="140" y="738" data-ko="AI 기반 확장 (예정)">AI-Driven Expansion (planned)</text>
+<text class="ov-ap" x="140" y="768" data-ko="시뮬레이션 데이터로 학습해 다양한 문제로 응용합니다">Learning from simulation data to apply across problems</text>
+<g class="ov-chips" text-anchor="middle">
+  <rect x="640" y="724" width="230" height="48" rx="24"/><text x="755" y="755" data-ko="대리모델">Surrogate models</text>
+  <rect x="900" y="724" width="230" height="48" rx="24"/><text x="1015" y="755" data-ko="디지털트윈">Digital twin</text>
+  <rect x="1160" y="724" width="230" height="48" rx="24"/><text x="1275" y="755" data-ko="상태 추정">State estimation</text>
+</g>
+<text class="ov-fb" x="800" y="836" text-anchor="middle" data-ko="서로 다른 세 연구가 엮여 응용 연구로, 다시 AI로 확장됩니다">Three separate research topics combine into applications, then expand with AI</text>
+</svg>
+        </figure>
+          </div>
+        </section>
+
+
+        <div class="section-heading research-topics-heading">
           <div>
             <div class="about-language-row">
-              <p class="section-kicker" data-ko="연구 분야">Research directions</p>
+              <p class="section-kicker" data-ko="연구 주제">Research topics</p>
             </div>
-            <h2 data-ko="예측 가능한 원자력 시스템을 위한 계산과학">Computational science for predictive nuclear systems.</h2>
+            <h2 data-ko="원자로의 거동을, 컴퓨터로 먼저 봅니다.">Seeing how a reactor behaves&mdash;on a computer first.</h2>
           </div>
-          <p class="section-intro" data-ko="MONAMI 연구실은 다물리 해석부터 고정밀 계산, 차세대 원자로, 데이터 기반 모델링까지 전방위적인 연구를 통해 원자력 시스템에 대한 깊은 인사이트를 추구합니다.">Through research that spans multiphysics, high-fidelity computation, advanced reactors, and data-informed modeling, we pursue deeper insight into nuclear systems.</p>
+          <p class="section-intro" data-ko="입자 하나하나의 움직임에서 원전 전체의 거동까지, 세 가지 방향으로 연구합니다.">From the motion of single particles to the behavior of a whole plant, we work in three directions.</p>
         </div>
 
         <div class="research-grid">
+          <a class="research-card" href="research/research-direction2.html" aria-label="Learn more about particle-based computational fluid dynamics">
+            <span class="research-active-note" data-ko="연구 진행 중">Active</span>
+            <div class="research-visual"><img src="figure/research/hpc-particle-methods.svg" alt="" loading="lazy"></div>
+            <span class="research-number" data-ko="01 · 입자 기반 전산유체해석">01 · PARTICLE-BASED CFD</span>
+            <h3 data-ko="입자 기반 전산유체해석">Particle-Based Computational Fluid Dynamics</h3>
+            <p data-ko="SPH 등 입자 기반 기법과 GPU 병렬계산으로 다상유동, 자유표면, 용융·응고, 중대사고와 같은 복잡한 유동 현상을 상세히 해석합니다.">
+              Resolving complex flow phenomena&mdash;multiphase flow, free surfaces, melting and
+              solidification, and severe accidents&mdash;with SPH and other particle methods on GPUs.
+            </p>
+            <span class="research-page-link" data-ko="자세히 보기 →">Go to page →</span>
+          </a>
+
           <article class="research-card is-in-progress" aria-disabled="true">
             <span class="research-progress-note" data-ko="준비 중">In progress</span>
             <div class="research-visual"><img src="figure/research/reactor-multiphysics.svg" alt="" loading="lazy"></div>
-            <span class="research-number" data-ko="01 · 다물리 해석">01 · MULTIPHYSICS</span>
-            <h3 data-ko="원자력 다물리 시뮬레이션">Nuclear Multiphysics Simulation</h3>
+            <span class="research-number" data-ko="02 · 다물리 연계해석">02 · MULTIPHYSICS COUPLED ANALYSIS</span>
+            <h3 data-ko="다물리 연계해석">Multiphysics Coupled Analysis</h3>
             <p data-ko="원자로 물리, 열수력, 구조역학을 해석 모델과 코드의 연계를 통해 통합하고 정상 및 과도 조건의 원자로 거동을 분석합니다.">
               Integrating reactor physics, thermal hydraulics, and structural mechanics through coupled
               models and simulation codes for steady-state and transient reactor analysis.
             </p>
           </article>
 
-          <a class="research-card" href="research/research-direction2.html" aria-label="Learn more about high-fidelity computational analysis">
-            <span class="research-active-note" data-ko="연구 진행 중">Active</span>
-            <div class="research-visual"><img src="figure/research/hpc-particle-methods.svg" alt="" loading="lazy"></div>
-            <span class="research-number" data-ko="02 · 고정밀 해석">02 · HIGH-FIDELITY ANALYSIS</span>
-            <h3 data-ko="고정밀 계산 해석">High-Fidelity Computational Analysis</h3>
-            <p data-ko="다상유동, 자유표면, 용융·응고 및 중대사고와 같은 복잡한 국소 현상을 입자 기반 해석과 GPU 계산으로 상세히 분석합니다.">
-              Resolving complex local phenomena—including multiphase flow, free surfaces, melting and
-              solidification, and severe accidents—using particle methods and GPU computing.
-            </p>
-            <span class="research-page-link" data-ko="자세히 보기 →">Go to page →</span>
-          </a>
-
-          <a class="research-card" href="research/research-direction3.html" aria-label="Learn more about advanced reactor analysis">
+          <a class="research-card" href="research/research-direction3.html" aria-label="Learn more about advanced reactor multiphysics and system analysis">
             <span class="research-active-note" data-ko="연구 진행 중">Active</span>
             <div class="research-visual"><img src="figure/research/advanced-reactor-digital-twin.svg" alt="" loading="lazy"></div>
-            <span class="research-number" data-ko="03 · 차세대 원자로">03 · ADVANCED REACTORS</span>
-            <h3 data-ko="차세대 원자로 모델링 및 시뮬레이션">Advanced Reactor Modeling &amp; Simulation</h3>
-            <p data-ko="다양한 제4세대 원자로의 해석을 목표로 하며, 현재는 용융염원자로(MSR)의 노심·계통 모델링과 과도 해석 역량 구축에 집중하고 있습니다.">
-              Exploring diverse Generation IV reactor concepts, with current emphasis on core and system
-              modeling and transient analysis for molten salt reactors (MSRs).
+            <span class="research-number" data-ko="03 · 차세대 시스템 해석">03 · ADVANCED SYSTEM ANALYSIS</span>
+            <h3 data-ko="차세대 시스템 해석">Advanced System Analysis</h3>
+            <p data-ko="제4세대 원자로를 대상으로 노심 다물리 해석과 계통 수준 모델링을 연계하며, 현재는 용융염원자로(MSR)의 과도 해석 역량 구축에 집중하고 있습니다.">
+              Coupling core multiphysics with system-level modeling for Generation IV reactors, currently
+              focused on transient analysis capability for molten salt reactors (MSRs).
             </p>
             <span class="research-page-link" data-ko="자세히 보기 →">Go to page →</span>
           </a>
-
-          <article class="research-card is-in-progress" aria-disabled="true">
-            <span class="research-progress-note" data-ko="준비 중">In progress</span>
-            <div class="research-visual"><img src="figure/research/severe-accident-digital-twin.svg" alt="" loading="lazy"></div>
-            <span class="research-number" data-ko="04 · 디지털트윈 및 AI">04 · DIGITAL TWIN &amp; AI</span>
-            <h3 data-ko="물리 기반 디지털트윈 및 AI">Physics-Based Digital Twin &amp; AI</h3>
-            <p data-ko="물리 기반 시뮬레이션과 실험·운전 데이터를 축약모델, 대리모델, AI 및 상태 추정 기술로 결합하여 원자로 거동을 빠르게 예측합니다.">
-              Combining physics-based simulation with experimental and operational data through reduced-order
-              models, surrogate models, AI, and state estimation for fast reactor prediction.
-            </p>
-          </article>
         </div>
       </div>
     </section>
@@ -1258,10 +1371,7 @@
             <p class="section-kicker" data-ko="논문">Publications</p>
             <h2 data-ko="연구 성과">Research Publications</h2>
           </div>
-          <p class="section-intro" data-ko="MONAMI 연구실의 계산과학 기반을 이루는 학술지 논문, 학술대회 발표, 과학 소프트웨어입니다.">
-            Journal articles, conference presentations, and scientific software that establish the
-            computational foundations of MONAMI Lab.
-          </p>
+          <p class="section-intro" data-ko="연구실이 쌓아온 논문, 학회 발표, 그리고 직접 만든 코드입니다.">Our papers, conference talks, and the codes we write ourselves.</p>
         </div>
 
         <div class="featured-publications" aria-labelledby="featured-publications-title">
@@ -1283,7 +1393,8 @@
               <div class="featured-paper-meta">
                 <span>J16 - 2026</span>
                 <h4>From Water to Dielectric Fluids</h4>
-                <p class="featured-paper-summary" data-ko="압력과 과냉도가 차세대 냉각용 유전성 유체의 비등 성능을 어떻게 좌우하는지 정리한 리뷰 논문입니다.">This review clarifies how pressure and subcooling govern boiling performance in dielectric fluids for next-generation cooling systems.</p>
+                <p class="featured-paper-summary" data-ko="데이터센터와 배터리 저장장치의 침지냉각에 쓰이는 유전성 유체는 물보다 임계열유속과 열전달계수가 낮습니다. 이 리뷰는 기존 실험과 상관식을 압력·과냉도 관점에서 정리해, 물 기반 상관식이 맞지 않는 이유와 적용 한계를 밝힙니다.">Dielectric fluids suit immersion cooling of data centers and battery storage, but their critical heat flux and heat transfer coefficient lag behind water. This review synthesizes experiments and correlations through pressure and subcooling, showing why water-based correlations fail and where each one applies.</p>
+                <div class="featured-paper-anim" data-num="16"><div class="pf-orig"></div><canvas class="pa-canvas pf-sim" data-sim="boil" data-h="220" role="img" aria-label="Simulation animation for this paper"></canvas><span class="pf-hint" data-ko="원본">Original</span></div>
                 <a href="https://doi.org/10.1016/j.rser.2026.116852" target="_blank" rel="noopener">DOI &nearr;</a>
               </div>
             </article>
@@ -1295,7 +1406,8 @@
               <div class="featured-paper-meta">
                 <span>J12 - 2025</span>
                 <h4>Coupled EISPH–OSPD Framework for Hydroelastic Response and Brittle Fracture</h4>
-                <p class="featured-paper-summary" data-ko="유체 거동, 구조 응답, 취성 파괴를 하나의 입자 프레임워크로 연계해 강하게 상호작용하는 수탄성 문제를 해석합니다.">A unified particle framework couples fluid dynamics, structural response, and brittle fracture for strongly interacting hydroelastic problems.</p>
+                <p class="featured-paper-summary" data-ko="비압축성 SPH(EISPH)로 유체를, 페리다이나믹스(OSPD)로 고체를 모델링해 하나의 프레임워크로 연계했습니다. 외팔보와 댐 붕괴 문제로 검증했으며, 구조가 파괴되는 상황에서도 별도의 압력 안정화 항 없이 안정적으로 계산됩니다.">The framework couples incompressible SPH (EISPH) for the fluid with ordinary state-based peridynamics (OSPD) for the solid. Validated on cantilever-beam, crack-propagation, and dam-break benchmarks, it stays pressure-stable even during structural failure, with no extra stabilization terms.</p>
+                <div class="featured-paper-anim" data-num="12"><div class="pf-orig"></div><canvas class="pa-canvas pf-sim" data-sim="fsi" data-h="220" role="img" aria-label="Simulation animation for this paper"></canvas><span class="pf-hint" data-ko="원본">Original</span></div>
                 <a href="https://doi.org/10.1007/s00466-025-02697-z" target="_blank" rel="noopener">DOI &nearr;</a>
               </div>
             </article>
@@ -1307,7 +1419,8 @@
               <div class="featured-paper-meta">
                 <span>J9 - 2024</span>
                 <h4>Numerical Investigation of Molten-Corium Spreading Using EISPH</h4>
-                <p class="featured-paper-summary" data-ko="EISPH 기법으로 용융 코리움 퍼짐을 지배하는 고점성 자유표면 거동과 열전달을 해석합니다.">The EISPH method resolves the highly viscous free-surface dynamics and heat transfer that govern molten-corium spreading.</p>
+                <p class="featured-paper-summary" data-ko="EISPH로 VULCANO VE-U7(넓은 머쉬존)과 FARO L26S(좁은 머쉬존) 두 실험의 용융 코리움 퍼짐을 해석했습니다. 퍼짐 길이와 온도 이력을 실험과 비교해, 물성 차이에 따라 달라지는 퍼짐 양상을 포착함을 보였습니다.">EISPH simulates molten-corium spreading in two experiments: VULCANO VE-U7 with a wide mushy zone and FARO L26S with a narrow one. Spreading length and temperature histories are compared with the data, and the method captures how property differences change the spreading behavior.</p>
+                <div class="featured-paper-anim" data-num="9"><div class="pf-orig"></div><canvas class="pa-canvas pf-sim" data-sim="corium" data-h="220" role="img" aria-label="Simulation animation for this paper"></canvas><span class="pf-hint" data-ko="원본">Original</span></div>
                 <a href="https://doi.org/10.1016/j.net.2024.11.003" target="_blank" rel="noopener">DOI &nearr;</a>
               </div>
             </article>
@@ -1319,7 +1432,8 @@
               <div class="featured-paper-meta">
                 <span>J6 - 2024</span>
                 <h4>Comparative Study of SPH Methods for Multiphase Flow with High Density Difference</h4>
-                <p class="featured-paper-summary" data-ko="WCSPH, EISPH, EICSPH를 체계적으로 비교해 고밀도비 다상유동에서의 정확도와 안정성을 평가합니다.">WCSPH, EISPH, and EICSPH are systematically compared to identify their accuracy and stability across challenging high-density-ratio multiphase flows.</p>
+                <p class="featured-paper-summary" data-ko="밀도비가 큰 격렬한 다상유동을 위해 WCSPH, EISPH, 그리고 두 방식을 결합한 EICSPH를 ALE 틀에서 정리했습니다. Rayleigh–Taylor, 정수압, 슬로싱, 댐 붕괴 네 문제로 비교한 결과, 세 방법 모두 날카로운 계면을 재현했고 EISPH가 가장 빠르게 수렴했습니다.">We cast WCSPH, EISPH, and a new hybrid, EICSPH, in an ALE framework for violent multiphase flows with large density ratios. On Rayleigh&ndash;Taylor, hydrostatic, sloshing, and dam-break benchmarks all three keep sharp interfaces, with EISPH converging fastest overall.</p>
+                <div class="featured-paper-anim" data-num="6"><div class="pf-orig"></div><canvas class="pa-canvas pf-sim" data-sim="rt" data-h="220" role="img" aria-label="Simulation animation for this paper"></canvas><span class="pf-hint" data-ko="원본">Original</span></div>
                 <a href="https://doi.org/10.1016/j.jcp.2024.112930" target="_blank" rel="noopener">DOI &nearr;</a>
               </div>
             </article>
@@ -1333,109 +1447,109 @@
           <li data-tags="nuclear-system multiphysics" class="publication-item with-figure is-new">
             <span class="publication-status-badge">NEW</span>
             <div class="publication-year"><span class="publication-number">18</span>2026</div>
-            <div class="publication-figure"><img src="figure/publications/j18.jpg" alt="APOLLO3 quarter-core mesh of the CABRI reactor and CATHARE3 system nodalization"></div>
+            <div class="publication-figure"><div class="pf-orig"></div><canvas class="pa-canvas pf-sim" data-sim="cabri" data-v="" data-w="320" data-h="200" data-labels="0" aria-hidden="true"></canvas><span class="pf-hint" data-ko="원본">Original</span></div>
             <div><p class="publication-title">Characterization of Full-Power Steady-State Conditions and Local Multiphysics Phenomena in CABRI Transients Using APOLLO3®/CATHARE3</p><p class="publication-authors"><strong>Hee Sang Yoo</strong>, Jonathan Debove, Claire Vaglio-Gaudard, Héloïse Velardo, Jean-Charles Jaboulay, and Jean-Marc Labit</p><p class="publication-journal"><em>Nuclear Science and Engineering</em></p><p class="publication-tags"><span class="tag tag-nuclear-system" data-ko="원자력 시스템">Nuclear System</span><span class="tag tag-multiphysics" data-ko="다물리">Multiphysics</span></p></div>
             <a class="publication-link" href="https://doi.org/10.1080/00295639.2026.2751367" target="_blank" rel="noopener">DOI ↗</a>
           </li>
           <li data-tags="high-fidelity multiphysics" class="publication-item with-figure">
             <div class="publication-year"><span class="publication-number">17</span>2026</div>
-            <div class="publication-figure publication-placeholder"><span data-ko="준비 중">COMING SOON</span></div>
+            <div class="publication-figure"><div class="pf-orig"></div><canvas class="pa-canvas pf-sim" data-sim="fsi" data-v="block" data-w="320" data-h="200" data-labels="0" aria-hidden="true"></canvas><span class="pf-hint" data-ko="원본">Original</span></div>
             <div><p class="publication-title">A Coupled EISPH–TLSPH–DM Method for Hydroelastic Fluid–Structure Interaction with Quasi-Brittle Fracture</p><p class="publication-authors">Jin-Woo Kim, <strong>Hee Sang Yoo</strong>, Eung Soo Kim, and Min Luo</p><p class="publication-journal"><em>Applied Mathematical Modelling</em>, 117275<br><strong>2025 JCR: Top 5.1% · IF 5.5</strong></p><p class="publication-tags"><span class="tag tag-high-fidelity" data-ko="고정밀 모델링">High-Fidelity Modeling</span><span class="tag tag-multiphysics" data-ko="다물리">Multiphysics</span></p></div>
             <a class="publication-link" href="https://doi.org/10.1016/j.apm.2026.117275" target="_blank" rel="noopener">DOI ↗</a>
           </li>
           <li data-tags="energy-system" class="publication-item with-figure">
             <div class="publication-year"><span class="publication-number">16</span>2026</div>
-            <div class="publication-figure"><img src="figure/publications/j15.jpg" alt="Pool boiling regimes and heat-flux curve"></div>
+            <div class="publication-figure"><div class="pf-orig"></div><canvas class="pa-canvas pf-sim" data-sim="boil" data-v="" data-w="320" data-h="200" data-labels="0" aria-hidden="true"></canvas><span class="pf-hint" data-ko="원본">Original</span></div>
             <div><p class="publication-title">From Water to Dielectric Fluids: Pool Boiling Research under Pressure and Subcooling for Next-Generation Cooling</p><p class="publication-authors">Sung Jin Kim, Hyunjin Yong, <strong>Hee Sang Yoo</strong>, and Il Woong Park</p><p class="publication-journal"><em>Renewable and Sustainable Energy Reviews</em>, 239, 116852<br><strong>2025 JCR: Top 3.1% · IF 18.0</strong></p><p class="publication-tags"><span class="tag tag-energy-system" data-ko="에너지 시스템">Energy System</span></p></div>
             <a class="publication-link" href="https://doi.org/10.1016/j.rser.2026.116852" target="_blank" rel="noopener">DOI ↗</a>
           </li>
           <li data-tags="energy-system" class="publication-item with-figure">
             <div class="publication-year"><span class="publication-number">15</span>2026</div>
-            <div class="publication-figure"><img src="figure/publications/highlights/j15-first-page.png" alt="First page of the oxidized Zircaloy-4 pool-boiling paper"></div>
+            <div class="publication-figure"><div class="pf-orig"></div><canvas class="pa-canvas pf-sim" data-sim="boil" data-v="oxide" data-w="320" data-h="200" data-labels="0" aria-hidden="true"></canvas><span class="pf-hint" data-ko="원본">Original</span></div>
             <div><p class="publication-title">Effects of Surface Characteristics of Oxidized Zircaloy-4 on Pool Boiling Heat Transfer</p><p class="publication-authors">Sung Jin Kim, Sangmin Song, Junbeom Song, Il Woong Park, <strong>Hee Sang Yoo</strong>, and Hyun Sun Park</p><p class="publication-journal"><em>International Communications in Heat and Mass Transfer</em>, 176, 111277<br><strong>2025 JCR: Top 8.1% · IF 6.2</strong></p><p class="publication-tags"><span class="tag tag-energy-system" data-ko="에너지 시스템">Energy System</span></p></div>
             <a class="publication-link" href="https://doi.org/10.1016/j.icheatmasstransfer.2026.111277" target="_blank" rel="noopener">DOI ↗</a>
           </li>
           <li data-tags="high-fidelity" class="publication-item with-figure">
             <div class="publication-year"><span class="publication-number">14</span>2026</div>
-            <div class="publication-figure"><img src="figure/publications/j14.gif" alt="Two-dimensional staggered domain decomposition for multi-GPU SPH"></div>
+            <div class="publication-figure"><div class="pf-orig"></div><canvas class="pa-canvas pf-sim" data-sim="gpu" data-v="swirl" data-w="320" data-h="200" data-labels="0" aria-hidden="true"></canvas><span class="pf-hint" data-ko="원본">Original</span></div>
             <div><p class="publication-title">Dynamic Load Balancing for Multi-GPU Smoothed Particle Hydrodynamics Using Two-Dimensional Staggered Domain Decomposition</p><p class="publication-authors">Yelyn Ahn, Namjae Choi, <strong>Hee Sang Yoo</strong>, and Eung Soo Kim</p><p class="publication-journal"><em>Advances in Engineering Software</em>, 216, 104123<br><strong>2025 JCR: Top 9.0% · IF 6.3</strong></p><p class="publication-tags"><span class="tag tag-high-fidelity" data-ko="고정밀 모델링">High-Fidelity Modeling</span></p></div>
             <a class="publication-link" href="https://doi.org/10.1016/j.advengsoft.2026.104123" target="_blank" rel="noopener">DOI ↗</a>
           </li>
           <li data-tags="high-fidelity" class="publication-item with-figure">
             <div class="publication-year"><span class="publication-number">13</span>2026</div>
-            <div class="publication-figure publication-placeholder"><span data-ko="준비 중">COMING SOON</span></div>
+            <div class="publication-figure"><div class="pf-orig"></div><canvas class="pa-canvas pf-sim" data-sim="steady" data-v="" data-w="320" data-h="200" data-labels="0" aria-hidden="true"></canvas><span class="pf-hint" data-ko="원본">Original</span></div>
             <div><p class="publication-title">A Steady-State Eulerian Smoothed Particle Hydrodynamics (SPH) Approach for Incompressible Flow and Heat Transfer Using the Semi-Implicit Method for Pressure-Linked Equations (SIMPLE) Algorithm</p><p class="publication-authors">Tae Hwan Kim, <strong>Hee Sang Yoo</strong>, Jin-Woo Kim, and Eung Soo Kim</p><p class="publication-journal"><em>International Journal for Numerical Methods in Engineering</em>, 127(1), e70255</p><p class="publication-tags"><span class="tag tag-high-fidelity" data-ko="고정밀 모델링">High-Fidelity Modeling</span></p></div>
             <a class="publication-link" href="https://doi.org/10.1002/nme.70255" target="_blank" rel="noopener">DOI ↗</a>
           </li>
           <li data-tags="high-fidelity multiphysics" class="publication-item with-figure">
             <div class="publication-year"><span class="publication-number">12</span>2025</div>
-            <div class="publication-figure"><img src="figure/publications/j12.png" alt="EISPH and OSPD particle coupling schematic"></div>
+            <div class="publication-figure"><div class="pf-orig"></div><canvas class="pa-canvas pf-sim" data-sim="fsi" data-v="" data-w="320" data-h="200" data-labels="0" aria-hidden="true"></canvas><span class="pf-hint" data-ko="원본">Original</span></div>
             <div><p class="publication-title">Coupled EISPH–OSPD Framework for Modeling Hydroelastic Response and Brittle Fracture</p><p class="publication-authors"><strong>Hee Sang Yoo</strong> and Eung Soo Kim</p><p class="publication-journal"><em>Computational Mechanics</em>, 77(4), 1025–1059<br><strong>2025 JCR: Top 8.0% · IF 4.5</strong></p><p class="publication-tags"><span class="tag tag-high-fidelity" data-ko="고정밀 모델링">High-Fidelity Modeling</span><span class="tag tag-multiphysics" data-ko="다물리">Multiphysics</span></p></div>
             <a class="publication-link" href="https://doi.org/10.1007/s00466-025-02697-z" target="_blank" rel="noopener">DOI ↗</a>
           </li>
           <li data-tags="high-fidelity" class="publication-item with-figure">
             <div class="publication-year"><span class="publication-number">11</span>2025</div>
-            <div class="publication-figure"><img src="figure/publications/j11.jpg" alt="SPH support domain for implicit viscosity solvers"></div>
+            <div class="publication-figure"><div class="pf-orig"></div><canvas class="pa-canvas pf-sim" data-sim="corium" data-v="honey" data-w="320" data-h="200" data-labels="0" aria-hidden="true"></canvas><span class="pf-hint" data-ko="원본">Original</span></div>
             <div><p class="publication-title">Comparative Evaluation of Matrix-Free Implicit Viscosity Solvers for GPU-Accelerated SPH Simulation of Highly Viscous Fluids</p><p class="publication-authors"><strong>Hee Sang Yoo</strong> and Eung Soo Kim</p><p class="publication-journal"><em>Computational Particle Mechanics</em>, 12, 4107–4130</p><p class="publication-tags"><span class="tag tag-high-fidelity" data-ko="고정밀 모델링">High-Fidelity Modeling</span></p></div>
             <a class="publication-link" href="https://doi.org/10.1007/s40571-025-01071-3" target="_blank" rel="noopener">DOI ↗</a>
           </li>
           <li data-tags="high-fidelity multiphysics digital-twin" class="publication-item with-figure">
             <div class="publication-year"><span class="publication-number">10</span>2025</div>
-            <div class="publication-figure"><img src="figure/publications/j10.gif" alt="SPH kernel and support-domain schematic for impact simulation"></div>
+            <div class="publication-figure"><div class="pf-orig"></div><canvas class="pa-canvas pf-sim" data-sim="jet" data-v="" data-w="320" data-h="200" data-labels="0" aria-hidden="true"></canvas><span class="pf-hint" data-ko="원본">Original</span></div>
             <div><p class="publication-title">GPU-Parallelized SPH Solver for Accurate Hypervelocity Impact Simulation of Shaped Charge Jet Penetration in Concrete Structures</p><p class="publication-authors">Jin Hyun Kim, <strong>Hee Sang Yoo</strong>, Young Beom Jo, and Eung Soo Kim</p><p class="publication-journal"><em>International Journal of Fracture</em>, 249(3), 52</p><p class="publication-tags"><span class="tag tag-high-fidelity" data-ko="고정밀 모델링">High-Fidelity Modeling</span><span class="tag tag-multiphysics" data-ko="다물리">Multiphysics</span><span class="tag tag-digital-twin" data-ko="디지털트윈">Digital Twin</span></p></div>
             <a class="publication-link" href="https://doi.org/10.1007/s10704-025-00868-w" target="_blank" rel="noopener">DOI ↗</a>
           </li>
           <li data-tags="nuclear-system high-fidelity multiphysics" class="publication-item with-figure">
             <div class="publication-year"><span class="publication-number">9</span>2024</div>
-            <div class="publication-figure"><img src="figure/publications/j9.jpg" alt="Computational workflow for molten-corium spreading analysis"></div>
+            <div class="publication-figure"><div class="pf-orig"></div><canvas class="pa-canvas pf-sim" data-sim="corium" data-v="" data-w="320" data-h="200" data-labels="0" aria-hidden="true"></canvas><span class="pf-hint" data-ko="원본">Original</span></div>
             <div><p class="publication-title">Numerical Investigation of Spreading Phenomena of Molten Corium Using EISPH Method</p><p class="publication-authors"><strong>Hee Sang Yoo</strong> and Eung Soo Kim</p><p class="publication-journal"><em>Nuclear Engineering and Technology</em>, 57(4), 103301</p><p class="publication-tags"><span class="tag tag-nuclear-system" data-ko="원자력 시스템">Nuclear System</span><span class="tag tag-high-fidelity" data-ko="고정밀 모델링">High-Fidelity Modeling</span><span class="tag tag-multiphysics" data-ko="다물리">Multiphysics</span></p></div>
             <a class="publication-link" href="https://doi.org/10.1016/j.net.2024.11.003" target="_blank" rel="noopener">DOI ↗</a>
           </li>
           <li data-tags="nuclear-system high-fidelity multiphysics digital-twin" class="publication-item with-figure">
             <div class="publication-year"><span class="publication-number">8</span>2024</div>
-            <div class="publication-figure"><img src="figure/publications/j8.jpg" alt="Unified SPH kernel approximation for steam-explosion analysis"></div>
+            <div class="publication-figure"><div class="pf-orig"></div><canvas class="pa-canvas pf-sim" data-sim="shock" data-v="" data-w="320" data-h="200" data-labels="0" aria-hidden="true"></canvas><span class="pf-hint" data-ko="원본">Original</span></div>
             <div><p class="publication-title">Simulation of Shockwave Propagation Characteristics in Nuclear Reactor Cavity During External Steam Explosion Using Unified SPH</p><p class="publication-authors">Jin Hyun Kim, <strong>Hee Sang Yoo</strong>, Young Beom Jo, and Eung Soo Kim</p><p class="publication-journal"><em>Nuclear Engineering and Technology</em>, 57(4), 103274</p><p class="publication-tags"><span class="tag tag-nuclear-system" data-ko="원자력 시스템">Nuclear System</span><span class="tag tag-high-fidelity" data-ko="고정밀 모델링">High-Fidelity Modeling</span><span class="tag tag-multiphysics" data-ko="다물리">Multiphysics</span><span class="tag tag-digital-twin" data-ko="디지털트윈">Digital Twin</span></p></div>
             <a class="publication-link" href="https://doi.org/10.1016/j.net.2024.10.036" target="_blank" rel="noopener">DOI ↗</a>
           </li>
           <li data-tags="nuclear-system high-fidelity" class="publication-item with-figure">
             <div class="publication-year"><span class="publication-number">7</span>2024</div>
-            <div class="publication-figure publication-placeholder"><span data-ko="준비 중">COMING SOON</span></div>
+            <div class="publication-figure"><div class="pf-orig"></div><canvas class="pa-canvas pf-sim" data-sim="gpu" data-v="spread" data-w="320" data-h="200" data-labels="0" aria-hidden="true"></canvas><span class="pf-hint" data-ko="원본">Original</span></div>
             <div><p class="publication-title">Dynamic Load Balancing of Multi-GPU Parallelization for VULCANO VE-U7 Corium Spreading Analysis Using SOPHIA</p><p class="publication-authors">Yelyn Ahn, <strong>Hee Sang Yoo</strong>, Namjae Choi, and Eung Soo Kim</p><p class="publication-journal"><em>Nuclear Technology</em>, 211(6), 1316–1336</p><p class="publication-tags"><span class="tag tag-nuclear-system" data-ko="원자력 시스템">Nuclear System</span><span class="tag tag-high-fidelity" data-ko="고정밀 모델링">High-Fidelity Modeling</span></p></div>
             <a class="publication-link" href="https://doi.org/10.1080/00295450.2024.2397617" target="_blank" rel="noopener">DOI ↗</a>
           </li>
           <li data-tags="high-fidelity" class="publication-item with-figure">
             <div class="publication-year"><span class="publication-number">6</span>2024</div>
-            <div class="publication-figure"><img src="figure/publications/j6.jpg" alt="Comparison of WCSPH and incompressible SPH solution procedures"></div>
+            <div class="publication-figure"><div class="pf-orig"></div><canvas class="pa-canvas pf-sim" data-sim="rt" data-v="" data-w="320" data-h="200" data-labels="0" aria-hidden="true"></canvas><span class="pf-hint" data-ko="원본">Original</span></div>
             <div><p class="publication-title">Comparative Study of WCSPH, EISPH and Explicit Incompressible-Compressible SPH (EICSPH) for Multi-Phase Flow with High Density Difference</p><p class="publication-authors"><strong>Hee Sang Yoo</strong>, Young Beom Jo, and Eung Soo Kim</p><p class="publication-journal"><em>Journal of Computational Physics</em>, 112930<br><strong>2025 JCR: Top 3.3% · IF 3.9</strong></p><p class="publication-tags"><span class="tag tag-high-fidelity" data-ko="고정밀 모델링">High-Fidelity Modeling</span></p></div>
             <a class="publication-link" href="https://doi.org/10.1016/j.jcp.2024.112930" target="_blank" rel="noopener">DOI ↗</a>
           </li>
           <li data-tags="high-fidelity" class="publication-item with-figure">
             <div class="publication-year"><span class="publication-number">5</span>2023</div>
-            <div class="publication-figure"><img src="figure/publications/j5.jpg" alt="Eulerian-Lagrangian weakly compressible SPH formulation"></div>
+            <div class="publication-figure"><div class="pf-orig"></div><canvas class="pa-canvas pf-sim" data-sim="convect" data-v="" data-w="320" data-h="200" data-labels="0" aria-hidden="true"></canvas><span class="pf-hint" data-ko="원본">Original</span></div>
             <div><p class="publication-title">A Simple Eulerian–Lagrangian Weakly Compressible Smoothed Particle Hydrodynamics Method for Fluid Flow and Heat Transfer</p><p class="publication-authors"><strong>Hee Sang Yoo</strong>, Young Beom Jo, Jin Woo Kim, Eung Soo Kim, and Tae Soo Choi</p><p class="publication-journal"><em>International Journal for Numerical Methods in Engineering</em>, 124(4), 928–958 <a class="featured-cover-badge" href="https://onlinelibrary.wiley.com/toc/10970207/2023/124/4" target="_blank" rel="noopener">Featured Cover &nearr;</a></p><p class="publication-tags"><span class="tag tag-high-fidelity" data-ko="고정밀 모델링">High-Fidelity Modeling</span></p></div>
             <a class="publication-link" href="https://doi.org/10.1002/nme.7148" target="_blank" rel="noopener">DOI ↗</a>
           </li>
           <li data-tags="nuclear-system high-fidelity" class="publication-item with-figure">
             <div class="publication-year"><span class="publication-number">4</span>2022</div>
-            <div class="publication-figure"><img src="figure/publications/j4.jpg" alt="SPH kernel approximation and particle support domain"></div>
+            <div class="publication-figure"><div class="pf-orig"></div><canvas class="pa-canvas pf-sim" data-sim="impact" data-v="grains" data-w="320" data-h="200" data-labels="0" aria-hidden="true"></canvas><span class="pf-hint" data-ko="원본">Original</span></div>
             <div><p class="publication-title">GPU-Based SPH-DEM Method to Examine the Three-Phase Hydrodynamic Interactions Between Multiphase Flow and Solid Particles</p><p class="publication-authors">Young Beom Jo, So-Hyun Park, <strong>Hee Sang Yoo</strong>, and Eung Soo Kim</p><p class="publication-journal"><em>International Journal of Multiphase Flow</em>, 153, 104125</p><p class="publication-tags"><span class="tag tag-nuclear-system" data-ko="원자력 시스템">Nuclear System</span><span class="tag tag-high-fidelity" data-ko="고정밀 모델링">High-Fidelity Modeling</span></p></div>
             <a class="publication-link" href="https://doi.org/10.1016/j.ijmultiphaseflow.2022.104125" target="_blank" rel="noopener">DOI ↗</a>
           </li>
           <li data-tags="high-fidelity" class="publication-item with-figure">
             <div class="publication-year"><span class="publication-number">3</span>2022</div>
-            <div class="publication-figure"><img src="figure/publications/j3.jpg" alt="Water-entry simulation of spherical projectiles using SPH"></div>
+            <div class="publication-figure"><div class="pf-orig"></div><canvas class="pa-canvas pf-sim" data-sim="impact" data-v="" data-w="320" data-h="200" data-labels="0" aria-hidden="true"></canvas><span class="pf-hint" data-ko="원본">Original</span></div>
             <div><p class="publication-title">Effect of Wettability on the Water Entry of Spherical Projectiles: Numerical Analysis Using Smoothed Particle Hydrodynamics</p><p class="publication-authors"><strong>Hee Sang Yoo</strong>, Hae Yoon Choi, Tae Hwan Kim, and Eung Soo Kim</p><p class="publication-journal"><em>AIP Advances</em>, 12(3), 035014</p><p class="publication-tags"><span class="tag tag-high-fidelity" data-ko="고정밀 모델링">High-Fidelity Modeling</span></p></div>
             <a class="publication-link" href="https://doi.org/10.1063/5.0072710" target="_blank" rel="noopener">DOI ↗</a>
           </li>
           <li data-tags="high-fidelity multiphysics" class="publication-item with-figure">
             <div class="publication-year"><span class="publication-number">2</span>2020</div>
-            <div class="publication-figure"><img src="figure/publications/j2.jpg" alt="SPH smoothing kernel and support-domain definition"></div>
+            <div class="publication-figure"><div class="pf-orig"></div><canvas class="pa-canvas pf-sim" data-sim="gpu" data-v="slosh" data-w="320" data-h="200" data-labels="0" aria-hidden="true"></canvas><span class="pf-hint" data-ko="원본">Original</span></div>
             <div><p class="publication-title">Development of Multi-GPU-Based Smoothed Particle Hydrodynamics Code for Nuclear Thermal Hydraulics and Safety: Potential and Challenges</p><p class="publication-authors">So-Hyun Park, Young Beom Jo, Yelyn Ahn, Hae Yoon Choi, Tae Soo Choi, Su-San Park, <strong>Hee Sang Yoo</strong>, Jin Woo Kim, and Eung Soo Kim</p><p class="publication-journal"><em>Frontiers in Energy Research</em>, 8, 86</p><p class="publication-tags"><span class="tag tag-high-fidelity" data-ko="고정밀 모델링">High-Fidelity Modeling</span><span class="tag tag-multiphysics" data-ko="다물리">Multiphysics</span></p></div>
             <a class="publication-link" href="https://doi.org/10.3389/fenrg.2020.00086" target="_blank" rel="noopener">DOI ↗</a>
           </li>
           <li data-tags="nuclear-system" class="publication-item with-figure">
             <div class="publication-year"><span class="publication-number">1</span>2019</div>
-            <div class="publication-figure"><img src="figure/publications/j1.jpg" alt="Dry-cask heat-transfer performance with inert-gas mixtures"></div>
+            <div class="publication-figure"><div class="pf-orig"></div><canvas class="pa-canvas pf-sim" data-sim="convect" data-v="cask" data-w="320" data-h="200" data-labels="0" aria-hidden="true"></canvas><span class="pf-hint" data-ko="원본">Original</span></div>
             <div><p class="publication-title">Heat Transfer Enhancement in Dry Cask Storage for Nuclear Spent Fuel Using Additive High Density Inert Gas</p><p class="publication-authors"><strong>Hee Sang Yoo</strong>, Seung Hun Yoo, and Eung Soo Kim</p><p class="publication-journal"><em>Annals of Nuclear Energy</em>, 132, 108–118</p><p class="publication-tags"><span class="tag tag-nuclear-system" data-ko="원자력 시스템">Nuclear System</span></p></div>
             <a class="publication-link" href="https://doi.org/10.1016/j.anucene.2019.04.018" target="_blank" rel="noopener">DOI ↗</a>
           </li>
@@ -1494,18 +1608,20 @@
             <p class="section-kicker" data-ko="강의">Lecture</p>
             <h2 data-ko="개설 과목">Courses</h2>
           </div>
-          <p class="section-intro" data-ko="이번 학기 개설 과목입니다. 과목별 수강생 전용 공간은 필요할 때 열립니다.">Courses offered this semester. Each course has a students-only area that opens when needed.</p>
+          <p class="section-intro" data-ko="원자력의 기초를 함께 배웁니다. 수강생 전용 공간은 필요할 때 열립니다.">We learn the foundations of nuclear engineering together. Each course has a students-only area that opens when needed.</p>
         </div>
 
         <div class="lecture-semester">
           <span class="lecture-term" data-ko="2026학년도 2학기">2026 &middot; 2nd semester</span>
           <ul class="lecture-course-list">
             <li class="lecture-course">
+              <span class="lecture-course-icon is-major" aria-hidden="true"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="24" rx="19" ry="7.5"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(120 24 24)"/><circle class="nuc" cx="24" cy="24" r="4.2"/><circle class="el e1" cx="43" cy="24" r="2.6"/><circle class="el e2" cx="14.5" cy="7.5" r="2.6"/><circle class="el e3" cx="14.5" cy="40.5" r="2.6"/></svg><em data-ko="전공">Major</em></span>
               <div class="lecture-course-names"><span class="lecture-course-ko">핵공학개론2</span><span class="lecture-course-en">Introduction to Nuclear Engineering II</span></div>
               <a class="lecture-guide-link" href="lecture/ne2-guide.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg><span data-ko="학습 길잡이">Study guide</span></a>
               <div class="lecture-course-actions"><button class="lecture-student-tab" type="button" disabled aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg><span data-ko="수강생 전용">Students only</span><small data-ko="현재 비활성">Not available</small></button></div>
             </li>
             <li class="lecture-course">
+              <span class="lecture-course-icon is-general" aria-hidden="true"><svg viewBox="0 0 48 48"><path class="bulb" d="M24 7c-7 0-12 5-12 11.2 0 4 2 6.6 4.3 8.8 1.4 1.4 1.7 2.6 1.7 4V33h12v-2c0-1.4.3-2.6 1.7-4C34 24.800 36 22.200 36 18.200 36 12 31 7 24 7z"/><path class="base" d="M19.500 37h9M21 41h6"/><path class="spk s1" d="M40 6v7M36.500 9.500h7"/><path class="spk s2" d="M8 10v5M5.500 12.500h5"/></svg><em data-ko="교양">Elective</em></span>
               <div class="lecture-course-names"><span class="lecture-course-ko">현대핵과학발전과 미래기술: 핵과학, 방사선, 플라즈마</span><span class="lecture-course-en">Modern Nuclear Science and Future Technologies: Nuclear Science, Radiation, and Plasma</span></div>
               <button class="lecture-student-tab" type="button" disabled aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg><span data-ko="수강생 전용">Students only</span><small data-ko="현재 비활성">Not available</small></button>
             </li>
@@ -1516,6 +1632,7 @@
           <span class="lecture-term" data-ko="2027학년도 1학기 (예정)">2027 &middot; 1st semester (planned)</span>
           <ul class="lecture-course-list">
             <li class="lecture-course">
+              <span class="lecture-course-icon is-major" aria-hidden="true"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="24" rx="19" ry="7.5"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(120 24 24)"/><circle class="nuc" cx="24" cy="24" r="4.2"/><circle class="el e1" cx="43" cy="24" r="2.6"/><circle class="el e2" cx="14.5" cy="7.5" r="2.6"/><circle class="el e3" cx="14.5" cy="40.5" r="2.6"/></svg><em data-ko="전공">Major</em></span>
               <div class="lecture-course-names"><span class="lecture-course-ko">핵공학개론1</span><span class="lecture-course-en">Introduction to Nuclear Engineering I</span></div>
               <a class="lecture-guide-link" href="lecture/ne1-guide.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg><span data-ko="학습 길잡이 (초안)">Study guide (draft)</span></a>
               <div class="lecture-course-actions"><button class="lecture-student-tab" type="button" disabled aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg><span data-ko="수강생 전용">Students only</span><small data-ko="개설 예정">Coming soon</small></button></div>
@@ -1557,7 +1674,10 @@
         </div>
 
         <div class="join-welcome">
-          <p class="join-intro" data-ko="MONAMI 연구실은 원자력 시스템을 더 정확하고 효율적으로 해석하는 계산과학 연구에 관심 있는 학생을 기다립니다. 원자력 열수력, 다물리·다중스케일 해석, 입자 기반 수치해석, GPU 병렬계산 및 디지털트윈 기술에 관심이 있다면 함께 새로운 문제에 도전할 수 있습니다.">MONAMI Lab welcomes students who want to analyze nuclear systems more accurately and efficiently through computational science. If nuclear thermal hydraulics, multiphysics and multiscale analysis, particle-based numerical methods, GPU parallel computing, or digital twins spark your curiosity, come take on new problems with us.</p>
+          <div class="join-welcome-copy">
+            <p class="join-intro" data-ko="원리를 탐구하고, 새로운 것을 만들어내는 일을 좋아하는 학생을 기다립니다. 문제의 구조를 파고들어 모델과 코드로 풀어내고, 그 결과를 끝까지 이해하려는 사람과 친구처럼 함께 연구하고 싶습니다.">We are looking for students who love exploring first principles and building something new. We'd like to research like friends with people who dig into the structure of a problem, solve it with models and code, and want to understand the result all the way through.</p>
+
+          </div>
           <img class="join-welcome-image" src="figure/join-us-avatar.png" alt="MONAMI Lab welcome illustration">
         </div>
 
@@ -1571,9 +1691,11 @@
         </section>
 
         <div class="join-grid">
-          <article class="join-block">
-            <h3 data-ko="우리가 중요하게 생각하는 것">What We Value</h3>
-            <p data-ko="수치해석, 프로그래밍 또는 원자력공학 경험은 연구를 시작하는 데 도움이 되지만 필수는 아닙니다. 원자력 계산과학과 시뮬레이션 연구에 관심이 많고, 새로운 문제를 꾸준히 탐구하고 싶은 학생을 기다립니다.">Experience in numerical analysis, programming, or nuclear engineering helps you get started, but it is not required. We look for students who are genuinely curious about nuclear computational science and simulation and who enjoy working through new problems.</p>
+          <article class="join-block join-value-card">
+            <h3 data-ko="중요하게 생각하는 것">What We Value</h3>
+            <p class="join-value-lead" data-ko="필수는 아닙니다.">Not a requirement.</p>
+            <p data-ko="하지만 Python, MATLAB, C++ 등 중 하나의 언어라도 경험이 있다면 좋습니다.">But experience with at least one language&mdash;Python, MATLAB, or C++&mdash;is a plus.</p>
+            <ul class="join-langs" aria-label="Programming languages"><li>Python</li><li>MATLAB</li><li>C++</li></ul>
           </article>
           <article class="join-block">
             <h3 data-ko="지원 방법">How to Join</h3>
@@ -1879,12 +2001,16 @@
         { extension: 'webp', type: 'image' }
       ];
 
-      const placeholder = document.createElement('span');
-      placeholder.textContent = document.documentElement.lang === 'ko' ? '준비 중' : 'COMING SOON';
-      placeholder.dataset.ko = '준비 중';
-      placeholder.dataset.en = 'COMING SOON';
-      container.classList.add('publication-placeholder');
-      container.replaceChildren(placeholder);
+      const holder = container.querySelector('.pf-orig') || container;
+      const hasSim = holder !== container;
+      if (!hasSim) {
+        const placeholder = document.createElement('span');
+        placeholder.textContent = document.documentElement.lang === 'ko' ? '준비 중' : 'COMING SOON';
+        placeholder.dataset.ko = '준비 중';
+        placeholder.dataset.en = 'COMING SOON';
+        container.classList.add('publication-placeholder');
+        container.replaceChildren(placeholder);
+      }
 
       function tryMedia(index) {
         if (index >= candidates.length) return;
@@ -1902,7 +2028,7 @@
           video.preload = 'metadata';
           video.addEventListener('loadedmetadata', () => {
             container.classList.remove('publication-placeholder');
-            container.replaceChildren(video);
+            holder.replaceChildren(video);
             bindExpandableMedia(video, label);
             video.play().catch(() => {});
           }, { once: true });
@@ -1917,7 +2043,7 @@
           image.src = probe.src;
           image.alt = label;
           container.classList.remove('publication-placeholder');
-          container.replaceChildren(image);
+          holder.replaceChildren(image);
           bindExpandableMedia(image, label);
         };
         probe.onerror = () => tryMedia(index + 1);
@@ -1926,6 +2052,8 @@
 
       tryMedia(0);
     }
+
+    document.querySelectorAll('.featured-paper-anim[data-num]').forEach((box) => resolvePublicationMedia(box, box.dataset.num));
 
     document.querySelectorAll('.publication-list .publication-item.with-figure').forEach((item) => {
       const number = item.querySelector('.publication-number')?.textContent.trim();
@@ -2205,6 +2333,88 @@
       let width = 0, height = 0, dpr = 1, particles = [], vortices = [], frame = 0, running = false, rafId = 0;
       const pointer = { x: -9999, y: -9999, active: false };
 
+      /* Gate particles: the JBNU gate drawing is sampled into points. They start
+         scattered, then pull together into the gate; the cursor scatters them. */
+      let gate = [], gateImg = null, gateLive = false, gateFrame = 0, gateMask = null;
+      if (canvas.dataset.gate) {
+        gateImg = new Image();
+        gateImg.decoding = 'async';
+        gateImg.addEventListener('load', () => { if (width) { buildGate(); if (!running) draw(); } });
+        gateImg.src = canvas.dataset.gate;
+      }
+
+      function buildGate() {
+        gate = [];
+        if (!gateImg || !gateImg.naturalWidth || !width) return;
+        const iw = gateImg.naturalWidth, ih = gateImg.naturalHeight;
+        const scale = Math.max(width / iw, (height * 0.98) / ih);
+        const dw = iw * scale, dh = ih * scale;
+        const ox = (width - dw) / 2, oy = height - dh;
+        const step = 2;
+        const sw = Math.ceil(width / step), sh = Math.ceil(height / step);
+        const off = document.createElement('canvas');
+        off.width = sw; off.height = sh;
+        const octx = off.getContext('2d', { willReadFrequently: true });
+        octx.drawImage(gateImg, ox / step, oy / step, dw / step, dh / step);
+        const data = octx.getImageData(0, 0, sw, sh).data;
+        for (let j = 0; j < sh; j += 1) {
+          for (let i = 0; i < sw; i += 1) {
+            const k = (j * sw + i) * 4;
+            const lum = (data[k] + data[k + 1] + data[k + 2]) / 3;
+            if (lum < 60) continue;
+            gate.push({
+              hx: i * step + step / 2, hy: j * step + step / 2,
+              x: Math.random() * width, y: Math.random() * height, vx: 0, vy: 0,
+              lum: Math.min(1, 0.35 + lum / 200), delay: 8 + Math.random() * 110, ph: Math.random() * 6.28
+            });
+          }
+        }
+        if (gate.length > 22000) gate = gate.filter(() => Math.random() < 22000 / gate.length);
+        /* crisp line mask of the same drawing, faded in once the particles have settled */
+        gateMask = document.createElement('canvas');
+        gateMask.width = Math.round(width); gateMask.height = Math.round(height);
+        const mctx = gateMask.getContext('2d', { willReadFrequently: true });
+        mctx.drawImage(gateImg, ox, oy, dw, dh);
+        const md = mctx.getImageData(0, 0, gateMask.width, gateMask.height);
+        for (let k = 0; k < md.data.length; k += 4) {
+          const lum = (md.data[k] + md.data[k + 1] + md.data[k + 2]) / 3;
+          md.data[k] = 196; md.data[k + 1] = 238; md.data[k + 2] = 250;
+          md.data[k + 3] = Math.max(0, Math.min(255, (lum - 45) * 2.6));
+        }
+        mctx.putImageData(md, 0, 0);
+        gateFrame = 0;
+      }
+
+      function stepGate() {
+        if (!gateLive || !gate.length) return;
+        gateFrame += 1;
+        for (const g of gate) {
+          if (gateFrame < g.delay) { g.x += 0.35; if (g.x > width) g.x = 0; continue; }
+          const tx = g.hx + Math.sin(gateFrame * 0.02 + g.ph) * 0.7;
+          const ty = g.hy + Math.cos(gateFrame * 0.017 + g.ph) * 0.7;
+          g.vx = (g.vx + (tx - g.x) * 0.05) * 0.84;
+          g.vy = (g.vy + (ty - g.y) * 0.05) * 0.84;
+          if (pointer.active) {
+            const dx = g.x - pointer.x, dy = g.y - pointer.y, r2 = dx * dx + dy * dy;
+            if (r2 < 12100) { const f = (1 - r2 / 12100) * 5 / Math.sqrt(r2 + 1); g.vx += dx * f; g.vy += dy * f; }
+          }
+          g.x += g.vx; g.y += g.vy;
+        }
+      }
+
+      function drawGate() {
+        if (!gate.length) return;
+        const fade = Math.min(1, 0.25 + gateFrame / 60);
+        const settle = Math.max(0, Math.min(1, (gateFrame - 150) / 110));
+        if (gateMask && settle > 0) { ctx.globalAlpha = 0.6 * settle; ctx.drawImage(gateMask, 0, 0, width, height); }
+        ctx.fillStyle = '#e4f7fd';
+        for (const g of gate) {
+          ctx.globalAlpha = (0.35 + g.lum * 0.6) * fade;
+          ctx.fillRect(g.x - 0.75, g.y - 0.75, 1.6, 1.6);
+        }
+        ctx.globalAlpha = 1;
+      }
+
       function colour(t) {
         t = Math.max(0, Math.min(1, t));
         for (let i = 1; i < ramp.length; i += 1) {
@@ -2241,6 +2451,7 @@
           radius: Math.max(width, height) * (0.12 + Math.random() * 0.12),
           drift: 0.15 + Math.random() * 0.25
         }));
+        buildGate();
       }
 
       function velocity(x, y) {
@@ -2287,6 +2498,7 @@
           if (p.y < -6) p.y = height + 4;
           if (p.y > height + 6) p.y = -4;
         }
+        stepGate();
       }
 
       function draw() {
@@ -2312,6 +2524,7 @@
           ctx.fill();
         }
         ctx.globalAlpha = 1;
+        drawGate();
       }
 
       function loop() {
@@ -2330,13 +2543,15 @@
         const shouldRun = !stopped && !reduceMotion.matches && bandVisible();
         if (shouldRun && !running) {
           running = true;
+          gateLive = true;
           rafId = requestAnimationFrame(loop);
         } else if (!shouldRun && running) {
           running = false;
           cancelAnimationFrame(rafId);
         }
         if (reduceMotion.matches) {
-          for (let i = 0; i < 240; i += 1) step();
+          gateLive = true;
+          for (let i = 0; i < 360; i += 1) step();
           draw();
         }
       }
@@ -2367,172 +2582,854 @@
 
     startParticleField(document.querySelector('.hero-band .particle-field'));
 
-    /* Welcome intro: the JBNU gate drawing holds for 2 s, then scatters into particles
-       over 3 s behind the welcome text; a 5-second countdown runs throughout. */
+    /* Hero stats: numbers roll up from 1 when the band scrolls into view.
+       Counts come from the page itself; citations come from stats.json (edit that file to update). */
     (() => {
-      const root = document.documentElement;
-      const intro = document.querySelector('#intro');
-      if (!intro || !root.classList.contains('intro-active')) return;
-      const field = startParticleField(intro.querySelector('.particle-field'));
-      const gate = intro.querySelector('.intro-gate');
-      const ctx = gate.getContext('2d');
-      const number = intro.querySelector('.intro-count-number');
-      const ring = intro.querySelector('.intro-ring-progress');
-      const skip = intro.querySelector('.intro-skip');
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const total = 5;
-      const holdSeconds = 2;
-      let remaining = total;
-      let timer = 0;
-      let finished = false;
-      let scatterStart = 0;
-      let rafId = 0;
-      let width = 0, height = 0, dpr = 1;
-      let fit = null;
-      let particles = [];
-      const image = new Image();
-      image.decoding = 'async';
-      image.src = 'figure/intro/jbnu-gate.jpg';
-
-      function resize() {
-        width = intro.clientWidth;
-        height = intro.clientHeight;
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        gate.width = Math.round(width * dpr);
-        gate.height = Math.round(height * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        if (image.naturalWidth) {
-          const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
-          fit = { scale, x: (width - image.naturalWidth * scale) / 2, y: (height - image.naturalHeight * scale) / 2 };
+      const bar = document.querySelector('.hero-stats');
+      const items = [...document.querySelectorAll('.hero-stats .stat-num')];
+      if (!bar || !items.length) return;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function roll(el, delay) {
+        const to = Number(el.dataset.value);
+        const start = performance.now() + delay;
+        const dur = 1700;
+        function tick(now) {
+          const t = Math.max(0, Math.min(1, (now - start) / dur));
+          el.textContent = (1 + Math.round((to - 1) * (1 - Math.pow(1 - t, 4)))).toLocaleString();
+          if (t < 1) requestAnimationFrame(tick);
         }
+        requestAnimationFrame(tick);
       }
-
-      function drawImage(alpha) {
-        if (!fit) return;
-        ctx.globalAlpha = alpha;
-        ctx.drawImage(image, fit.x, fit.y, image.naturalWidth * fit.scale, image.naturalHeight * fit.scale);
-        ctx.globalAlpha = 1;
+      function init(data) {
+        items.forEach((el) => {
+          let n = 0;
+          if (el.dataset.json) n = Number(data[el.dataset.json]) || 0;
+          else if (el.dataset.count) n = document.querySelectorAll(el.dataset.count).length + (Number(el.dataset.plus) || 0);
+          if (!n) n = Number(el.dataset.to) || 0;
+          if (!n) { el.closest('.stat').hidden = true; return; }
+          el.dataset.value = n;
+          el.textContent = reduce ? n.toLocaleString() : '1';
+        });
+        if (reduce) return;
+        const io = new IntersectionObserver((entries) => {
+          if (!entries.some((e) => e.isIntersecting)) return;
+          io.disconnect();
+          items.filter((el) => el.dataset.value).forEach((el, i) => roll(el, i * 140));
+        }, { threshold: 0.35 });
+        io.observe(bar);
       }
-
-      function sample() {
-        const step = Math.max(2, Math.round(Math.sqrt((width * height) / 90000)));
-        const sw = Math.ceil(width / step), sh = Math.ceil(height / step);
-        const off = document.createElement('canvas');
-        off.width = sw; off.height = sh;
-        const octx = off.getContext('2d');
-        octx.drawImage(image, fit.x / step, fit.y / step, image.naturalWidth * fit.scale / step, image.naturalHeight * fit.scale / step);
-        const data = octx.getImageData(0, 0, sw, sh).data;
-        const cx = width / 2, cy = height * 0.55;
-        const maxR = Math.hypot(cx, cy);
-        particles = [];
-        for (let j = 0; j < sh; j += 1) {
-          for (let i = 0; i < sw; i += 1) {
-            const k = (j * sw + i) * 4;
-            const lum = (data[k] + data[k + 1] + data[k + 2]) / 3;
-            if (lum < 60) continue;
-            const x = i * step + step / 2, y = j * step + step / 2;
-            const r = Math.hypot(x - cx, y - cy) / maxR;
-            particles.push({
-              x, y, vx: 0, vy: 0, lum: Math.min(1, 0.35 + lum / 200),
-              delay: 0.3 + r * 1.3 + Math.random() * 0.4,
-              angle: Math.atan2(y - cy, x - cx) + (Math.random() - 0.5) * 1.2,
-              kick: 0.8 + Math.random() * 2.4,
-              spin: (Math.random() < 0.5 ? -1 : 1) * (0.4 + Math.random())
-            });
-          }
-        }
-        if (particles.length > 32000) particles = particles.filter(() => Math.random() < 32000 / particles.length);
-      }
-
-      function colour(t) {
-        if (t < 0.5) {
-          const k = t / 0.5;
-          return `rgb(${Math.round(225 - 225 * k)},${Math.round(238 - 58 * k)},${Math.round(250 - 34 * k)})`;
-        }
-        const k = (t - 0.5) / 0.5;
-        return `rgb(${Math.round(255 * k)},${Math.round(180 - 40 * k)},${Math.round(216 - 150 * k)})`;
-      }
-
-      const palette = Array.from({ length: 17 }, (_, i) => colour(i / 16));
-
-      function frame(now) {
-        const t = (now - scatterStart) / 1000;
-        ctx.clearRect(0, 0, width, height);
-        drawImage(Math.max(0, 1 - t / 0.8));
-        for (const p of particles) {
-          const local = t - p.delay;
-          if (local > 0) {
-            const swirl = 0.06 * p.spin;
-            p.vx += Math.cos(p.angle) * 0.09 * p.kick - p.vy * swirl;
-            p.vy += Math.sin(p.angle) * 0.09 * p.kick + p.vx * swirl - 0.015;
-            p.vx *= 0.985; p.vy *= 0.985;
-            p.x += p.vx; p.y += p.vy;
-          }
-          const life = Math.max(0, local) / 1.5;
-          const alpha = local <= 0 ? Math.min(1, t / 0.5) * p.lum : Math.max(0, 1 - life * life) * p.lum;
-          if (alpha <= 0.02) continue;
-          const speed = Math.min(1, Math.hypot(p.vx, p.vy) / 6);
-          ctx.globalAlpha = alpha;
-          ctx.fillStyle = local <= 0 ? '#e6f1fa' : palette[Math.round(speed * 16)];
-          const size = local <= 0 ? 1.7 : 1.8 + speed * 1.6;
-          ctx.fillRect(p.x - size / 2, p.y - size / 2, size, size);
-        }
-        ctx.globalAlpha = 1;
-        if (t < 3.3 && !finished) rafId = requestAnimationFrame(frame);
-      }
-
-      function scatter() {
-        intro.classList.add('is-scattering');
-        if (!fit || reduceMotion) {
-          gate.style.transition = 'opacity 1.2s ease';
-          gate.style.opacity = '0';
-          return;
-        }
-        sample();
-        scatterStart = performance.now();
-        rafId = requestAnimationFrame(frame);
-      }
-
-      function render() {
-        number.textContent = remaining;
-        ring.style.strokeDashoffset = String(1 - remaining / total);
-      }
-
-      function finish() {
-        if (finished) return;
-        finished = true;
-        clearInterval(timer);
-        cancelAnimationFrame(rafId);
-        try { sessionStorage.setItem('monami-intro-seen', '1'); } catch (_) {}
-        intro.classList.add('is-leaving');
-        setTimeout(() => {
-          root.classList.remove('intro-active');
-          intro.remove();
-          field?.stop();
-        }, 800);
-      }
-
-      function begin() {
-        resize();
-        drawImage(1);
-        render();
-        timer = setInterval(() => {
-          remaining -= 1;
-          if (remaining <= 0) { finish(); return; }
-          render();
-          if (remaining === total - holdSeconds) scatter();
-        }, 1000);
-      }
-
-      if (image.complete && image.naturalWidth) begin();
-      else {
-        image.addEventListener('load', begin, { once: true });
-        image.addEventListener('error', () => { begin(); }, { once: true });
-      }
-      window.addEventListener('resize', () => { if (!scatterStart) { resize(); drawImage(1); } });
-      skip.addEventListener('click', finish);
-      document.addEventListener('keydown', (event) => { if (event.key === 'Escape') finish(); });
+      fetch('stats.json?v=' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).catch(() => ({})).then(init);
     })();
   </script>
+<script>
+/* Highlighted-paper simulations: small particle demos drawn on canvas. */
+(function () {
+  var TAU = Math.PI * 2;
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function mix(a, b, t) { return a + (b - a) * t; }
+  function hex(c) { return [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)]; }
+  function lerpColor(stops, t) {
+    t = clamp(t, 0, 1) * (stops.length - 1);
+    var i = Math.min(stops.length - 2, Math.floor(t)), f = t - i, a = stops[i], b = stops[i + 1];
+    return [mix(a[0], b[0], f), mix(a[1], b[1], f), mix(a[2], b[2], f)];
+  }
+  function fadeAlpha(t, total) { return Math.min(1, t / 0.45, Math.max(0, (total - t) / 0.45)); }
+
+  /* ---------- shared: position-based particle fluid helpers ---------- */
+  function Grid(W, H, h) {
+    this.h = h; this.cols = Math.ceil(W / h) + 2; this.rows = Math.ceil(H / h) + 2;
+    this.head = new Int32Array(this.cols * this.rows);
+  }
+  Grid.prototype.build = function (P) {
+    var h = this.h, cols = this.cols, rows = this.rows;
+    this.head.fill(-1);
+    if (!this.next || this.next.length < P.length) this.next = new Int32Array(P.length + 64);
+    for (var i = 0; i < P.length; i++) {
+      var p = P[i];
+      var cx = clamp((p.x / h) | 0, 0, cols - 1), cy = clamp((p.y / h) | 0, 0, rows - 1);
+      var k = cy * cols + cx; p.cell = k;
+      this.next[i] = this.head[k]; this.head[k] = i;
+    }
+  };
+  /* pairwise separation; frozen particles act as static obstacles */
+  Grid.prototype.relax = function (P, s0, stiff) {
+    var cols = this.cols, head = this.head, next = this.next, s2 = s0 * s0;
+    for (var i = 0; i < P.length; i++) {
+      var p = P[i], k = p.cell, cx = k % cols, cy = (k / cols) | 0;
+      for (var oy = -1; oy <= 1; oy++) for (var ox = -1; ox <= 1; ox++) {
+        var nx = cx + ox, ny = cy + oy;
+        if (nx < 0 || ny < 0 || nx >= cols || ny >= this.rows) continue;
+        for (var j = head[ny * cols + nx]; j >= 0; j = next[j]) {
+          if (j <= i) continue;
+          var q = P[j], dx = q.x - p.x, dy = q.y - p.y, r2 = dx * dx + dy * dy;
+          if (r2 >= s2 || r2 < 1e-8) continue;
+          var r = Math.sqrt(r2), c = (s0 - r) / r * stiff;
+          var wp = p.frozen ? 0 : 1, wq = q.frozen ? 0 : 1, ws = wp + wq;
+          if (!ws) continue;
+          p.x -= dx * c * wp / ws; p.y -= dy * c * wp / ws;
+          q.x += dx * c * wq / ws; q.y += dy * c * wq / ws;
+        }
+      }
+    }
+  };
+
+  /* ============================================================
+     J16  pool boiling of a dielectric fluid (pressure + subcooling)
+     ============================================================ */
+  function simBoil(W, H, o) {
+    o = o || {}; var LB = o.labels !== false;
+    var floorY = H - 30, surfY = 38, t = 0, sites = [], bub = [], drops = [], rings = [], arrows = [], dots = [];
+    var ns = Math.max(6, Math.round(W / (o.v === 'oxide' ? 30 : 62))), i;
+    for (i = 0; i < ns; i++) sites.push({ x: (i + 0.5) * W / ns + rnd(-6, 6), timer: rnd(0, 1.6), per: rnd(0.8, 1.5), cur: null });
+    for (i = 0; i < 16; i++) arrows.push({ x: rnd(10, W - 10), p: rnd(0, 1) });
+    for (i = 0; i < 40; i++) dots.push({ x: rnd(0, W), y: rnd(surfY, floorY), s: rnd(0.4, 1.2) });
+    var span = floorY - surfY;
+    function step(dt) {
+      t += dt;
+      sites.forEach(function (s) {
+        if (s.cur) {
+          var b = s.cur; b.r += dt * b.gr; b.y = floorY - b.r * 0.85;
+          if (b.r >= b.rmax) { b.free = true; b.vy = -6; s.cur = null; s.timer = s.per * rnd(0.6, 1.2); }
+        } else {
+          s.timer -= dt;
+          if (s.timer <= 0) { var nb = { x: s.x, y: floorY, r: 0.8, gr: rnd(8, 13), rmax: o.v === 'oxide' ? rnd(3.2, 6) : rnd(5, 9.5), vy: 0, ph: rnd(0, TAU), free: false }; bub.push(nb); s.cur = nb; }
+        }
+      });
+      for (i = bub.length - 1; i >= 0; i--) {
+        var b = bub[i];
+        if (!b.free) continue;
+        var up = clamp((floorY - b.y) / span, 0, 1);
+        b.vy -= dt * (150 + b.r * 14); b.vy -= b.vy * dt * 2.4;
+        b.y += b.vy * dt; b.x += Math.sin(t * 6 + b.ph) * dt * 16;
+        b.r -= dt * (0.08 + 3.4 * up * up) * (6 / (b.r + 3));
+        if (b.r <= 0.9) { rings.push({ x: b.x, y: b.y, a: 1, r: 1.2 }); bub.splice(i, 1); continue; }
+        if (b.y - b.r <= surfY) {
+          for (var k = 0; k < 4; k++) drops.push({ x: b.x, y: surfY, vx: rnd(-30, 30), vy: rnd(-90, -40), a: 1 });
+          bub.splice(i, 1);
+        }
+      }
+      for (i = drops.length - 1; i >= 0; i--) { var d = drops[i]; d.vy += 300 * dt; d.x += d.vx * dt; d.y += d.vy * dt; d.a -= dt * 1.4; if (d.a <= 0 || d.y > surfY + 4) drops.splice(i, 1); }
+      for (i = rings.length - 1; i >= 0; i--) { var g = rings[i]; g.r += dt * 16; g.a -= dt * 2.2; if (g.a <= 0) rings.splice(i, 1); }
+      arrows.forEach(function (a) { a.p += dt * 0.32; if (a.p > 1) { a.p = 0; a.x = rnd(10, W - 10); } });
+    }
+    function draw(ctx) {
+      ctx.clearRect(0, 0, W, H);
+      var g = ctx.createLinearGradient(0, surfY, 0, floorY);
+      g.addColorStop(0, 'rgba(60,150,230,.10)'); g.addColorStop(1, 'rgba(255,120,70,.30)');
+      ctx.fillStyle = g; ctx.fillRect(0, surfY, W, floorY - surfY);
+      ctx.fillStyle = 'rgba(255,255,255,.035)'; ctx.fillRect(0, 0, W, surfY);
+      dots.forEach(function (d) { /* convection motes */
+        d.y -= 0.18 * d.s; d.x += Math.sin(t * 1.3 + d.y * 0.05) * 0.15;
+        if (d.y < surfY) { d.y = floorY; d.x = rnd(0, W); }
+        ctx.fillStyle = 'rgba(255,235,210,' + (0.10 + 0.25 * (1 - clamp((floorY - d.y) / span, 0, 1))) + ')'; ctx.fillRect(d.x, d.y, d.s * 1.4, d.s * 1.4);
+      });
+      /* surface */
+      ctx.beginPath(); ctx.moveTo(0, surfY);
+      for (var x = 0; x <= W; x += 6) ctx.lineTo(x, surfY + Math.sin(x * 0.05 + t * 2) * 1.2 + Math.sin(x * 0.13 - t * 3) * 0.6);
+      ctx.strokeStyle = 'rgba(170,225,255,.85)'; ctx.lineWidth = 1.4; ctx.stroke();
+      /* heater */
+      var hg = ctx.createLinearGradient(0, floorY, 0, H);
+      hg.addColorStop(0, '#ffa15c'); hg.addColorStop(0.35, '#e2502c'); hg.addColorStop(1, '#6a1f1a');
+      ctx.fillStyle = hg; ctx.fillRect(0, floorY, W, H - floorY);
+      ctx.fillStyle = 'rgba(255,230,180,' + (0.28 + 0.12 * Math.sin(t * 4)) + ')'; ctx.fillRect(0, floorY, W, 3);
+      ctx.strokeStyle = 'rgba(40,10,10,.35)'; ctx.lineWidth = 1;
+      for (var hx = 8; hx < W; hx += 16) { ctx.beginPath(); ctx.moveTo(hx, floorY + 8); ctx.lineTo(hx + 8, H - 4); ctx.stroke(); }
+      if (o.v === 'oxide') { ctx.fillStyle = 'rgba(40,10,5,.35)'; for (var ox = 3; ox < W; ox += 7) { ctx.fillRect(ox, floorY + 3 + ((ox * 7) % 5), 2, 2); } }
+      /* heat-flux arrows */
+      arrows.forEach(function (a) {
+        var y = floorY - a.p * span * 0.8, al = Math.sin(a.p * Math.PI) * 0.55;
+        ctx.strokeStyle = 'rgba(255,190,120,' + al + ')'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(a.x - 3, y + 3); ctx.lineTo(a.x, y); ctx.lineTo(a.x + 3, y + 3); ctx.stroke();
+      });
+      /* nucleation-site glow */
+      sites.forEach(function (s) {
+        var gl = ctx.createRadialGradient(s.x, floorY, 0, s.x, floorY, 16);
+        gl.addColorStop(0, 'rgba(255,220,160,' + (s.cur ? 0.7 : 0.25) + ')'); gl.addColorStop(1, 'rgba(255,160,80,0)');
+        ctx.fillStyle = gl; ctx.fillRect(s.x - 16, floorY - 16, 32, 22);
+      });
+      /* bubbles */
+      bub.forEach(function (b) {
+        var gr = ctx.createRadialGradient(b.x - b.r * 0.35, b.y - b.r * 0.35, b.r * 0.1, b.x, b.y, b.r);
+        gr.addColorStop(0, 'rgba(255,255,255,.85)'); gr.addColorStop(0.55, 'rgba(190,235,255,.22)'); gr.addColorStop(1, 'rgba(120,200,255,.35)');
+        ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, TAU); ctx.fillStyle = gr; ctx.fill();
+        ctx.lineWidth = 0.9; ctx.strokeStyle = 'rgba(215,245,255,.8)'; ctx.stroke();
+      });
+      rings.forEach(function (r) { ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, TAU); ctx.strokeStyle = 'rgba(190,235,255,' + r.a * 0.6 + ')'; ctx.lineWidth = 1; ctx.stroke(); });
+      drops.forEach(function (d) { ctx.fillStyle = 'rgba(200,238,255,' + d.a + ')'; ctx.fillRect(d.x, d.y, 1.8, 1.8); });
+      if (LB) {
+      /* labels */
+      ctx.font = '600 10.5px Inter, system-ui, sans-serif'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fillText('HEATER  q\u2033', 10, floorY + (H - floorY) / 2 + 1);
+      ctx.fillStyle = 'rgba(170,225,255,.9)'; ctx.textAlign = 'right'; ctx.fillText('dielectric fluid \u00b7 ΔT_sub', W - 10, 16);
+      ctx.fillStyle = 'rgba(255,200,140,.9)'; ctx.fillText('P \u2191', W - 10, floorY + (H - floorY) / 2 + 1); ctx.textAlign = 'left';
+      ctx.fillStyle = 'rgba(170,225,255,.9)'; ctx.fillText('CHF \u00b7 HTC', 10, 16);
+      }
+    }
+    return { step: step, draw: draw, still: 360 };
+  }
+
+  /* ============================================================
+     J12  EISPH-OSPD: dam break hits an elastic beam, which fractures
+     ============================================================ */
+  function simFSI(W, H, o) {
+    o = o || {}; var LB = o.labels !== false;
+    var floorY = H - 16, lw = 8, rw = W - 8, d = 5.0, h = d * 1.6, g = 560, T_LOOP = 8;
+    var P, t, gateUp, delta, dv, Fs, broken, brokeT, top, sparks, grid = new Grid(W, H, h);
+    var colW = Math.round(W * 0.2), colH = Math.round(H * 0.6);
+    var blk = o.v === 'block';
+    var bx = Math.round(W * 0.7), L = Math.round(H * (blk ? 0.5 : 0.7)), bw = blk ? 24 : 10, bcols = blk ? 5 : 3, brows = blk ? 12 : 17, brk = (blk ? 0.3 : 0.4) * L;
+    var dc = (blk ? 0.12 : 0.165) * L;
+    function init() {
+      P = []; t = 0; gateUp = 0; delta = 0; dv = 0; Fs = 0; broken = false; brokeT = 0; top = null; sparks = [];
+      for (var x = lw + d / 2; x < lw + colW; x += d) for (var y = floorY - d / 2; y > floorY - colH; y -= d)
+        P.push({ x: x + rnd(-0.3, 0.3), y: y, px: x, py: y, vx: 0, vy: 0, sp: 0 });
+    }
+    function bw_(s, Lb) { var u = clamp(s / Lb, 0, 1); return delta * u * u * (3 - u) / 2; }
+    init();
+    function step(dt) {
+      t += dt;
+      if (t > 0.35) gateUp = Math.min(1, (t - 0.35) * 3);
+      var gateX = lw + colW + 2, Leff = broken ? brk : L, i, p, F = 0;
+      for (i = 0; i < P.length; i++) { p = P[i]; p.vy += g * dt; p.px = p.x; p.py = p.y; p.x += p.vx * dt; p.y += p.vy * dt; }
+      grid.build(P);
+      for (var it = 0; it < 4; it++) {
+        grid.relax(P, d * 0.98, 0.55);
+        for (i = 0; i < P.length; i++) {
+          p = P[i];
+          if (p.y > floorY - d / 2) p.y = floorY - d / 2;
+          if (p.x < lw + d / 2) p.x = lw + d / 2;
+          if (p.x > rw - d / 2) p.x = rw - d / 2;
+          if (gateUp < 1 && p.px < gateX && p.x > gateX - d * 0.5 && p.py > floorY - colH - 20) p.x = gateX - d * 0.5;
+          /* elastic beam as obstacle */
+          var s = floorY - p.y;
+          if (s > -d && s < Leff + 4) {
+            var xc = bx + bw_(Math.max(s, 0), Leff), dx = p.x - xc, hw = bw / 2 + d * 0.5;
+            if (Math.abs(dx) < hw) {
+              var push = (dx < 0 ? -hw : hw) - dx;
+              /* particles resting on the beam top */
+              if (s > Leff - 1) { p.y = floorY - Leff - 1; } else { p.x += push; if (it === 0) F -= push; }
+            }
+          }
+        }
+      }
+      for (i = 0; i < P.length; i++) {
+        p = P[i];
+        p.vx = (p.x - p.px) / dt; p.vy = (p.y - p.py) / dt;
+        var v2 = p.vx * p.vx + p.vy * p.vy; if (v2 > 640000) { var f = 800 / Math.sqrt(v2); p.vx *= f; p.vy *= f; }
+        p.vx *= 0.9995; p.sp = Math.sqrt(v2);
+      }
+      /* beam dynamics (cantilever mode) */
+      Fs = mix(Fs, F, 0.12);
+      var K = broken ? 420 : (blk ? 160 : 70), Cc = broken ? 7 : 5.5, G = blk ? 900 : 540;
+      var acc = G * Fs - K * delta - Cc * dv;
+      dv += acc * dt; delta += dv * dt;
+      if (!broken && Math.abs(delta) > dc) {
+        broken = true; brokeT = t;
+        var s0 = brk;
+        top = { x: bx + bw_(s0, L), y: floorY - s0, vx: 55, vy: -95, rot: 0, w: 2.6, a: 1, ang0: delta / L * 1.5, L: L, delta0: delta, s0: s0 };
+        for (var q = 0; q < 26; q++) sparks.push({ x: top.x, y: top.y, vx: rnd(-90, 90), vy: rnd(-130, -10), a: 1 });
+        delta *= 0.5; dv *= 0.2;
+      }
+      if (top) { top.vy += g * 0.9 * dt; top.x += top.vx * dt; top.y += top.vy * dt; top.rot += top.w * dt; if (top.y > floorY - 4) { top.y = floorY - 4; top.vy *= -0.2; top.vx *= 0.5; top.w *= 0.5; } if (t - brokeT > 3.2) top.a = Math.max(0, top.a - dt * 0.8); }
+      for (i = sparks.length - 1; i >= 0; i--) { var sp = sparks[i]; sp.vy += 400 * dt; sp.x += sp.vx * dt; sp.y += sp.vy * dt; sp.a -= dt * 1.6; if (sp.a <= 0) sparks.splice(i, 1); }
+      if (t > T_LOOP) init();
+      step.t = t;
+    }
+    function beamPts(Leff, upTo) {
+      var pts = [];
+      for (var j = 0; j < brows; j++) {
+        var s = j * (upTo || L) / (brows - 1), row = [];
+        for (var i = 0; i < bcols; i++) row.push({ x: bx + (i - (bcols - 1) / 2) * bw / (bcols - 1) + bw_(s, Leff), y: floorY - s, s: s });
+        pts.push(row);
+      }
+      return pts;
+    }
+    function bondColor(strain) {
+      var c = lerpColor([[150, 190, 255], [255, 220, 120], [255, 90, 70]], strain);
+      return 'rgb(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ')';
+    }
+    function drawBonds(ctx, pts, Leff, alpha) {
+      ctx.globalAlpha = alpha;
+      for (var j = 0; j < pts.length; j++) for (var i = 0; i < bcols; i++) {
+        var a = pts[j][i], st = clamp(Math.abs(delta) / dc * (1 - a.s / Leff) * 1.1, 0, 1);
+        ctx.strokeStyle = bondColor(st); ctx.lineWidth = 1.1;
+        if (i + 1 < bcols) { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(pts[j][i + 1].x, pts[j][i + 1].y); ctx.stroke(); }
+        if (j + 1 < pts.length) {
+          var b = pts[j + 1][i]; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          if (i + 1 < bcols) { var c = pts[j + 1][i + 1]; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(c.x, c.y); ctx.stroke(); }
+        }
+        ctx.fillStyle = '#eaf3ff'; ctx.fillRect(a.x - 1.2, a.y - 1.2, 2.4, 2.4);
+      }
+      ctx.globalAlpha = 1;
+    }
+    function draw(ctx) {
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalAlpha = fadeAlpha(t, T_LOOP);
+      /* tank */
+      ctx.fillStyle = 'rgba(255,255,255,.05)'; ctx.fillRect(lw - 2, 0, 2, H); ctx.fillRect(rw, 0, 2, H);
+      ctx.fillStyle = '#0d2a4d'; ctx.fillRect(0, floorY, W, H - floorY);
+      ctx.fillStyle = 'rgba(160,200,255,.35)'; ctx.fillRect(0, floorY, W, 1.5);
+      /* gate */
+      if (gateUp < 1) { var gx = lw + colW + 2; ctx.fillStyle = 'rgba(220,235,255,.8)'; ctx.fillRect(gx, floorY - colH - 8 - gateUp * 90, 3, colH + 8); }
+      /* fluid */
+      for (var i = 0; i < P.length; i++) {
+        var p = P[i], f = clamp(p.sp / 260, 0, 1), c = lerpColor([[28, 104, 214], [60, 168, 255], [200, 240, 255]], f);
+        ctx.fillStyle = 'rgb(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ')';
+        ctx.beginPath(); ctx.arc(p.x, p.y, 2.55, 0, TAU); ctx.fill();
+      }
+      /* beam */
+      var Leff = broken ? brk : L;
+      drawBonds(ctx, beamPts(Leff, Leff), Leff, 1);
+      if (top && top.a > 0) {
+        ctx.save(); ctx.translate(top.x, top.y); ctx.rotate(top.rot + top.ang0);
+        ctx.translate(-bw_(top.s0, top.L) * 0 , 0);
+        var pts = [];
+        for (var j = 0; j < 8; j++) { var s = j * (L - brk) / 7, row = []; for (var q = 0; q < bcols; q++) row.push({ x: (q - (bcols - 1) / 2) * bw / (bcols - 1), y: -s, s: brk }); pts.push(row); }
+        drawBonds(ctx, pts, L, top.a); ctx.restore();
+      }
+      if (broken && t - brokeT < 1.6) {
+        var cx = bx + bw_(brk, brk) , cy = floorY - brk;
+        ctx.strokeStyle = 'rgba(255,90,70,' + (1 - (t - brokeT) / 1.6) + ')'; ctx.lineWidth = 1.6; ctx.beginPath();
+        ctx.moveTo(cx - 7, cy); ctx.lineTo(cx - 2, cy - 3); ctx.lineTo(cx + 1, cy + 3); ctx.lineTo(cx + 7, cy - 1); ctx.stroke();
+      }
+      sparks.forEach(function (s) { ctx.fillStyle = 'rgba(255,215,110,' + s.a + ')'; ctx.fillRect(s.x, s.y, 2, 2); });
+      if (LB) {
+      /* labels */
+      ctx.font = '600 10.5px Inter, system-ui, sans-serif'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(120,200,255,.95)'; ctx.fillText('EISPH  fluid', lw + 6, 16);
+      ctx.fillStyle = 'rgba(255,215,140,.95)'; ctx.textAlign = 'right'; ctx.fillText('OSPD  elastic beam', W - 12, 16); ctx.textAlign = 'left';
+      }
+      ctx.globalAlpha = 1;
+    }
+    return { step: step, draw: draw, still: 280, info: function () { return { t: t, delta: delta, broken: broken, Fs: Fs }; } };
+  }
+
+  /* ============================================================
+     J9  molten corium spreading with crust formation
+     ============================================================ */
+  function simCorium(W, H, o) {
+    o = o || {}; var LB = o.labels !== false;
+    var floorY = H - 26, d = 5.0, h = d * 1.6, g = 430, T_LOOP = 10.5;
+    var P, t, grid = new Grid(W, H, h), hist, nextSample, sprites = [], N_MAX = 720;
+    var honey = o.v === 'honey';
+    var stops = honey ? [[110, 56, 8], [190, 110, 18], [240, 160, 36], [255, 196, 70], [255, 226, 130]] : [[58, 29, 36], [140, 40, 28], [232, 78, 24], [255, 150, 40], [255, 214, 120]];
+    for (var b = 0; b < 24; b++) {
+      var c = lerpColor(stops, b / 23), cv = document.createElement('canvas'); cv.width = cv.height = 24;
+      var cx = cv.getContext('2d'), gr = cx.createRadialGradient(12, 12, 0, 12, 12, 12);
+      gr.addColorStop(0, 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',1)');
+      gr.addColorStop(0.5, 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',.7)');
+      gr.addColorStop(1, 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',0)');
+      cx.fillStyle = gr; cx.fillRect(0, 0, 24, 24); sprites.push(cv);
+    }
+    var spoutX = honey ? W * 0.3 : 36, spoutY = 34;
+    function init() { P = []; t = 0; hist = []; nextSample = 0; }
+    init();
+    function front() { var m = spoutX; for (var i = 0; i < P.length; i++) if (P[i].y > floorY - 14 && P[i].x > m) m = P[i].x; return m; }
+    function step(dt) {
+      t += dt;
+      if (t < (honey ? 4.6 : 4.2) && P.length < N_MAX) for (var e = 0; e < (honey ? 1 : 2); e++) P.push({ x: spoutX + rnd(-3, 3), y: spoutY + rnd(0, 6), px: 0, py: 0, vx: honey ? rnd(-4, 14) : rnd(28, 52), vy: rnd(10, 40), T: honey ? 0.62 : 1, frozen: false, sp: 0 });
+      var i, p;
+      for (i = 0; i < P.length; i++) {
+        p = P[i]; if (p.frozen) continue;
+        p.vy += g * dt; p.px = p.x; p.py = p.y; p.x += p.vx * dt; p.y += p.vy * dt;
+      }
+      grid.build(P);
+      for (var it = 0; it < 4; it++) {
+        grid.relax(P, d * 0.97, 0.55);
+        for (i = 0; i < P.length; i++) { p = P[i]; if (p.frozen) continue; if (p.y > floorY - d / 2) p.y = floorY - d / 2; if (p.x > W - 6) p.x = W - 6; if (p.x < 6) p.x = 6; }
+      }
+      for (i = 0; i < P.length; i++) {
+        p = P[i];
+        var onFloor = p.y > floorY - d * 1.3;
+        if (!honey) p.T -= dt * (0.085 + (onFloor ? 0.17 : 0) + (p.sp < 25 ? 0.03 : 0));
+        if (p.frozen) { p.vx = p.vy = 0; continue; }
+        p.vx = (p.x - p.px) / dt; p.vy = (p.y - p.py) / dt;
+        var cold = honey ? 0.34 : Math.pow(1 - clamp(p.T, 0, 1), 2.2);
+        var damp = Math.exp(-dt * (1.2 + 22 * cold + (onFloor ? 6 + 24 * (1 - clamp(p.T, 0, 1)) : 0)));
+        p.vx *= damp; p.vy *= (p.vy < 0 ? damp : Math.exp(-dt * 2 * (1 + 14 * cold)));
+        p.sp = Math.hypot(p.vx, p.vy);
+        if (!honey && p.T < 0.3 && p.sp < 40) { p.frozen = true; p.vx = p.vy = 0; }
+      }
+      if (t >= nextSample) { hist.push(front() - spoutX); nextSample += 0.15; }
+      if (t > T_LOOP) init();
+    }
+    function draw(ctx) {
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalAlpha = fadeAlpha(t, T_LOOP);
+      /* floor (concrete) with scale ticks */
+      var fg = ctx.createLinearGradient(0, floorY, 0, H); fg.addColorStop(0, '#33445a'); fg.addColorStop(1, '#1a2535');
+      ctx.fillStyle = fg; ctx.fillRect(0, floorY, W, H - floorY);
+      ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(0, floorY, W, 1.5);
+      ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.font = '500 9.5px Inter, system-ui, sans-serif'; ctx.textBaseline = 'middle';
+      if (LB && !honey) for (var x = spoutX, k = 0; x < W - 10; x += 60, k++) { ctx.fillRect(x, floorY + 1.5, 1, 6); ctx.fillText(k ? (k * 0.6).toFixed(1) + ' m' : '0', x + 3, floorY + 16); }
+      /* vessel */
+      ctx.fillStyle = '#2a3a52'; ctx.beginPath(); ctx.moveTo(spoutX - 30, 6); ctx.lineTo(spoutX + 30, 6); ctx.lineTo(spoutX + 8, spoutY - 2); ctx.lineTo(spoutX - 8, spoutY - 2); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = 'rgba(180,210,255,.5)'; ctx.lineWidth = 1; ctx.stroke();
+      var hot = t < 3.2 ? 1 : Math.max(0, 1 - (t - 3.2));
+      var sg = ctx.createRadialGradient(spoutX, spoutY, 0, spoutX, spoutY, 24); sg.addColorStop(0, 'rgba(255,200,90,' + 0.8 * hot + ')'); sg.addColorStop(1, 'rgba(255,120,40,0)');
+      ctx.fillStyle = sg; ctx.fillRect(spoutX - 24, spoutY - 24, 48, 48);
+      /* corium: dark crust first, then hot glow on top */
+      var i, p;
+      for (i = 0; i < P.length; i++) { p = P[i]; var bi = clamp(Math.round(clamp(p.T, 0, 1) * 23), 0, 23); ctx.globalAlpha = fadeAlpha(t, T_LOOP) * (p.frozen ? 1 : 0.95); ctx.drawImage(sprites[bi], p.x - 6.5, p.y - 6.5, 13, 13); }
+      ctx.globalCompositeOperation = 'lighter';
+      for (i = 0; i < P.length; i++) { p = P[i]; if (p.T > 0.55) { ctx.globalAlpha = fadeAlpha(t, T_LOOP) * (p.T - 0.55) * 0.16; ctx.drawImage(sprites[clamp(Math.round(p.T * 23), 0, 23)], p.x - 12, p.y - 12, 24, 24); } }
+      ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = fadeAlpha(t, T_LOOP);
+      /* front marker */
+      var fx = front();
+      if (LB && !honey && P.length > 20) {
+        ctx.setLineDash([3, 3]); ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(fx + 6, floorY - 40); ctx.lineTo(fx + 6, floorY); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.font = '600 10.5px Inter, system-ui, sans-serif'; ctx.fillText('L(t)', fx + 10, floorY - 36);
+      }
+      if (LB && !honey) {
+      /* mini chart: spreading length vs time */
+      var cw = 108, ch = 54, cx0 = W - cw - 12, cy0 = 12;
+      ctx.fillStyle = 'rgba(6,20,43,.72)'; ctx.fillRect(cx0, cy0, cw, ch); ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.strokeRect(cx0 + .5, cy0 + .5, cw, ch);
+      ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.moveTo(cx0 + 8, cy0 + 6); ctx.lineTo(cx0 + 8, cy0 + ch - 8); ctx.lineTo(cx0 + cw - 6, cy0 + ch - 8); ctx.stroke();
+      if (hist.length > 1) {
+        var maxL = W - spoutX - 20; ctx.beginPath();
+        for (i = 0; i < hist.length; i++) { var px = cx0 + 8 + (i * 0.15) / T_LOOP * (cw - 16), py = cy0 + ch - 8 - clamp(hist[i] / maxL, 0, 1) * (ch - 16); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+        ctx.strokeStyle = '#ffb347'; ctx.lineWidth = 1.8; ctx.stroke();
+        var lx = cx0 + 8 + ((hist.length - 1) * 0.15) / T_LOOP * (cw - 16), ly = cy0 + ch - 8 - clamp(hist[hist.length - 1] / maxL, 0, 1) * (ch - 16);
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(lx, ly, 2.4, 0, TAU); ctx.fill();
+      }
+      ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.font = '600 9.5px Inter, system-ui, sans-serif'; ctx.fillText('spreading length', cx0 + 12, cy0 + 9);
+      /* temperature legend */
+      var lg = ctx.createLinearGradient(110, 0, 210, 0); for (i = 0; i < stops.length; i++) lg.addColorStop(i / (stops.length - 1), 'rgb(' + stops[i].join(',') + ')');
+      ctx.fillStyle = lg; ctx.fillRect(110, 22, 100, 4); ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.font = '500 9.5px Inter, system-ui, sans-serif'; ctx.fillText('crust', 110, 14); ctx.textAlign = 'right'; ctx.fillText('melt', 210, 14); ctx.textAlign = 'left';
+      }
+      ctx.globalAlpha = 1;
+    }
+    return { step: step, draw: draw, still: 520, info: function () { return { t: t, n: P.length, front: front() - spoutX, frozen: P.filter(function (p) { return p.frozen; }).length }; } };
+  }
+
+  /* ============================================================
+     J6  three SPH variants on Rayleigh-Taylor instability
+     ============================================================ */
+  function simRT(W, H, o) {
+    o = o || {}; var LB = o.labels !== false;
+    var gap = 10, pw = (W - 2 * gap) / 3, top = LB ? 24 : 6, ph = H - top - 6, T_END = 6.6, T_LOOP = 7.6, t = 0;
+    var panels = [
+      { name: 'WCSPH', jit: 0.0017, x0: 0 }, { name: 'EISPH', jit: 0.0, x0: pw + gap }, { name: 'EICSPH', jit: 0.0007, x0: 2 * (pw + gap) }
+    ];
+    var sp = 4.2, nx = Math.round(pw / sp), ny = Math.round(ph / sp / 2) * 2;
+    var N = 4500, xs = [], ys = [];
+    panels.forEach(function (pn, k) {
+      pn.x = new Float32Array(N); pn.y = new Float32Array(N); pn.x0u = new Float32Array(N); pn.y0u = new Float32Array(N);
+      xs[k] = pn.x; ys[k] = pn.y;
+      scatter(pn);
+    });
+    function scatter(pn) { for (var n = 0; n < N; n++) { pn.x[n] = Math.random(); pn.y[n] = (n < N / 2 ? 0 : 0.5) + Math.random() * 0.5; } }
+    var amp = function (tt) { var u = clamp(tt / T_END, 0, 1); return 0.15 * u * u * (1 + 0.8 * u); };
+    function vel(u, v, A, out) {
+      out[0] = (A / 2) * Math.sin(2 * TAU * u) * Math.cos(Math.PI * v);
+      out[1] = -A * Math.cos(2 * TAU * u) * Math.sin(Math.PI * v);
+    }
+    var o1 = [0, 0], o2 = [0, 0];
+    function step(dt) {
+      t += dt;
+      if (t <= T_END) {
+        var A1 = amp(t), A2 = amp(t + dt * 0.5);
+        panels.forEach(function (pn) {
+          for (var n = 0; n < N; n++) {
+            var u = pn.x[n], v = pn.y[n];
+            vel(u, v, A1, o1); vel(u + o1[0] * dt * 0.5, v + o1[1] * dt * 0.5, A2, o2);
+            u += o2[0] * dt; v += o2[1] * dt;
+            pn.x[n] = clamp(u, 0.001, 0.999); pn.y[n] = clamp(v, 0.001, 0.999);
+          }
+        });
+      }
+      if (t > T_LOOP) {
+        t = 0;
+        panels.forEach(scatter);
+      }
+    }
+    function draw(ctx) {
+      ctx.clearRect(0, 0, W, H); ctx.globalAlpha = fadeAlpha(t, T_LOOP);
+      ctx.font = '600 10.5px Inter, system-ui, sans-serif'; ctx.textBaseline = 'middle';
+      panels.forEach(function (pn) {
+        if (LB) { ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fillText(pn.name, pn.x0 + 2, 11); }
+        ctx.save(); ctx.beginPath(); ctx.rect(pn.x0, top, pw, ph); ctx.clip();
+        ctx.fillStyle = 'rgba(255,255,255,.04)'; ctx.fillRect(pn.x0, top, pw, ph);
+        var j = pn.jit * pw, heavyStyle = 'rgba(70,170,255,.95)', lightStyle = 'rgba(255,176,64,.95)', n, X, Y;
+        ctx.fillStyle = heavyStyle;
+        /* particles started in the upper half are heavy (first half of the array) */
+        for (n = 0; n < N / 2; n++) { X = pn.x0 + pn.x[n] * pw + (j ? rnd(-j, j) : 0); Y = top + pn.y[n] * ph + (j ? rnd(-j, j) : 0); ctx.fillRect(X - 1.6, Y - 1.6, 3.2, 3.2); }
+        ctx.fillStyle = lightStyle;
+        for (n = N / 2 | 0; n < N; n++) { X = pn.x0 + pn.x[n] * pw + (j ? rnd(-j, j) : 0); Y = top + pn.y[n] * ph + (j ? rnd(-j, j) : 0); ctx.fillRect(X - 1.6, Y - 1.6, 3.2, 3.2); }
+        ctx.restore();
+        ctx.strokeStyle = 'rgba(255,255,255,.16)'; ctx.lineWidth = 1; ctx.strokeRect(pn.x0 + .5, top + .5, pw - 1, ph - 1);
+      });
+      if (LB) { ctx.fillStyle = 'rgba(70,170,255,.95)'; ctx.textAlign = 'right'; ctx.fillText('heavy', W - 2, 11); ctx.fillStyle = 'rgba(255,176,64,.95)'; ctx.fillText('light  \u2502', W - 42, 11); ctx.textAlign = 'left'; }
+      ctx.globalAlpha = 1;
+    }
+    return { step: step, draw: draw, still: 380 };
+  }
+
+  /* ============================================================
+     Shared look-up helpers for the extra sims
+     ============================================================ */
+  function heat(v) { var c = lerpColor([[28, 40, 110], [150, 30, 120], [235, 70, 60], [255, 170, 50], [255, 245, 200]], v); return 'rgb(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ')'; }
+  function tcol(v, a) { var c = lerpColor([[60, 140, 255], [170, 220, 255], [255, 200, 120], [255, 80, 50]], v); return 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + (a == null ? 1 : a) + ')'; }
+  function label(ctx, txt, x, y, col, al) { ctx.font = '600 10.5px Inter, system-ui, sans-serif'; ctx.textBaseline = 'middle'; ctx.fillStyle = col || 'rgba(255,255,255,.9)'; ctx.textAlign = al || 'left'; ctx.fillText(txt, x, y); ctx.textAlign = 'left'; }
+
+  /* ============================================================
+     J5 / J1  natural convection with temperature-carrying tracers
+     ============================================================ */
+  function simConvect(W, H, o) {
+    o = o || {}; var LB = o.labels !== false, cask = o.v === 'cask', N = cask ? 1000 : 900, P = [], t = 0, bx = 10, by = 10, bw = W - 20, bh = H - 20, i;
+    for (i = 0; i < N; i++) P.push({ u: Math.random(), v: Math.random(), T: Math.random(), hv: cask && Math.random() < 0.3 });
+    function vel(u, v) {
+      if (cask) return [Math.PI * 0.075 * Math.sin(2 * Math.PI * u) * Math.cos(Math.PI * v) * 2, 2 * Math.PI * 0.075 * Math.cos(2 * Math.PI * u) * Math.sin(Math.PI * v)];
+      return [-Math.PI * 0.11 * Math.sin(Math.PI * u) * Math.cos(Math.PI * v) * 1.1, Math.PI * 0.11 * Math.cos(Math.PI * u) * Math.sin(Math.PI * v) * 1.1];
+    }
+    function step(dt) {
+      t += dt;
+      for (var n = 0; n < N; n++) {
+        var p = P[n], a = vel(p.u, p.v), b = vel(p.u + a[0] * dt * 0.5, p.v + a[1] * dt * 0.5);
+        p.u += b[0] * dt; p.v += b[1] * dt;
+        if (p.hv) { p.u += 0; }
+        p.u = clamp(p.u, 0.002, 0.998); p.v = clamp(p.v, 0.002, 0.998);
+        var tgt, k;
+        if (cask) { var d = Math.abs(p.u - 0.5); tgt = d < 0.2 ? 1 : (d > 0.42 ? 0 : 0.35); k = d < 0.2 ? 2.4 : (d > 0.42 ? 2.2 : 0.2); }
+        else { tgt = 1 - p.u; k = p.u < 0.08 ? 5 : p.u > 0.92 ? 5 : 0.25; if (p.u < 0.08) tgt = 1; if (p.u > 0.92) tgt = 0; }
+        p.T += (tgt - p.T) * k * dt;
+        p.u += rnd(-1, 1) * 0.0012; p.v += rnd(-1, 1) * 0.0012;
+      }
+    }
+    function draw(ctx) {
+      ctx.clearRect(0, 0, W, H);
+      if (cask) {
+        var fg = ctx.createLinearGradient(bx + bw * 0.3, 0, bx + bw * 0.7, 0); fg.addColorStop(0, 'rgba(255,90,50,0)'); fg.addColorStop(0.5, 'rgba(255,140,60,.38)'); fg.addColorStop(1, 'rgba(255,90,50,0)');
+        ctx.fillStyle = fg; ctx.fillRect(bx + bw * 0.3, by, bw * 0.4, bh);
+        ctx.fillStyle = 'rgba(255,120,60,.9)'; var rw = bw * 0.035;
+        for (var q = -1; q <= 1; q++) { var rx = bx + bw * 0.5 + q * bw * 0.075 - rw / 2; var rg = ctx.createLinearGradient(0, by + bh * 0.1, 0, by + bh * 0.9); rg.addColorStop(0, '#ffcf70'); rg.addColorStop(1, '#ff5a2e'); ctx.fillStyle = rg; ctx.fillRect(rx, by + bh * 0.1, rw, bh * 0.8); }
+      } else {
+        ctx.fillStyle = 'rgba(255,90,60,.55)'; ctx.fillRect(bx - 5, by, 5, bh); ctx.fillStyle = 'rgba(80,160,255,.55)'; ctx.fillRect(bx + bw, by, 5, bh);
+        var hg = ctx.createLinearGradient(bx, 0, bx + bw * 0.25, 0); hg.addColorStop(0, 'rgba(255,90,60,.22)'); hg.addColorStop(1, 'rgba(255,90,60,0)'); ctx.fillStyle = hg; ctx.fillRect(bx, by, bw * 0.25, bh);
+      }
+      ctx.strokeStyle = 'rgba(190,220,255,.4)'; ctx.lineWidth = 1.2; ctx.strokeRect(bx, by, bw, bh);
+      for (var n = 0; n < N; n++) { var p = P[n]; ctx.fillStyle = tcol(p.T, 0.92); var r = p.hv ? 2.4 : 1.5; ctx.beginPath(); ctx.arc(bx + p.u * bw, by + (1 - p.v) * bh, r, 0, TAU); ctx.fill(); if (p.hv) { ctx.strokeStyle = 'rgba(210,170,255,.8)'; ctx.lineWidth = .8; ctx.stroke(); } }
+      if (LB) { if (cask) { label(ctx, 'He + heavy inert gas', bx + 6, by + 10, 'rgba(210,170,255,.95)'); label(ctx, 'fuel', W / 2, H - 4, 'rgba(255,200,140,.95)', 'center'); } else { label(ctx, 'hot', bx + 6, by + 10, 'rgba(255,140,110,.95)'); label(ctx, 'cold', W - 16, by + 10, 'rgba(130,190,255,.95)', 'right'); } }
+    }
+    return { step: step, draw: draw, still: 300 };
+  }
+
+  /* ============================================================
+     J13  steady incompressible flow + heat transfer around a heated cylinder
+     ============================================================ */
+  function simSteady(W, H, o) {
+    o = o || {}; var LB = o.labels !== false, cx = W * 0.32, cy = H / 2, R = H * 0.17, U = 70, T = [], N = 260, i, t = 0, lines = [];
+    function vel(x, y) { var dx = x - cx, dy = y - cy, r2 = dx * dx + dy * dy, r4 = r2 * r2; return [U * (1 - R * R * (dx * dx - dy * dy) / r4), -2 * U * R * R * dx * dy / r4]; }
+    function spawn(p) { p.x = rnd(-20, 0); p.y = rnd(6, H - 6); p.T = 0; p.h = []; }
+    for (i = 0; i < N; i++) { var p = { }; spawn(p); p.x = rnd(0, W); T.push(p); }
+    for (var yy = 0.14; yy < 0.9; yy += 0.095) { var x = 0, y = H * yy, pl = [[x, y]]; for (var k = 0; k < 400 && x < W; k++) { var v = vel(x, y), sp = Math.hypot(v[0], v[1]) || 1; x += v[0] / sp * 4; y += v[1] / sp * 4; if (Math.hypot(x - cx, y - cy) < R) break; pl.push([x, y]); } lines.push(pl); }
+    function step(dt) {
+      t += dt;
+      for (var n = 0; n < N; n++) {
+        var p = T[n], v = vel(p.x, p.y); p.h.push(p.x, p.y); if (p.h.length > 14) p.h.splice(0, 2);
+        p.x += v[0] * dt; p.y += v[1] * dt;
+        var r = Math.hypot(p.x - cx, p.y - cy);
+        if (r < R * 1.02) { spawn(p); continue; }
+        p.T += dt * 5.2 * Math.exp(-(r - R) / (R * 0.28)) * (1 - p.T) - dt * 0.18 * p.T;
+        if (p.x > W + 6 || p.y < -6 || p.y > H + 6) spawn(p);
+      }
+    }
+    function draw(ctx) {
+      ctx.clearRect(0, 0, W, H);
+      ctx.strokeStyle = 'rgba(160,200,255,.13)'; ctx.lineWidth = 1; ctx.setLineDash([3, 4]);
+      lines.forEach(function (pl) { ctx.beginPath(); pl.forEach(function (q, k) { k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); ctx.stroke(); }); ctx.setLineDash([]);
+      var wg = ctx.createRadialGradient(cx + R * 1.8, cy, R * 0.4, cx + R * 2.6, cy, R * 3.6); wg.addColorStop(0, 'rgba(255,110,60,.26)'); wg.addColorStop(1, 'rgba(255,110,60,0)'); ctx.fillStyle = wg; ctx.fillRect(cx, cy - R * 3.5, W - cx, R * 7);
+      for (var n = 0; n < N; n++) {
+        var p = T[n]; if (p.h.length > 3) { ctx.beginPath(); ctx.moveTo(p.h[0], p.h[1]); for (var k = 2; k < p.h.length; k += 2) ctx.lineTo(p.h[k], p.h[k + 1]); ctx.lineTo(p.x, p.y); ctx.strokeStyle = tcol(p.T, 0.55); ctx.lineWidth = 1.2; ctx.stroke(); }
+        ctx.fillStyle = tcol(p.T, 1); ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, TAU); ctx.fill();
+      }
+      var cg = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.3, R * 0.1, cx, cy, R); cg.addColorStop(0, '#ffd27a'); cg.addColorStop(1, '#e2432a');
+      ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill(); ctx.strokeStyle = 'rgba(255,230,190,.8)'; ctx.lineWidth = 1.2; ctx.stroke();
+      if (LB) { label(ctx, 'steady state \u00b7 T', 10, 14, 'rgba(255,255,255,.9)'); label(ctx, '\u2192 U', 10, H - 10, 'rgba(160,200,255,.9)'); }
+    }
+    return { step: step, draw: draw, still: 200 };
+  }
+
+  /* ============================================================
+     J2 / J7 / J14  multi-GPU domain decomposition with load balancing
+     ============================================================ */
+  function simGPU(W, H, o) {
+    o = o || {}; var LB = o.labels !== false, mode = o.v || 'slosh', N = 900, P = [], t = 0, i, pad = 8, bw = W - 2 * pad, bh = H - 2 * pad - (LB ? 14 : 0), by0 = pad + (LB ? 14 : 0);
+    var pal = [[77, 184, 255], [124, 240, 176], [255, 209, 102], [255, 143, 163]];
+    var b = [0.25, 0.5, 0.75], hy = 0.5, hb = [0.5, 0.5];
+    for (i = 0; i < N; i++) {
+      var q = { };
+      if (mode === 'spread') { q.x0 = Math.random() * 0.16; q.y0 = Math.random() * 0.62; }
+      else if (mode === 'swirl') { var a = Math.random() * TAU, r = Math.sqrt(Math.random()) * 0.27; q.x0 = 0.5 + Math.cos(a) * r * (bh / bw) * 1.0; q.y0 = 0.5 + Math.sin(a) * r; q.r = r; q.a = a; }
+      else { q.x0 = Math.random(); q.y0 = Math.random() * 0.5; }
+      P.push(q);
+    }
+    function pos(q, tt) {
+      if (mode === 'spread') { var s = clamp(tt / 6, 0, 1); s = s * s * (3 - 2 * s); var k = 1 + 4.6 * s; return [q.x0 * k + 0.02 * s, 1 - q.y0 / (1 + 1.6 * s) * (1 / (1 + 0.5 * s)) - 0.02]; }
+      if (mode === 'swirl') { var w = 1.6 / (0.25 + q.r * 2.2); var aa = q.a + w * tt * 0.6; return [0.5 + Math.cos(aa) * q.r * (bh / bw) + 0.12 * Math.sin(tt * 0.7), 0.5 + Math.sin(aa) * q.r]; }
+      var th = 0.2 * Math.sin(tt * 1.4); return [clamp(q.x0 + 0.02 * Math.sin(tt * 1.4 + q.y0 * 9), 0.01, 0.99), 1 - (q.y0 + (q.x0 - 0.5) * th * (0.3 + 0.7 * (q.y0 / 0.5)) + 0.03 * Math.sin(tt * 1.4) * Math.cos(Math.PI * q.x0))];
+    }
+    var cur = [];
+    function step(dt) {
+      t += dt; var tt = t % 8, xs = [], ys = [], n;
+      for (n = 0; n < N; n++) { var p = pos(P[n], tt); cur[n] = p; xs.push(p[0]); ys.push(p[1]); }
+      function qt(arr, f) { var a = arr.slice().sort(function (x, y) { return x - y; }); return a[Math.floor(f * (a.length - 1))]; }
+      if (mode === 'swirl') {
+        var my = qt(ys, 0.5); hy = mix(hy, my, 0.12);
+        var lo = [], hi = []; for (n = 0; n < N; n++) (ys[n] < hy ? lo : hi).push(xs[n]);
+        hb[0] = mix(hb[0], qt(lo, 0.5), 0.12); hb[1] = mix(hb[1], qt(hi, 0.5), 0.12);
+      } else for (var k = 0; k < 3; k++) b[k] = mix(b[k], qt(xs, (k + 1) / 4), 0.12);
+    }
+    function owner(p) {
+      if (mode === 'swirl') { var row = p[1] < hy ? 0 : 1; return row * 2 + (p[0] < hb[row] ? 0 : 1); }
+      return p[0] < b[0] ? 0 : p[0] < b[1] ? 1 : p[0] < b[2] ? 2 : 3;
+    }
+    function draw(ctx) {
+      ctx.clearRect(0, 0, W, H);
+      var x, y;
+      /* tinted subdomains */
+      function rect(x0, y0, x1, y1, c) { ctx.fillStyle = 'rgba(' + c.join(',') + ',.09)'; ctx.fillRect(pad + x0 * bw, by0 + y0 * bh, (x1 - x0) * bw, (y1 - y0) * bh); }
+      if (mode === 'swirl') { rect(0, 0, hb[0], hy, pal[0]); rect(hb[0], 0, 1, hy, pal[1]); rect(0, hy, hb[1], 1, pal[2]); rect(hb[1], hy, 1, 1, pal[3]); }
+      else { rect(0, 0, b[0], 1, pal[0]); rect(b[0], 0, b[1], 1, pal[1]); rect(b[1], 0, b[2], 1, pal[2]); rect(b[2], 0, 1, 1, pal[3]); }
+      for (var n = 0; n < N; n++) { var p = cur[n]; if (!p) continue; var c = pal[owner(p)]; ctx.fillStyle = 'rgb(' + c.join(',') + ')'; ctx.fillRect(pad + p[0] * bw - 1.3, by0 + p[1] * bh - 1.3, 2.6, 2.6); }
+      ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1.2; ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      if (mode === 'swirl') { ctx.moveTo(pad, by0 + hy * bh); ctx.lineTo(pad + bw, by0 + hy * bh); ctx.moveTo(pad + hb[0] * bw, by0); ctx.lineTo(pad + hb[0] * bw, by0 + hy * bh); ctx.moveTo(pad + hb[1] * bw, by0 + hy * bh); ctx.lineTo(pad + hb[1] * bw, by0 + bh); }
+      else b.forEach(function (v) { ctx.moveTo(pad + v * bw, by0); ctx.lineTo(pad + v * bw, by0 + bh); });
+      ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = 'rgba(190,220,255,.35)'; ctx.strokeRect(pad + .5, by0 + .5, bw, bh);
+      if (LB) { label(ctx, mode === 'swirl' ? '2D staggered decomposition' : mode === 'spread' ? 'rebalancing as the melt spreads' : 'dynamic load balancing', pad, 9, 'rgba(255,255,255,.9)'); for (var g = 0; g < 4; g++) label(ctx, 'GPU' + g, W - pad - 4 - (3 - g) * 40, 9, 'rgb(' + pal[g].join(',') + ')', 'right'); }
+    }
+    return { step: step, draw: draw, still: 200 };
+  }
+
+  /* ============================================================
+     J3 / J4  PBD-fluid with a falling sphere / grains
+     ============================================================ */
+  function simImpact(W, H, o) {
+    o = o || {}; var LB = o.labels !== false, grains = o.v === 'grains', d = 5.2, g = 520, floorY = H - 12, lw = 8, rw = W - 8, h = d * 1.6, T_LOOP = 6.2;
+    var grid = new Grid(W, H, h * 1.7), P, G, ball, t, i, waterTop = floorY - H * 0.42;
+    function init() {
+      P = []; G = []; t = 0;
+      for (var y = floorY - d / 2; y > waterTop; y -= d) for (var x = lw + d / 2; x < rw - d / 2; x += d) P.push({ x: x + rnd(-0.3, 0.3), y: y, px: x, py: y, vx: 0, vy: 0, sp: 0, r: d / 2, w: 1, grain: false });
+      for (i = 0; i < 90; i++) P.push(null); P.length -= 90;
+      if (grains) { for (i = 0; i < 22; i++) P.push({ x: W * 0.5 + rnd(-24, 24), y: -rnd(8, 120), px: 0, py: 0, vx: rnd(-12, 12), vy: rnd(0, 40), sp: 0, r: rnd(5.2, 7.2), w: 0.18, grain: true, hue: rnd(0, 1) }); }
+      else ball = { x: W * 0.5, y: -14, vx: 0, vy: 40, r: Math.max(11, H * 0.075) };
+    }
+    init();
+    function step(dt) {
+      t += dt; var p, q, it, n;
+      for (n = 0; n < P.length; n++) { p = P[n]; p.vy += g * dt; p.px = p.x; p.py = p.y; p.x += p.vx * dt; p.y += p.vy * dt; }
+      if (ball) { ball.vy += g * 0.9 * dt; ball.y += ball.vy * dt; ball.x += ball.vx * dt; }
+      grid.h = h * 1.7; grid.build(P);
+      for (it = 0; it < 4; it++) {
+        relaxVar(grid, P, 0.98, 0.5);
+        for (n = 0; n < P.length; n++) {
+          p = P[n]; if (p.y > floorY - p.r) p.y = floorY - p.r; if (p.x < lw + p.r) p.x = lw + p.r; if (p.x > rw - p.r) p.x = rw - p.r;
+          if (ball) { var dx = p.x - ball.x, dy = p.y - ball.y, rr = ball.r + p.r + 0.4, r2 = dx * dx + dy * dy; if (r2 < rr * rr && r2 > 1e-6) { var r = Math.sqrt(r2); p.x = ball.x + dx / r * rr; p.y = ball.y + dy / r * rr; } }
+        }
+      }
+      var drag = 0; for (n = 0; n < P.length; n++) {
+        p = P[n]; p.vx = (p.x - p.px) / dt; p.vy = (p.y - p.py) / dt;
+        if (ball) { var ddx = p.x - ball.x, ddy = p.y - ball.y; if (ddx * ddx + ddy * ddy < (ball.r + 6) * (ball.r + 6)) drag += p.vy; }
+        var sp = Math.hypot(p.vx, p.vy); if (sp > 700) { p.vx *= 700 / sp; p.vy *= 700 / sp; } p.sp = sp;
+        if (p.grain && p.y > waterTop + 4) { p.vx *= 0.99; p.vy *= (1 - 1.8 * dt); }
+      }
+      if (ball && ball.y > waterTop - ball.r) { ball.vy *= (1 - 1.2 * dt); }
+      if (t > T_LOOP) init();
+    }
+    function draw(ctx) {
+      ctx.clearRect(0, 0, W, H); ctx.globalAlpha = fadeAlpha(t, T_LOOP);
+      ctx.fillStyle = 'rgba(255,255,255,.05)'; ctx.fillRect(lw - 3, 0, 3, H); ctx.fillRect(rw, 0, 3, H);
+      ctx.fillStyle = '#0d2a4d'; ctx.fillRect(0, floorY, W, H - floorY);
+      var n, p;
+      for (n = 0; n < P.length; n++) {
+        p = P[n]; if (p.grain) continue;
+        var f = clamp(p.sp / 240, 0, 1), c = lerpColor([[24, 92, 200], [60, 168, 255], [215, 245, 255]], f);
+        ctx.fillStyle = 'rgb(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ')'; ctx.beginPath(); ctx.arc(p.x, p.y, 2.55, 0, TAU); ctx.fill();
+      }
+      for (n = 0; n < P.length; n++) { p = P[n]; if (!p.grain) continue; var gg = ctx.createRadialGradient(p.x - p.r * 0.3, p.y - p.r * 0.3, 1, p.x, p.y, p.r); gg.addColorStop(0, '#ffd9a0'); gg.addColorStop(1, '#b05a22'); ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, TAU); ctx.fill(); ctx.strokeStyle = 'rgba(60,25,5,.6)'; ctx.lineWidth = 1; ctx.stroke(); }
+      if (ball) { var bg = ctx.createRadialGradient(ball.x - ball.r * 0.35, ball.y - ball.r * 0.35, 1, ball.x, ball.y, ball.r); bg.addColorStop(0, '#ffffff'); bg.addColorStop(1, '#8fa4c4'); ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.r, 0, TAU); ctx.fill(); }
+      if (LB) { label(ctx, grains ? 'SPH water + DEM grains' : 'water entry \u00b7 wettability', lw + 4, 12, 'rgba(255,255,255,.9)'); }
+      ctx.globalAlpha = 1;
+    }
+    return { step: step, draw: draw, still: 220 };
+  }
+  /* separation with per-particle radius and inverse mass */
+  function relaxVar(grid, P, k, stiff) {
+    var cols = grid.cols, head = grid.head, next = grid.next;
+    for (var i = 0; i < P.length; i++) {
+      var p = P[i], kk = p.cell, cx = kk % cols, cy = (kk / cols) | 0;
+      for (var oy = -1; oy <= 1; oy++) for (var ox = -1; ox <= 1; ox++) {
+        var nx = cx + ox, ny = cy + oy; if (nx < 0 || ny < 0 || nx >= cols || ny >= grid.rows) continue;
+        for (var j = head[ny * cols + nx]; j >= 0; j = next[j]) {
+          if (j <= i) continue; var q = P[j], dx = q.x - p.x, dy = q.y - p.y, s0 = (p.r + q.r) * k, r2 = dx * dx + dy * dy;
+          if (r2 >= s0 * s0 || r2 < 1e-8) continue;
+          var r = Math.sqrt(r2), c = (s0 - r) / r * stiff, wp = p.w, wq = q.w, ws = wp + wq;
+          p.x -= dx * c * wp / ws; p.y -= dy * c * wp / ws; q.x += dx * c * wq / ws; q.y += dy * c * wq / ws;
+        }
+      }
+    }
+  }
+
+  /* ============================================================
+     J8  steam-explosion shock wave in a reactor cavity
+     ============================================================ */
+  function simShock(W, H, o) {
+    o = o || {}; var LB = o.labels !== false, N = 1100, P = [], t = 0, T_LOOP = 4.2, c0 = 150;
+    var x0 = 14, x1 = W - 14, y0 = H * 0.2, y1 = H - 14, sx = W * 0.5, sy = y1 - 26, i;
+    for (i = 0; i < N; i++) P.push({ x: rnd(x0, x1), y: rnd(y0, y1) });
+    var srcs = [[sx, sy], [2 * x0 - sx, sy], [2 * x1 - sx, sy], [sx, 2 * y1 - sy]];
+    function disp(p, tt) {
+      var dxs = 0, dys = 0, a = 0, R = c0 * (tt - 0.35);
+      if (R <= 0) return [0, 0, 0];
+      srcs.forEach(function (s, k) { var dx = p.x - s[0], dy = p.y - s[1], r = Math.hypot(dx, dy) + 0.01, e = (r - R) / 14, am = Math.exp(-e * e) * (k ? 0.7 : 1) * Math.max(0, 1 - R / 520) * 6; dxs += dx / r * am; dys += dy / r * am; a += am; });
+      return [dxs, dys, a];
+    }
+    function step(dt) { t += dt; if (t > T_LOOP) t = 0; }
+    function draw(ctx) {
+      ctx.clearRect(0, 0, W, H);
+      var a = fadeAlpha(t, T_LOOP); ctx.globalAlpha = a;
+      /* concrete cavity and vessel */
+      ctx.fillStyle = '#2a3a52'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = '#071a33'; ctx.fillRect(x0, y0 - 6, x1 - x0, y1 - y0 + 6);
+      var vg = ctx.createLinearGradient(0, 0, 0, y0 + 16); vg.addColorStop(0, '#7f93b2'); vg.addColorStop(1, '#46597a'); ctx.fillStyle = vg; ctx.beginPath(); ctx.moveTo(W * 0.2, 0); ctx.quadraticCurveTo(W * 0.5, y0 * 2.4, W * 0.8, 0); ctx.lineTo(W * 0.8, 0); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(70,150,230,.18)'; ctx.fillRect(x0, y0 + 20, x1 - x0, y1 - y0 - 20);
+      ctx.strokeStyle = 'rgba(200,225,255,.4)'; ctx.lineWidth = 1.2; ctx.strokeRect(x0 + .5, y0 - 5.5, x1 - x0, y1 - y0 + 5);
+      /* fireball / source */
+      var fb = Math.max(0, 1 - t / 1.1); if (t > 0.3) { var fg = ctx.createRadialGradient(sx, sy, 0, sx, sy, 10 + (t - 0.3) * 40); fg.addColorStop(0, 'rgba(255,240,180,' + 0.9 * fb + ')'); fg.addColorStop(0.5, 'rgba(255,140,50,' + 0.5 * fb + ')'); fg.addColorStop(1, 'rgba(255,90,40,0)'); ctx.fillStyle = fg; ctx.fillRect(sx - 80, sy - 80, 160, 160); }
+      /* particles */
+      for (i = 0; i < N; i++) { var p = P[i], d = disp(p, t), v = clamp(d[2] * 0.9, 0, 1); ctx.fillStyle = v < 0.05 ? 'rgba(150,200,255,.42)' : tcol(1 - v * 0.9 + 0.1 * 0, 0.4 + 0.6 * v); var X = p.x + d[0], Y = p.y + d[1]; ctx.fillRect(X - 1, Y - 1, 2 + v * 1.4, 2 + v * 1.4); }
+      /* shock rings clipped to cavity */
+      ctx.save(); ctx.beginPath(); ctx.rect(x0, y0 - 5, x1 - x0, y1 - y0 + 5); ctx.clip();
+      var R = c0 * (t - 0.35); if (R > 0) srcs.forEach(function (s, k) { ctx.beginPath(); ctx.arc(s[0], s[1], R, 0, TAU); ctx.strokeStyle = 'rgba(220,245,255,' + (k ? 0.3 : 0.75) * Math.max(0, 1 - R / 520) + ')'; ctx.lineWidth = k ? 1 : 1.6; ctx.stroke(); });
+      ctx.restore();
+      if (LB) { label(ctx, 'steam explosion', x0 + 6, y0 + 8, 'rgba(255,200,140,.95)'); label(ctx, 'reactor cavity', x1 - 6, y0 + 8, 'rgba(255,255,255,.85)', 'right'); }
+      ctx.globalAlpha = 1;
+    }
+    return { step: step, draw: draw, still: 150 };
+  }
+
+  /* ============================================================
+     J10  shaped-charge jet penetrating concrete
+     ============================================================ */
+  function simJet(W, H, o) {
+    o = o || {}; var LB = o.labels !== false, T_LOOP = 4.6, t = 0, cell = 5, tx = W * 0.42, ty0 = 10, ty1 = H - 10, cy = H / 2;
+    var cells, debris, cracks, tip, vTip, depthMax = W * 0.5, i;
+    function init() {
+      t = 0; debris = []; cracks = []; tip = 0; vTip = 360; cells = [];
+      for (var x = tx; x < W - 8; x += cell) for (var y = ty0; y < ty1; y += cell) cells.push({ x: x, y: y, alive: true, s: rnd(0.78, 1) });
+    }
+    init();
+    function step(dt) {
+      t += dt; var depth = Math.max(0, tip - 0);
+      if (t > 0.4 && tip < depthMax) { vTip = 340 * Math.exp(-tip / (depthMax * 0.55)) + 22; tip += vTip * dt; }
+      var tipX = tx + tip, r = 5 + 5 * Math.exp(-tip / 80) * 1.2 + tip * 0.045;
+      for (var k = 0; k < cells.length; k++) { var c = cells[k]; if (!c.alive) continue; if (c.x < tipX && Math.abs(c.y - cy) < r) { c.alive = false; var dy = c.y - cy; debris.push({ x: c.x, y: c.y, vx: -rnd(30, 230) * (1 - tip / (depthMax * 1.4)) + rnd(-20, 40), vy: dy * rnd(2, 5) + rnd(-50, 50), a: 1, s: c.s, sz: rnd(2, 4.2) }); } }
+      if (t > 0.4 && tip < depthMax && Math.random() < 0.5) cracks.push({ x: tipX, y: cy, a: 1, ang: rnd(-1.2, 1.2) + (Math.random() < 0.5 ? 0 : Math.PI), len: rnd(14, 38) * (1 + tip / 220), g: 0 });
+      cracks.forEach(function (c) { c.g = Math.min(1, c.g + dt * 4); c.a -= dt * 0.18; });
+      for (i = debris.length - 1; i >= 0; i--) { var d = debris[i]; d.vy += 260 * dt; d.x += d.vx * dt; d.y += d.vy * dt; d.a -= dt * 0.9; if (d.a <= 0 || d.y > H) debris.splice(i, 1); }
+      if (t > T_LOOP) init();
+    }
+    function draw(ctx) {
+      ctx.clearRect(0, 0, W, H); ctx.globalAlpha = fadeAlpha(t, T_LOOP);
+      /* concrete */
+      ctx.fillStyle = '#6c7c93'; ctx.fillRect(tx, ty0, W - 8 - tx, ty1 - ty0);
+      for (var k = 0; k < cells.length; k++) { var c = cells[k]; if (c.alive) { ctx.fillStyle = 'rgba(' + (88 + c.s * 50 | 0) + ',' + (104 + c.s * 46 | 0) + ',' + (128 + c.s * 40 | 0) + ',1)'; ctx.fillRect(c.x, c.y, cell, cell); } else { ctx.fillStyle = '#0b1a30'; ctx.fillRect(c.x, c.y, cell, cell); } }
+      ctx.strokeStyle = 'rgba(20,32,52,.8)'; ctx.lineWidth = 1;
+      cracks.forEach(function (c) { if (c.a <= 0) return; ctx.globalAlpha = Math.max(0, c.a) * 0.85 * fadeAlpha(t, T_LOOP); ctx.beginPath(); ctx.moveTo(c.x, c.y); var L = c.len * c.g, mx = c.x + Math.cos(c.ang) * L * 0.5 + 3, my = c.y + Math.sin(c.ang) * L * 0.5; ctx.lineTo(mx, my); ctx.lineTo(c.x + Math.cos(c.ang) * L, c.y + Math.sin(c.ang) * L); ctx.stroke(); });
+      ctx.globalAlpha = fadeAlpha(t, T_LOOP);
+      /* jet */
+      var tipX = tx + tip;
+      if (t > 0.1) { var jt = Math.min(tipX, tx + (t - 0.1) * 360 * 1.9); var jx = Math.max(10, jt - 120), jg = ctx.createLinearGradient(jx, 0, jt, 0); jg.addColorStop(0, 'rgba(255,140,40,0)'); jg.addColorStop(0.7, 'rgba(255,170,60,.9)'); jg.addColorStop(1, 'rgba(255,255,230,1)'); ctx.strokeStyle = jg; ctx.lineWidth = 3.2; ctx.beginPath(); ctx.moveTo(jx, cy); ctx.lineTo(jt, cy); ctx.stroke();
+        var hg = ctx.createRadialGradient(jt, cy, 0, jt, cy, 24); hg.addColorStop(0, 'rgba(255,230,170,.85)'); hg.addColorStop(1, 'rgba(255,120,40,0)'); ctx.fillStyle = hg; ctx.fillRect(jt - 24, cy - 24, 48, 48); }
+      /* charge */
+      ctx.fillStyle = '#3c4f6b'; ctx.beginPath(); ctx.moveTo(8, cy - 18); ctx.lineTo(40, cy - 6); ctx.lineTo(40, cy + 6); ctx.lineTo(8, cy + 18); ctx.closePath(); ctx.fill(); ctx.strokeStyle = 'rgba(190,215,255,.6)'; ctx.stroke();
+      debris.forEach(function (d) { ctx.globalAlpha = Math.max(0, d.a) * fadeAlpha(t, T_LOOP); ctx.fillStyle = 'rgb(' + (140 + d.s * 70 | 0) + ',' + (150 + d.s * 60 | 0) + ',' + (170 + d.s * 50 | 0) + ')'; ctx.fillRect(d.x, d.y, d.sz, d.sz); });
+      ctx.globalAlpha = fadeAlpha(t, T_LOOP);
+      if (LB) { label(ctx, 'shaped-charge jet', 10, 12, 'rgba(255,200,140,.95)'); label(ctx, 'concrete', W - 14, 12, 'rgba(255,255,255,.9)', 'right'); }
+      ctx.globalAlpha = 1;
+    }
+    return { step: step, draw: draw, still: 130 };
+  }
+
+  /* ============================================================
+     J18  CABRI power pulse: neutronics core mesh coupled with a thermal-hydraulic channel
+     ============================================================ */
+  function simCabri(W, H, o) {
+    o = o || {}; var LB = o.labels !== false, t = 0, T_LOOP = 6, cs = Math.max(8, Math.round(H / 19)), ox = 14, oy = H - 14, Rr = H * 0.82, cells = [], i, j, nodes = 9, Tn = [], dots = [];
+    for (i = 0; i * cs < Rr; i++) for (j = 0; j * cs < Rr; j++) { var cxm = (i + 0.5) * cs, cym = (j + 0.5) * cs, d = Math.hypot(cxm, cym); if (d < Rr) cells.push({ x: ox + i * cs, y: oy - (j + 1) * cs, q: Math.cos(d / Rr * 1.25) * (0.82 + 0.18 * (((i * 7 + j * 13) % 5) / 4)), d: d }); }
+    for (i = 0; i < nodes; i++) Tn.push(0.12);
+    var chx = W * 0.72, chw = W * 0.09, cht = H * 0.14, chb = H * 0.86;
+    for (i = 0; i < 40; i++) dots.push({ y: rnd(0, 1), x: rnd(0.12, 0.88) });
+    function pulse(tt) { return 0.1 + 2.3 * Math.exp(-Math.pow((tt - 1.3) / 0.22, 2)) + (tt > 1.3 ? 0.55 * Math.exp(-(tt - 1.3) / 1.1) : 0); }
+    function step(dt) {
+      t += dt; var P = pulse(t);
+      for (var k = 0; k < nodes; k++) { var f = 0.55 + 0.45 * Math.sin(Math.PI * (k + 0.5) / nodes), tgt = clamp(0.08 + P * 0.34 * f * (0.5 + k / nodes * 0.7), 0, 1); Tn[k] += (tgt - Tn[k]) * dt * (k === 0 ? 1.4 : 1.4 - k * 0.1); }
+      dots.forEach(function (p) { p.y -= dt * 0.36; if (p.y < 0) { p.y = 1; p.x = rnd(0.12, 0.88); } });
+      if (t > T_LOOP) t = 0;
+    }
+    function draw(ctx) {
+      ctx.clearRect(0, 0, W, H); ctx.globalAlpha = fadeAlpha(t, T_LOOP);
+      var P = pulse(t), vmax = 2.6;
+      cells.forEach(function (c) { ctx.fillStyle = heat(clamp(c.q * P / vmax * 1.15, 0, 1)); ctx.fillRect(c.x + 0.5, c.y + 0.5, cs - 1, cs - 1); });
+      /* core boundary arc */
+      ctx.strokeStyle = 'rgba(190,220,255,.6)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(ox, oy, Rr, -Math.PI / 2, 0); ctx.stroke();
+      ctx.strokeStyle = 'rgba(190,220,255,.25)'; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox, oy - Rr); ctx.moveTo(ox, oy); ctx.lineTo(ox + Rr, oy); ctx.stroke();
+      /* channel nodalization */
+      var nh = (chb - cht) / nodes;
+      ctx.strokeStyle = 'rgba(190,220,255,.5)'; ctx.lineWidth = 1.4; ctx.strokeRect(chx, cht, chw, chb - cht);
+      for (var k = 0; k < nodes; k++) { var yy = chb - (k + 1) * nh; ctx.fillStyle = tcol(clamp(Tn[k] * 1.5, 0, 1), 0.85); ctx.fillRect(chx + 1.5, yy + 1.5, chw - 3, nh - 3); }
+      dots.forEach(function (p) { var k = clamp(Math.floor((1 - p.y) * nodes), 0, nodes - 1); ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fillRect(chx + p.x * chw - 1, cht + p.y * (chb - cht) - 1, 2, 2); });
+      /* coupling arrows */
+      var ax = ox + Rr * 0.88, ay = H * 0.5, bxx = chx - 6, pulseA = 0.35 + 0.35 * Math.sin(t * 6);
+      ctx.strokeStyle = 'rgba(255,220,140,' + pulseA + ')'; ctx.lineWidth = 1.6; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(ax + 6, ay - 5); ctx.lineTo(bxx, ay - 5); ctx.moveTo(bxx, ay + 5); ctx.lineTo(ax + 6, ay + 5); ctx.stroke(); ctx.setLineDash([]);
+      /* power-pulse chart */
+      var cw = W * 0.14, chh = H * 0.28, cx0 = W - cw - 10, cy0 = H - chh - 12; ctx.fillStyle = 'rgba(6,20,43,.7)'; ctx.fillRect(cx0, cy0, cw, chh); ctx.strokeStyle = 'rgba(255,255,255,.2)'; ctx.strokeRect(cx0 + .5, cy0 + .5, cw, chh);
+      ctx.beginPath(); for (var s = 0; s <= 60; s++) { var tt = s / 60 * T_LOOP, px = cx0 + 4 + s / 60 * (cw - 8), py = cy0 + chh - 4 - pulse(tt) / 2.8 * (chh - 10); s ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.strokeStyle = 'rgba(255,190,90,.9)'; ctx.lineWidth = 1.4; ctx.stroke();
+      var mx = cx0 + 4 + t / T_LOOP * (cw - 8), my = cy0 + chh - 4 - P / 2.8 * (chh - 10); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(mx, my, 2.4, 0, TAU); ctx.fill();
+      if (LB) { label(ctx, 'APOLLO3', ox + 4, 14, 'rgba(255,200,140,.95)'); label(ctx, 'CATHARE3', chx + chw / 2, 11, 'rgba(150,215,255,.95)', 'center'); label(ctx, 'power pulse', cx0 + cw / 2, cy0 - 8, 'rgba(255,255,255,.8)', 'center'); }
+      ctx.globalAlpha = 1;
+    }
+    return { step: step, draw: draw, still: 90 };
+  }
+
+  var MAKERS = { boil: simBoil, fsi: simFSI, corium: simCorium, rt: simRT, convect: simConvect, steady: simSteady, gpu: simGPU, impact: simImpact, shock: simShock, jet: simJet, cabri: simCabri };
+  window.__paMakers = MAKERS;
+
+  /* ---------- runner ---------- */
+  function run(canvas, make) {
+    var small = !!canvas.getAttribute('data-w'), skip = false, ctx = canvas.getContext('2d'), sim = null, raf = 0, last = 0, acc = 0, vis = false, W = 0, H = 0;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function init() {
+      var r = canvas.getBoundingClientRect(); W = parseInt(canvas.getAttribute('data-w'), 10) || Math.max(300, Math.round(r.width || 520)); H = parseInt(canvas.getAttribute('data-h'), 10) || 220;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      sim = make(W, H, { labels: canvas.getAttribute('data-labels') !== '0', v: canvas.getAttribute('data-v') || '' });
+      if (reduce) { for (var i = 0; i < sim.still; i++) sim.step(1 / 60); sim.draw(ctx); }
+    }
+    function frame(ts) {
+      raf = 0; if (!vis || reduce) return;
+      var dt = Math.min(0.05, (ts - last) / 1000 || 0.016); last = ts; acc += dt; var n = 0;
+      while (acc >= 1 / 60 && n < 3) { sim.step(1 / 60); acc -= 1 / 60; n++; }
+      if (acc > 0.1) acc = 0;
+      if (!small || (skip = !skip)) sim.draw(ctx); raf = requestAnimationFrame(frame);
+    }
+    init();
+    canvas.__pa = { advance: function (s) { for (var i = 0; i < s * 60; i++) sim.step(1 / 60); sim.draw(ctx); }, sim: function () { return sim; } };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        vis = es[0].isIntersecting;
+        if (vis) { var cw = canvas.getBoundingClientRect().width; if (!canvas.getAttribute('data-w') && cw > 0 && Math.abs(cw - W) > 20) init(); }
+        if (vis && !raf && !reduce) { last = performance.now(); raf = requestAnimationFrame(frame); }
+      }, { threshold: 0.25 }).observe(canvas);
+    } else { vis = true; raf = requestAnimationFrame(frame); }
+    var rt = 0, lastW = W;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (!canvas.getAttribute('data-w') && Math.abs(canvas.getBoundingClientRect().width - lastW) > 20 && canvas.getBoundingClientRect().width > 0) { lastW = canvas.getBoundingClientRect().width; init(); } }, 200); });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('canvas.pa-canvas'), function (c) { var m = MAKERS[c.getAttribute('data-sim')]; if (m) run(c, m); });
+})();
+
+</script>
 </body>
 </html>
