@@ -198,7 +198,14 @@
       background: radial-gradient(120% 90% at 85% 40%, #10345f 0%, var(--navy) 45%, var(--navy-deep) 100%);
       color: var(--on-dark);
     }
-    .particle-field { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+    .hero-gate-image {
+      position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%;
+      object-fit: cover; --pointer-x: -9999px; --pointer-y: -9999px;
+      -webkit-mask-image: radial-gradient(circle 104px at var(--pointer-x) var(--pointer-y), transparent 0 72px, #000 104px);
+      mask-image: radial-gradient(circle 104px at var(--pointer-x) var(--pointer-y), transparent 0 72px, #000 104px);
+    }
+    .particle-field { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+    .hero-band:hover .particle-field { opacity: 1; }
     .hero-band::after {
       content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
       background: linear-gradient(90deg, rgba(7, 26, 51, .92) 0%, rgba(7, 26, 51, .55) 42%, rgba(7, 26, 51, 0) 70%);
@@ -261,6 +268,9 @@
     .ov-faint { stroke: rgba(255, 255, 255, .22); stroke-width: 1.5; }
     .ov-app { fill: rgba(0, 180, 216, .13); stroke: #00b4d8; stroke-width: 2; }
     .ov-app-open { fill: rgba(255, 255, 255, .03); stroke: rgba(255, 255, 255, .4); stroke-dasharray: 6 8; }
+    .ov-topic-link { cursor: pointer; }
+    .ov-topic-link rect { fill: transparent; stroke: transparent; stroke-width: 4; }
+    .ov-topic-link:hover rect, .ov-topic-link:focus-visible rect { fill: rgba(255, 255, 255, .025); stroke: rgba(0, 180, 216, .7); }
     .ov-ah { fill: #fff; font-size: 27px; font-weight: 700; letter-spacing: -.02em; }
     .ov-ah-open { fill: #c3d3e2; font-size: 20px; font-weight: 600; }
     .ov-ap { fill: #8fdcf0; font-size: 16px; }
@@ -279,7 +289,6 @@
     html[data-theme="dark"] .about-overview-visual img { filter: brightness(.94); }
 
     .research-vision { margin-bottom: 88px; }
-    .research-topics-heading h2 { font-size: clamp(28px, 3vw, 38px); letter-spacing: -0.025em; }
     .research-vision .about-overview-visual { margin: 44px 0 0; }
     .research-vision h2 { max-width: 20ch; font-size: clamp(28px, 3vw, 38px); font-weight: 700; letter-spacing: -0.025em; }
     .vision-intro { max-width: 58ch; margin-top: 16px; color: var(--muted); font-size: 18px; }
@@ -308,40 +317,6 @@
     .news-date { color: var(--accent); font-size: 15px; font-weight: 600; padding-top: 2px; }
     .news-item h3 { font-size: 19px; font-weight: 650; }
     .news-item p { margin-top: 8px; color: var(--muted); font-size: 16px; }
-
-    /* ------------------------------------------------------------------ research */
-    .research-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-    @media (max-width: 1100px) { .research-grid { grid-template-columns: 1fr; gap: 20px; } }
-
-    .research-card {
-      position: relative; display: flex; flex-direction: column;
-      padding: 14px 14px 30px; border: 1px solid var(--line); border-radius: var(--radius-l);
-      background: var(--paper); color: inherit; text-decoration: none;
-      transition: border-color .2s ease, box-shadow .2s ease;
-    }
-    a.research-card:hover { border-color: var(--line-strong); box-shadow: 0 18px 40px -24px rgba(11, 37, 69, .35); }
-    .research-card > :not(.research-visual):not(.research-progress-note):not(.research-active-note) { margin-left: 18px; margin-right: 18px; }
-
-    .research-visual { aspect-ratio: 16 / 8; overflow: hidden; margin-bottom: 26px; border-radius: var(--radius-m); background: var(--surface); }
-    .research-visual img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
-    a.research-card:hover .research-visual img { transform: scale(1.03); }
-
-    .research-number { color: var(--accent); font-size: 14px; font-weight: 600; }
-    .research-card h3 { margin-top: 8px; font-size: 23px; font-weight: 700; }
-    .research-card p { margin-top: 12px; color: var(--muted); font-size: 16px; line-height: 1.7; }
-    .research-page-link { margin-top: auto; padding-top: 22px; color: var(--ink); font-size: 15px; font-weight: 650; }
-
-    .research-progress-note, .research-active-note {
-      position: absolute; top: 28px; right: 28px; z-index: 1;
-      display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px;
-      border-radius: 999px; font-size: 12.5px; font-weight: 600;
-      background: rgba(255, 255, 255, .92); color: var(--navy);
-      backdrop-filter: blur(6px);
-    }
-    .research-active-note::before, .research-progress-note::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #18b26b; }
-    .research-progress-note::before { background: #c2ccd6; }
-    .research-card.is-in-progress .research-visual img { filter: saturate(.7) brightness(.9); }
-    html[data-theme="dark"] .research-progress-note, html[data-theme="dark"] .research-active-note { background: rgba(5, 15, 29, .82); color: var(--ink); }
 
     /* ------------------------------------------------------------------ people */
     .people-tabs { display: flex; gap: 8px; margin: -12px 0 40px; }
@@ -444,13 +419,13 @@
     .pf-orig { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; opacity: 0; transition: opacity .4s ease; background: #fff; }
     .pf-orig img, .pf-orig video { width: 100%; height: 100%; object-fit: contain; display: block; }
     .pf-sim { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; display: block; pointer-events: none; transition: opacity .4s ease; background: linear-gradient(180deg, #0a2447, #06152b); }
-    .publication-figure:hover .pf-orig, .featured-paper-anim:hover .pf-orig, .publication-figure:focus-within .pf-orig { opacity: 1; }
-    .publication-figure:hover .pf-sim, .featured-paper-anim:hover .pf-sim, .publication-figure:focus-within .pf-sim { opacity: 0; }
+    .publication-figure:hover .pf-orig, .publication-figure:focus-within .pf-orig { opacity: 1; }
+    .publication-figure:hover .pf-sim, .publication-figure:focus-within .pf-sim { opacity: 0; }
     .pf-orig img, .pf-orig video { cursor: zoom-in; }
     .pf-orig { z-index: 3; }
-    .publication-figure:not(:hover):not(:focus-within) .pf-orig, .featured-paper-anim:not(:hover) .pf-orig { pointer-events: none; }
+    .publication-figure:not(:hover):not(:focus-within) .pf-orig { pointer-events: none; }
     .pf-hint { position: absolute; right: 6px; bottom: 6px; z-index: 4; padding: 2px 8px; border-radius: 999px; background: rgba(6, 21, 43, .72); color: #cfe8ff; font-size: 10px; font-weight: 600; letter-spacing: .02em; pointer-events: none; transition: opacity .3s; }
-    .publication-figure:hover .pf-hint, .featured-paper-anim:hover .pf-hint { opacity: 0; }
+    .publication-figure:hover .pf-hint { opacity: 0; }
     .featured-publications-status { margin-top: 14px; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
 
     .publication-subheading { margin: 0 0 20px; font-size: 24px; font-weight: 700; }
@@ -633,8 +608,6 @@
       .vision-flow article { display: grid; grid-template-columns: 40px 1fr; gap: 0 20px; padding: 0; }
       .vision-flow article > span { grid-row: span 2; margin: 0; }
       .vision-flow p { margin-top: 4px; }
-
-      .research-grid { grid-template-columns: 1fr; gap: 20px; }
 
       .people-grid { grid-template-columns: 1fr; gap: 32px; }
       .person-photo { position: static; width: min(240px, 70%); }
@@ -1039,6 +1012,7 @@
   <main id="main-content">
     <section class="hero" id="about">
       <div class="hero-band">
+        <img class="hero-gate-image" src="figure/intro/jbnu-gate.jpg" alt="" aria-hidden="true">
         <canvas class="particle-field" data-gate="figure/intro/jbnu-gate.jpg" aria-hidden="true"></canvas>
         <div class="container hero-inner">
           <p class="hero-place"><span data-ko="전북대학교">Jeonbuk National University</span><span data-ko="2026년 설립">Since 2026</span></p>
@@ -1063,7 +1037,7 @@
             <div class="stat"><dt class="stat-label" data-ko="개설 강의">Courses</dt><dd class="stat-num" data-count=".lecture-course" data-to="2">2</dd></div>
           </dl>
         </div>
-        <p class="hero-caption" data-ko="SPH 해석기가 유체를 보는 방식으로 그린 실시간 입자 장입니다. 커서를 움직여 보세요.">A live particle field, drawn the way our SPH solvers see fluid. Move your cursor through it.</p>
+        <p class="hero-caption" data-ko="전북대 정문은 그대로, 커서가 닿은 부분만 입자로 흩어집니다.">The JBNU gate stays as it is; only the part under your cursor scatters into particles.</p>
       </div>
 
       <div class="container">
@@ -1122,7 +1096,7 @@
             <h2 id="research-vision-title" data-ko="세 가지 연구를 엮어, 원자력의 새로운 응용을 엽니다.">Weaving three research topics into new applications for nuclear energy.</h2>
             <p class="vision-intro" data-ko="입자 기반 전산유체해석, 다물리 연계해석, 차세대 시스템 해석을 각자 깊게 쌓고, 이를 엮어 중대사고 해석과 차세대 원자로 다물리 해석으로 나아갑니다. 앞으로는 AI를 더해 더 넓은 문제로 확장합니다.">We build depth in particle-based CFD, multiphysics coupled analysis, and advanced system analysis, then combine them for severe accident analysis and advanced reactor multiphysics analysis. Next, we add AI to reach a wider range of problems.</p>
             <figure class="about-overview-visual">
-          <svg viewBox="0 0 1600 856" role="img" aria-labelledby="ov-title" xmlns="http://www.w3.org/2000/svg">
+          <svg viewBox="0 0 1600 856" role="group" aria-labelledby="ov-title" xmlns="http://www.w3.org/2000/svg">
 <title id="ov-title">MONAMI Lab research map: three separate research topics combine into applications such as severe accident analysis and advanced reactor multiphysics analysis.</title>
 <defs>
   <radialGradient id="ov-bg" cx="50%" cy="30%" r="85%"><stop offset="0" stop-color="#12386a"/><stop offset=".55" stop-color="#0b2545"/><stop offset="1" stop-color="#071a33"/></radialGradient>
@@ -1185,6 +1159,16 @@
   <text class="ov-p" x="1320" y="398" data-ko="노심과 계통을 함께 보는 시선">Core and plant, seen together</text>
 </g>
 
+<a class="ov-topic-link" href="research/research-direction2.html" aria-label="Particle-Based Computational Fluid Dynamics">
+  <rect x="60" y="36" width="440" height="370" rx="22"/>
+</a>
+<a class="ov-topic-link" href="research/research-direction1.html" aria-label="Multiphysics Coupled Analysis">
+  <rect x="580" y="36" width="440" height="370" rx="22"/>
+</a>
+<a class="ov-topic-link" href="research/research-direction3.html" aria-label="Advanced System Analysis">
+  <rect x="1100" y="36" width="440" height="370" rx="22"/>
+</a>
+
 <!-- links to applications -->
 <g fill="none" stroke-linecap="round"><path class="ov-link" d="M280,414 C280,484 260,460 260,530"/><path class="ov-link" d="M280,414 C280,484 1200,460 1200,530"/><path class="ov-link" d="M800,414 C800,484 330,460 330,530"/><path class="ov-link" d="M800,414 C800,484 1270,460 1270,530"/><path class="ov-link" d="M1320,414 C1320,484 400,460 400,530"/><path class="ov-link" d="M1320,414 C1320,484 1340,460 1340,530"/><path class="ov-link ov-faint" d="M800,414 V530"/></g>
 
@@ -1214,54 +1198,6 @@
         </figure>
           </div>
         </section>
-
-
-        <div class="section-heading research-topics-heading">
-          <div>
-            <div class="about-language-row">
-              <p class="section-kicker" data-ko="연구 주제">Research topics</p>
-            </div>
-            <h2 data-ko="원자로의 거동을, 컴퓨터로 먼저 봅니다.">Seeing how a reactor behaves&mdash;on a computer first.</h2>
-          </div>
-          <p class="section-intro" data-ko="입자 하나하나의 움직임에서 원전 전체의 거동까지, 세 가지 방향으로 연구합니다.">From the motion of single particles to the behavior of a whole plant, we work in three directions.</p>
-        </div>
-
-        <div class="research-grid">
-          <a class="research-card" href="research/research-direction2.html" aria-label="Learn more about particle-based computational fluid dynamics">
-            <span class="research-active-note" data-ko="연구 진행 중">Active</span>
-            <div class="research-visual"><img src="figure/research/hpc-particle-methods.svg" alt="" loading="lazy"></div>
-            <span class="research-number" data-ko="01 · 입자 기반 전산유체해석">01 · PARTICLE-BASED CFD</span>
-            <h3 data-ko="입자 기반 전산유체해석">Particle-Based Computational Fluid Dynamics</h3>
-            <p data-ko="SPH 등 입자 기반 기법과 GPU 병렬계산으로 다상유동, 자유표면, 용융·응고, 중대사고와 같은 복잡한 유동 현상을 상세히 해석합니다.">
-              Resolving complex flow phenomena&mdash;multiphase flow, free surfaces, melting and
-              solidification, and severe accidents&mdash;with SPH and other particle methods on GPUs.
-            </p>
-            <span class="research-page-link" data-ko="자세히 보기 →">Go to page →</span>
-          </a>
-
-          <article class="research-card is-in-progress" aria-disabled="true">
-            <span class="research-progress-note" data-ko="준비 중">In progress</span>
-            <div class="research-visual"><img src="figure/research/reactor-multiphysics.svg" alt="" loading="lazy"></div>
-            <span class="research-number" data-ko="02 · 다물리 연계해석">02 · MULTIPHYSICS COUPLED ANALYSIS</span>
-            <h3 data-ko="다물리 연계해석">Multiphysics Coupled Analysis</h3>
-            <p data-ko="원자로 물리, 열수력, 구조역학을 해석 모델과 코드의 연계를 통해 통합하고 정상 및 과도 조건의 원자로 거동을 분석합니다.">
-              Integrating reactor physics, thermal hydraulics, and structural mechanics through coupled
-              models and simulation codes for steady-state and transient reactor analysis.
-            </p>
-          </article>
-
-          <a class="research-card" href="research/research-direction3.html" aria-label="Learn more about advanced reactor multiphysics and system analysis">
-            <span class="research-active-note" data-ko="연구 진행 중">Active</span>
-            <div class="research-visual"><img src="figure/research/advanced-reactor-digital-twin.svg" alt="" loading="lazy"></div>
-            <span class="research-number" data-ko="03 · 차세대 시스템 해석">03 · ADVANCED SYSTEM ANALYSIS</span>
-            <h3 data-ko="차세대 시스템 해석">Advanced System Analysis</h3>
-            <p data-ko="제4세대 원자로를 대상으로 노심 다물리 해석과 계통 수준 모델링을 연계하며, 현재는 용융염원자로(MSR)의 과도 해석 역량 구축에 집중하고 있습니다.">
-              Coupling core multiphysics with system-level modeling for Generation IV reactors, currently
-              focused on transient analysis capability for molten salt reactors (MSRs).
-            </p>
-            <span class="research-page-link" data-ko="자세히 보기 →">Go to page →</span>
-          </a>
-        </div>
       </div>
     </section>
 
@@ -1331,7 +1267,7 @@
               <h4 data-ko="김민식 &lt;span&gt;Minsik Kim&lt;/span&gt;">Minsik Kim <span lang="ko">김민식</span></h4>
               <p class="member-role" data-ko="학부연구생">Undergraduate researcher</p>
               <p class="member-period"><time datetime="2026-11">2026.11</time> ~</p>
-              <p class="member-interest"><span data-ko="관심 분야">Interests</span> <em>T.B.D <span class="member-chick" role="img" aria-label="chick">🐣</span></em></p>
+              <p class="member-interest"><span data-ko="관심 분야">Interests</span> <em data-ko="용융염원자로 · 입자법">Molten salt reactors · particle methods</em></p>
               <div class="member-links">
                 <span class="member-link is-disabled" aria-disabled="true" title="Coming soon">CV</span>
                 <span class="member-link is-disabled" aria-disabled="true" title="Coming soon" data-ko="논문">Publications</span>
@@ -1342,7 +1278,7 @@
               <h4 data-ko="이정우 &lt;span&gt;Jeongwoo Lee&lt;/span&gt;">Jeongwoo Lee <span lang="ko">이정우</span></h4>
               <p class="member-role" data-ko="학부연구생">Undergraduate researcher</p>
               <p class="member-period"><time datetime="2026-11">2026.11</time> ~</p>
-              <p class="member-interest"><span data-ko="관심 분야">Interests</span> <em>T.B.D <span class="member-chick" role="img" aria-label="chick">🐣</span></em></p>
+              <p class="member-interest"><span data-ko="관심 분야">Interests</span> <em data-ko="히트파이프 원자로 시스템 모델링">Heat-pipe reactor system modeling</em></p>
               <div class="member-links">
                 <span class="member-link is-disabled" aria-disabled="true" title="Coming soon">CV</span>
                 <span class="member-link is-disabled" aria-disabled="true" title="Coming soon" data-ko="논문">Publications</span>
@@ -1353,7 +1289,7 @@
               <h4 data-ko="최민주 &lt;span&gt;Minju Choi&lt;/span&gt;">Minju Choi <span lang="ko">최민주</span></h4>
               <p class="member-role" data-ko="학부연구생">Undergraduate researcher</p>
               <p class="member-period"><time datetime="2026-11">2026.11</time> ~</p>
-              <p class="member-interest"><span data-ko="관심 분야">Interests</span> <em>T.B.D <span class="member-chick" role="img" aria-label="chick">🐣</span></em></p>
+              <p class="member-interest"><span data-ko="관심 분야">Interests</span> <em data-ko="핵융합 블랭킷 시스템">Nuclear fusion blanket systems</em></p>
               <div class="member-links">
                 <span class="member-link is-disabled" aria-disabled="true" title="Coming soon">CV</span>
                 <span class="member-link is-disabled" aria-disabled="true" title="Coming soon" data-ko="논문">Publications</span>
@@ -1394,7 +1330,7 @@
                 <span>J16 - 2026</span>
                 <h4>From Water to Dielectric Fluids</h4>
                 <p class="featured-paper-summary" data-ko="데이터센터와 배터리 저장장치의 침지냉각에 쓰이는 유전성 유체는 물보다 임계열유속과 열전달계수가 낮습니다. 이 리뷰는 기존 실험과 상관식을 압력·과냉도 관점에서 정리해, 물 기반 상관식이 맞지 않는 이유와 적용 한계를 밝힙니다.">Dielectric fluids suit immersion cooling of data centers and battery storage, but their critical heat flux and heat transfer coefficient lag behind water. This review synthesizes experiments and correlations through pressure and subcooling, showing why water-based correlations fail and where each one applies.</p>
-                <div class="featured-paper-anim" data-num="16"><div class="pf-orig"></div><canvas class="pa-canvas pf-sim" data-sim="boil" data-h="220" role="img" aria-label="Simulation animation for this paper"></canvas><span class="pf-hint" data-ko="원본">Original</span></div>
+                <div class="featured-paper-anim"><canvas class="pa-canvas pf-sim" data-sim="boil" data-h="220" role="img" aria-label="Simulation animation for this paper"></canvas></div>
                 <a href="https://doi.org/10.1016/j.rser.2026.116852" target="_blank" rel="noopener">DOI &nearr;</a>
               </div>
             </article>
@@ -1407,7 +1343,7 @@
                 <span>J12 - 2025</span>
                 <h4>Coupled EISPH–OSPD Framework for Hydroelastic Response and Brittle Fracture</h4>
                 <p class="featured-paper-summary" data-ko="비압축성 SPH(EISPH)로 유체를, 페리다이나믹스(OSPD)로 고체를 모델링해 하나의 프레임워크로 연계했습니다. 외팔보와 댐 붕괴 문제로 검증했으며, 구조가 파괴되는 상황에서도 별도의 압력 안정화 항 없이 안정적으로 계산됩니다.">The framework couples incompressible SPH (EISPH) for the fluid with ordinary state-based peridynamics (OSPD) for the solid. Validated on cantilever-beam, crack-propagation, and dam-break benchmarks, it stays pressure-stable even during structural failure, with no extra stabilization terms.</p>
-                <div class="featured-paper-anim" data-num="12"><div class="pf-orig"></div><canvas class="pa-canvas pf-sim" data-sim="fsi" data-h="220" role="img" aria-label="Simulation animation for this paper"></canvas><span class="pf-hint" data-ko="원본">Original</span></div>
+                <div class="featured-paper-anim"><canvas class="pa-canvas pf-sim" data-sim="fsi" data-h="220" role="img" aria-label="Simulation animation for this paper"></canvas></div>
                 <a href="https://doi.org/10.1007/s00466-025-02697-z" target="_blank" rel="noopener">DOI &nearr;</a>
               </div>
             </article>
@@ -1420,7 +1356,7 @@
                 <span>J9 - 2024</span>
                 <h4>Numerical Investigation of Molten-Corium Spreading Using EISPH</h4>
                 <p class="featured-paper-summary" data-ko="EISPH로 VULCANO VE-U7(넓은 머쉬존)과 FARO L26S(좁은 머쉬존) 두 실험의 용융 코리움 퍼짐을 해석했습니다. 퍼짐 길이와 온도 이력을 실험과 비교해, 물성 차이에 따라 달라지는 퍼짐 양상을 포착함을 보였습니다.">EISPH simulates molten-corium spreading in two experiments: VULCANO VE-U7 with a wide mushy zone and FARO L26S with a narrow one. Spreading length and temperature histories are compared with the data, and the method captures how property differences change the spreading behavior.</p>
-                <div class="featured-paper-anim" data-num="9"><div class="pf-orig"></div><canvas class="pa-canvas pf-sim" data-sim="corium" data-h="220" role="img" aria-label="Simulation animation for this paper"></canvas><span class="pf-hint" data-ko="원본">Original</span></div>
+                <div class="featured-paper-anim"><canvas class="pa-canvas pf-sim" data-sim="corium" data-h="220" role="img" aria-label="Simulation animation for this paper"></canvas></div>
                 <a href="https://doi.org/10.1016/j.net.2024.11.003" target="_blank" rel="noopener">DOI &nearr;</a>
               </div>
             </article>
@@ -1433,7 +1369,7 @@
                 <span>J6 - 2024</span>
                 <h4>Comparative Study of SPH Methods for Multiphase Flow with High Density Difference</h4>
                 <p class="featured-paper-summary" data-ko="밀도비가 큰 격렬한 다상유동을 위해 WCSPH, EISPH, 그리고 두 방식을 결합한 EICSPH를 ALE 틀에서 정리했습니다. Rayleigh–Taylor, 정수압, 슬로싱, 댐 붕괴 네 문제로 비교한 결과, 세 방법 모두 날카로운 계면을 재현했고 EISPH가 가장 빠르게 수렴했습니다.">We cast WCSPH, EISPH, and a new hybrid, EICSPH, in an ALE framework for violent multiphase flows with large density ratios. On Rayleigh&ndash;Taylor, hydrostatic, sloshing, and dam-break benchmarks all three keep sharp interfaces, with EISPH converging fastest overall.</p>
-                <div class="featured-paper-anim" data-num="6"><div class="pf-orig"></div><canvas class="pa-canvas pf-sim" data-sim="rt" data-h="220" role="img" aria-label="Simulation animation for this paper"></canvas><span class="pf-hint" data-ko="원본">Original</span></div>
+                <div class="featured-paper-anim"><canvas class="pa-canvas pf-sim" data-sim="rt" data-h="220" role="img" aria-label="Simulation animation for this paper"></canvas></div>
                 <a href="https://doi.org/10.1016/j.jcp.2024.112930" target="_blank" rel="noopener">DOI &nearr;</a>
               </div>
             </article>
@@ -2053,8 +1989,6 @@
       tryMedia(0);
     }
 
-    document.querySelectorAll('.featured-paper-anim[data-num]').forEach((box) => resolvePublicationMedia(box, box.dataset.num));
-
     document.querySelectorAll('.publication-list .publication-item.with-figure').forEach((item) => {
       const number = item.querySelector('.publication-number')?.textContent.trim();
       const container = item.querySelector('.publication-figure');
@@ -2145,7 +2079,7 @@
       if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const selectors = [
         '.section-heading', '.mission > *', '.about-overview-visual', '.research-vision > *', '.vision-flow article',
-        '.news-heading', '.news-item', '.research-card', '.people-tabs', '.person-photo', '.person-card > *',
+        '.news-heading', '.news-item', '.people-tabs', '.person-photo', '.person-card > *',
         '.profile-section', '.member-card', '.featured-publications', '.publication-subheading', '.publication-filter',
         '.publication-item', '.conference-group-heading', '.software-card', '.join-welcome > *', '.join-section',
         '.position-list li', '.join-block', '.join-highlights h3', '.highlight-list li', '.contact-heading',
@@ -2314,14 +2248,14 @@
     document.querySelector('#current-year').textContent = new Date().getFullYear();
   </script>
   <script>
-    /* Hero particle field: tracer particles advected through a slowly drifting
-       vortex field and coloured by speed, like an SPH post-processing frame. */
+    /* The pointer reveals a local particle treatment sampled from the gate image. */
     function startParticleField(canvas) {
       if (!canvas || !canvas.getContext) return null;
       const fadeStart = canvas.dataset.fade === 'none' ? -1 : 0.3;
       let stopped = false;
       const ctx = canvas.getContext('2d');
       const band = canvas.parentElement;
+      const gateImage = band.querySelector('.hero-gate-image');
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       const ramp = [
         [0.00, [30, 78, 140]],
@@ -2333,23 +2267,20 @@
       let width = 0, height = 0, dpr = 1, particles = [], vortices = [], frame = 0, running = false, rafId = 0;
       const pointer = { x: -9999, y: -9999, active: false };
 
-      /* Gate particles: the JBNU gate drawing is sampled into points. They start
-         scattered, then pull together into the gate; the cursor scatters them. */
-      let gate = [], gateImg = null, gateLive = false, gateFrame = 0, gateMask = null;
-      if (canvas.dataset.gate) {
-        gateImg = new Image();
-        gateImg.decoding = 'async';
-        gateImg.addEventListener('load', () => { if (width) { buildGate(); if (!running) draw(); } });
-        gateImg.src = canvas.dataset.gate;
+      /* Sample the gate once; only the area beneath the pointer is drawn as particles. */
+      let gate = [], gateLive = false, gateFrame = 0;
+      const gateImg = canvas.dataset.gate ? gateImage : null;
+      if (gateImg && !gateImg.complete) {
+        gateImg.addEventListener('load', () => { if (width) { buildGate(); if (!running) draw(); } }, { once: true });
       }
 
       function buildGate() {
         gate = [];
         if (!gateImg || !gateImg.naturalWidth || !width) return;
         const iw = gateImg.naturalWidth, ih = gateImg.naturalHeight;
-        const scale = Math.max(width / iw, (height * 0.98) / ih);
+        const scale = Math.max(width / iw, height / ih);
         const dw = iw * scale, dh = ih * scale;
-        const ox = (width - dw) / 2, oy = height - dh;
+        const ox = (width - dw) / 2, oy = (height - dh) / 2;
         const step = 2;
         const sw = Math.ceil(width / step), sh = Math.ceil(height / step);
         const off = document.createElement('canvas');
@@ -2362,26 +2293,14 @@
             const k = (j * sw + i) * 4;
             const lum = (data[k] + data[k + 1] + data[k + 2]) / 3;
             if (lum < 60) continue;
+            const hx = i * step + step / 2, hy = j * step + step / 2;
             gate.push({
-              hx: i * step + step / 2, hy: j * step + step / 2,
-              x: Math.random() * width, y: Math.random() * height, vx: 0, vy: 0,
-              lum: Math.min(1, 0.35 + lum / 200), delay: 8 + Math.random() * 110, ph: Math.random() * 6.28
+              hx, hy, x: hx, y: hy, vx: 0, vy: 0,
+              lum: Math.min(1, 0.35 + lum / 200), ph: Math.random() * 6.28
             });
           }
         }
         if (gate.length > 22000) gate = gate.filter(() => Math.random() < 22000 / gate.length);
-        /* crisp line mask of the same drawing, faded in once the particles have settled */
-        gateMask = document.createElement('canvas');
-        gateMask.width = Math.round(width); gateMask.height = Math.round(height);
-        const mctx = gateMask.getContext('2d', { willReadFrequently: true });
-        mctx.drawImage(gateImg, ox, oy, dw, dh);
-        const md = mctx.getImageData(0, 0, gateMask.width, gateMask.height);
-        for (let k = 0; k < md.data.length; k += 4) {
-          const lum = (md.data[k] + md.data[k + 1] + md.data[k + 2]) / 3;
-          md.data[k] = 196; md.data[k + 1] = 238; md.data[k + 2] = 250;
-          md.data[k + 3] = Math.max(0, Math.min(255, (lum - 45) * 2.6));
-        }
-        mctx.putImageData(md, 0, 0);
         gateFrame = 0;
       }
 
@@ -2389,7 +2308,6 @@
         if (!gateLive || !gate.length) return;
         gateFrame += 1;
         for (const g of gate) {
-          if (gateFrame < g.delay) { g.x += 0.35; if (g.x > width) g.x = 0; continue; }
           const tx = g.hx + Math.sin(gateFrame * 0.02 + g.ph) * 0.7;
           const ty = g.hy + Math.cos(gateFrame * 0.017 + g.ph) * 0.7;
           g.vx = (g.vx + (tx - g.x) * 0.05) * 0.84;
@@ -2403,13 +2321,13 @@
       }
 
       function drawGate() {
-        if (!gate.length) return;
-        const fade = Math.min(1, 0.25 + gateFrame / 60);
-        const settle = Math.max(0, Math.min(1, (gateFrame - 150) / 110));
-        if (gateMask && settle > 0) { ctx.globalAlpha = 0.6 * settle; ctx.drawImage(gateMask, 0, 0, width, height); }
+        if (!pointer.active || !gate.length) return;
+        const radiusSquared = 104 * 104;
         ctx.fillStyle = '#e4f7fd';
         for (const g of gate) {
-          ctx.globalAlpha = (0.35 + g.lum * 0.6) * fade;
+          const dx = g.hx - pointer.x, dy = g.hy - pointer.y;
+          if (dx * dx + dy * dy > radiusSquared) continue;
+          ctx.globalAlpha = 0.35 + g.lum * 0.6;
           ctx.fillRect(g.x - 0.75, g.y - 0.75, 1.6, 1.6);
         }
         ctx.globalAlpha = 1;
@@ -2437,14 +2355,14 @@
         canvas.height = Math.round(height * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        const count = Math.round(Math.min(2400, (width * height) / 480));
+        const count = canvas.dataset.gate ? 0 : Math.round(Math.min(2400, (width * height) / 480));
         particles = Array.from({ length: count }, () => ({
           x: Math.random() * width,
           y: Math.random() * height,
           vx: 0,
           vy: 0
         }));
-        vortices = Array.from({ length: 5 }, (_, i) => ({
+        vortices = canvas.dataset.gate ? [] : Array.from({ length: 5 }, (_, i) => ({
           x: width * (0.35 + 0.65 * Math.random()),
           y: height * Math.random(),
           strength: (i % 2 ? -1 : 1) * (0.6 + Math.random() * 0.7),
@@ -2561,8 +2479,16 @@
         pointer.x = event.clientX - rect.left;
         pointer.y = event.clientY - rect.top;
         pointer.active = true;
+        gateImage?.style.setProperty('--pointer-x', `${pointer.x}px`);
+        gateImage?.style.setProperty('--pointer-y', `${pointer.y}px`);
+        if (reduceMotion.matches) draw();
       });
-      band.addEventListener('pointerleave', () => { pointer.active = false; });
+      band.addEventListener('pointerleave', () => {
+        pointer.active = false;
+        gateImage?.style.removeProperty('--pointer-x');
+        gateImage?.style.removeProperty('--pointer-y');
+        if (reduceMotion.matches) draw();
+      });
 
       let resizeTimer = 0;
       window.addEventListener('resize', () => {
