@@ -959,6 +959,46 @@
     .conf-tabs { display: flex; gap: 8px; margin: 4px 0 18px; }
     .conf-tabs .filter-chip::before { display: none !important; }
     .publication-list.conf-dom[hidden], .publication-list.conf-intl[hidden] { display: none; }
+    /* ---- Projects ---- */
+    .project-group { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 12px 40px; margin-bottom: 40px; padding: 26px 0; border-top: 2px solid var(--navy); border-bottom: 1px solid var(--line); }
+    .project-status { color: var(--accent); font-size: 16px; font-weight: 650; display: inline-flex; align-items: center; gap: 8px; align-self: start; }
+    .project-status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: projPulse 2s ease-out infinite; }
+    @keyframes projPulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); } 100% { box-shadow: 0 0 0 9px transparent; } }
+    .project-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+    .project-item { display: flex; align-items: flex-start; gap: 18px; padding: 18px 0; border-top: 1px solid var(--line); }
+    .project-item:first-child { border-top: 0; padding-top: 0; }
+    .project-icon { flex: 0 0 52px; width: 52px; height: 52px; border-radius: 14px; background: var(--surface); display: grid; place-items: center; }
+    .project-icon svg { width: 34px; height: 34px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+    .project-icon .salt { fill: var(--accent); stroke: none; opacity: .85; }
+    .project-icon .w1 { animation: projWave 2.4s ease-in-out infinite; }
+    .project-icon .w2 { animation: projWave 2.4s ease-in-out infinite -1.2s; opacity: .55; }
+    @keyframes projWave { 0%,100% { transform: translateX(0); } 50% { transform: translateX(-3px); } }
+    .project-icon .b1 { animation: projBubble 2.6s ease-in infinite; }
+    .project-icon .b2 { animation: projBubble 2.6s ease-in infinite -1.3s; }
+    @keyframes projBubble { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: .9; } 100% { transform: translateY(-9px); opacity: 0; } }
+    .project-icon .leaf { transform-box: fill-box; transform-origin: 50% 100%; animation: projSway 3s ease-in-out infinite; }
+    .project-icon .leaf.r { animation-delay: -1.5s; }
+    @keyframes projSway { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+    .project-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .project-title-ko { color: var(--ink); font-size: 18px; font-weight: 650; line-height: 1.45; }
+    .project-title-en { color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+    .project-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 6px; color: var(--muted); font-size: 14px; }
+    .project-role { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 12.5px; font-weight: 700; letter-spacing: .02em; }
+    html[data-theme="dark"] .project-role { color: var(--navy-deep); }
+    .project-type { --tc: #1f5fbf; display: inline-flex; align-items: center; padding: 1px 9px; border: 1.5px solid var(--tc); border-radius: 999px; color: var(--tc); background: color-mix(in srgb, var(--tc) 9%, transparent); font-size: 12.5px; font-weight: 700; letter-spacing: .02em; }
+    .project-type.is-national { --tc: #1f5fbf; }
+    .project-type.is-contract { --tc: #c2620a; }
+    .project-type.is-industry { --tc: #1c8a4e; }
+    .project-type.is-internal { --tc: #7a4fc4; }
+    html[data-theme="dark"] .project-type.is-national { --tc: #7fb0ff; }
+    html[data-theme="dark"] .project-type.is-contract { --tc: #ffb066; }
+    html[data-theme="dark"] .project-type.is-industry { --tc: #6fdca0; }
+    html[data-theme="dark"] .project-type.is-internal { --tc: #c4a6ff; }
+    .project-org { color: var(--muted); font-size: 14px; }
+    .project-period { margin-left: 6px; }
+    .project-desc { margin: 6px 0 0; color: var(--ink); font-size: 15px; line-height: 1.6; }
+    @media (max-width: 760px) { .project-group { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { .project-icon *, .project-status::before { animation: none !important; } }
   </style>
 </head>
 
@@ -994,6 +1034,7 @@
             <li><a href="#publications" data-goto="conferences" data-ko="학술대회 논문">Conferences</a></li>
           </ul>
         </li>
+        <li><a href="#projects" data-ko="과제">Projects</a></li>
         <li><a href="#lecture" data-ko="강의">Lecture</a></li>
         <li><a href="#contact" data-ko="연락처">Contact</a></li>
         <li><a class="nav-cta" href="#join" data-ko="함께하기">Join Us</a></li>
@@ -1534,6 +1575,51 @@
             </dl>
           </div>
         </article>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker" data-ko="과제">Projects</p>
+            <h2 data-ko="연구 과제">Research Projects</h2>
+          </div>
+          <p class="section-intro" data-ko="MONAMI 연구실이 수행하는 연구 과제와 용역입니다.">Funded research projects carried out by MONAMI Lab.</p>
+        </div>
+
+        <div class="project-group">
+          <span class="project-status" data-ko="진행 중">Ongoing</span>
+          <ul class="project-list">
+            <li class="project-item">
+              <span class="project-icon" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M14 5h12M16 5v9L7 31a3 3 0 0 0 2.700 4.400h20.600A3 3 0 0 0 33 31l-9-17V5"/><path class="salt" d="M11.200 24h17.600L32 30.500a2.400 2.400 0 0 1-2.200 3.500H10.200A2.400 2.400 0 0 1 8 30.500z"/><path class="w1" d="M10 27.500q2.500-1.800 5 0t5 0 5 0 5 0" stroke="#fff" stroke-width="1.4"/><circle class="b1" cx="17" cy="22" r="1.300"/><circle class="b2" cx="23" cy="21" r="1"/></svg></span>
+              <div class="project-body">
+                <span class="project-title-ko">용융염원자로(MSR) 분야 단체표준 공백영역 발굴 및 제정 계획 수립</span>
+                <span class="project-title-en">Gap Analysis and Development Planning of Consensus Standards for Molten Salt Reactors (MSR)</span>
+                <p class="project-desc" data-ko="해양 적용을 포함한 국내외 MSR 표준·기준을 조사하고, 기존 표준이 다루지 못하는 공백을 찾아 단체표준 제정 후보와 추진 계획을 세웁니다.">We survey domestic and international standards for MSRs, including marine applications, identify gaps that existing standards do not cover, and plan which consensus standards to develop next.</p>
+                <div class="project-meta">
+                  <span class="project-type is-contract" data-ko="용역">Contract</span>
+                  <span class="project-role" data-ko="연구책임자">PI</span>
+                  <span class="project-period">2026.12 &ndash; 2027.03</span>
+                </div>
+                <span class="project-org" data-ko="선진원자로산업기술연구조합">Korea Advanced Reactor Industrial Technology Association</span>
+              </div>
+            </li>
+            <li class="project-item">
+              <span class="project-icon" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 35V17"/><path class="leaf" d="M20 21c-1-6-6-9-12-8 0 6 5 9 12 8z"/><path class="leaf r" d="M20 17c1-6 6-9 12-8 0 6-5 9-12 8z"/><path d="M11 35h18"/></svg></span>
+              <div class="project-body">
+                <span class="project-title-ko">전북대학교 신임교원 연구지원사업</span>
+                <span class="project-title-en">JBNU New Faculty Research Support Program</span>
+                <div class="project-meta">
+                  <span class="project-type is-internal" data-ko="교내과제">Internal</span>
+                  <span class="project-role" data-ko="연구책임자">PI</span>
+                  <span class="project-period">2026.09 &ndash; 2028.08</span>
+                </div>
+                <span class="project-org" data-ko="전북대학교">Jeonbuk National University</span>
+              </div>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
