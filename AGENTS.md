@@ -5,7 +5,7 @@
 사용자는 한국어로 말해요. 답변도 한국어로, 짧고 읽기 쉽게 써요.
 
 ## 구조
-- `index.html` — 사이트 전체(인라인 CSS/JS, 약 260KB). 해시 구간: `#about #research #people #publications #lecture #join #contact`
+- `index.html` — 사이트 전체(인라인 CSS/JS, 약 260KB). 해시 구간: `#about #research #people #publications #projects #lecture #join #contact`
 - `research/research-direction1~4.html`, `research-language.js`, `research-topic.css` — 연구 상세 페이지
 - `lecture/` — 강의 안내(`ne1-guide.html`, `ne2-guide.html`, `editor.html`, `content.enc.json`)
 - `figure/` — 이미지·영상. 논문 원본은 `figure/publications/jN.(png|jpg|mp4|gif)`
@@ -29,6 +29,13 @@
 **함께하기**
 - 소개 문구: "원리를 탐구하고, 새로운 것을 만들어내는 일을 좋아하는 학생을 기다립니다. …" (뒷부분은 에이전트가 이어 쓴 문장이라 사용자가 다듬을 수 있어요)
 - "중요하게 생각하는 것": 필수는 아니지만 Python, MATLAB, C++ 중 하나라도 경험이 있으면 좋다. 언어 태그 3개. 같은 내용을 두 곳에 두지 않아요.
+
+**과제** (`#projects`, 논문과 강의 사이, 메뉴 이름 "과제")
+- "진행 중" 묶음에 과제마다 한 줄: 제목(한글) → 영문 제목 → 한 줄 소개(있을 때) → 태그·기간 → 기관(줄바꿈) → 공동연구(있을 때).
+- 구분 태그: 용역(주황 `is-contract`), 교내과제(보라 `is-internal`), 국가R&D(파랑 `is-national`), 산학과제(초록 `is-industry`). 역할 태그는 연구책임자(`project-role`).
+- 지금 과제: MSR 단체표준 용역(선진원자로산업기술연구조합, 2026.12–2027.03, 공동연구 경희대 원자력공학과·전북대 건축공학과), 전북대 신임교원 연구지원사업(교내과제, 2026.09–2028.08).
+- 계약금액은 넣지 않아요. MSR 용역 결과물은 조합 승인 없이 공개할 수 없어서 개요만 둬요.
+- 영문 기관명·사업명(선진원자로산업기술연구조합, 신임교원 사업)은 임시 번역이에요. 공식 명칭이 나오면 바꿔요. 신임교원 과제 소개 문장은 아직 없어요.
 
 **강의**: 핵공학개론은 전공, 핵과학(현대핵과학발전과 미래기술)은 교양. 과목마다 아이콘(전공=원자, 교양=전구)과 표시가 붙어 있어요.
 
