@@ -1000,6 +1000,26 @@
     .project-desc { margin: 6px 0 0; color: var(--ink); font-size: 15px; line-height: 1.6; }
     @media (max-width: 760px) { .project-group { grid-template-columns: 1fr; } }
     @media (prefers-reduced-motion: reduce) { .project-icon *, .project-status::before { animation: none !important; } }
+    /* ---- CV hover preview ---- */
+    .cv-hover { position: relative; display: inline-flex; }
+    .cv-hover:focus { outline: none; }
+    .cv-hover:focus-visible > :first-child { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .cv-pop { position: absolute; left: 50%; bottom: calc(100% + 12px); z-index: 40; width: 200px; height: 283px; border-radius: 6px; background: #fff; box-shadow: 0 14px 40px rgba(8, 20, 40, .28), 0 0 0 1px rgba(15, 29, 46, .08); overflow: hidden; opacity: 0; visibility: hidden; transform: translate(-50%, 8px) scale(.96); transform-origin: 50% 100%; transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s; pointer-events: none; }
+    .cv-pop::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 -30px 30px -24px rgba(15, 29, 46, .12); pointer-events: none; }
+    .cv-hover:hover .cv-pop, .cv-hover:focus-within .cv-pop { opacity: 1; visibility: visible; transform: translate(-50%, 0) scale(1); transition-delay: .12s, .12s, 0s; }
+    .cv-pop iframe { width: 794px; height: 1123px; border: 0; transform: scale(.2519); transform-origin: 0 0; pointer-events: none; }
+    .cv-pop.blank { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+    .cv-pop.blank svg { width: 170px; height: 200px; overflow: visible; }
+    .cv-pop.blank .ruled { stroke: #e7edf2; stroke-width: 1; }
+    .cv-pop.blank .ink { fill: none; stroke: #00799a; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 340; }
+    .cv-pop.blank .pen path { fill: #0f1d2e; } .cv-pop.blank .pen .tip { fill: #00799a; }
+    .cv-pop.blank em { color: #0f1d2e; font: italic 600 14px/1.3 var(--font, sans-serif); letter-spacing: .01em; }
+    .cv-pop.blank small { color: #7a8897; font-size: 11.5px; }
+    .member-links .cv-hover .member-link { cursor: default; }
+    .member-links .cv-pop { left: -6px; transform: translate(0, 8px) scale(.96); transform-origin: 12% 100%; }
+    .member-links .cv-hover:hover .cv-pop, .member-links .cv-hover:focus-within .cv-pop { transform: translate(0, 0) scale(1); }
+    @media (prefers-reduced-motion: reduce) { .cv-pop.blank .pen { display: none; } }
+    @media (hover: none) { .cv-pop { display: none; } }
   </style>
 </head>
 
@@ -1271,6 +1291,7 @@
             <div class="person-links">
               <a class="button secondary" href="https://scholar.google.co.kr/citations?user=WE6J39QAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
               <a class="button secondary" href="https://www.linkedin.com/in/heesang-yoo-963267172/" target="_blank" rel="noopener">LinkedIn</a>
+              <span class="cv-hover"><a class="button secondary" href="cv.html">CV</a><span class="cv-pop" aria-hidden="true"><iframe data-src="cv.html" title="CV preview" tabindex="-1"></iframe></span></span>
             </div>
 
             <div class="professor-details">
@@ -1311,7 +1332,7 @@
               <p class="member-period"><time datetime="2026-11">2026.11</time> ~</p>
               <p class="member-interest"><span data-ko="관심 분야">Interests</span> <em data-ko="용융염원자로 · 입자법">Molten salt reactors · particle methods</em></p>
               <div class="member-links">
-                <span class="member-link is-disabled" aria-disabled="true" title="Coming soon">CV</span>
+                <span class="cv-hover" tabindex="0"><span class="member-link is-disabled" aria-disabled="true">CV</span><span class="cv-pop blank" aria-hidden="true"><svg viewBox="0 0 170 200"><g class="ruled"><line x1="12" y1="40" x2="158" y2="40"/><line x1="12" y1="62" x2="120" y2="62"/><line x1="12" y1="84" x2="140" y2="84"/></g><path class="ink" d="M14 150 C30 128 44 170 62 150 S94 128 104 148 L116 104 L128 148 L92 122 L140 122 L104 148" stroke-dashoffset="340"><animate attributeName="stroke-dashoffset" values="340;0;0;0" keyTimes="0;0.7;0.9;1" dur="3.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;1;0" keyTimes="0;0.7;0.9;1" dur="3.2s" repeatCount="indefinite"/></path><g class="pen"><animateMotion path="M14 150 C30 128 44 170 62 150 S94 128 104 148 L116 104 L128 148 L92 122 L140 122 L104 148" keyPoints="0;1;1" keyTimes="0;0.7;1" calcMode="linear" dur="3.2s" repeatCount="indefinite"/><g transform="rotate(-35)"><path class="tip" d="M0 0 L-3.500 -9 L3.500 -9 Z"/><path d="M-3.500 -9 L-3.500 -44 Q0 -49 3.500 -44 L3.500 -9 Z"/></g></g></svg><em data-ko="꿈을 그리고 있어요">We&rsquo;re drawing our future</em><small data-ko="곧 채워질 이야기">A story coming soon</small></span></span>
                 <span class="member-link is-disabled" aria-disabled="true" title="Coming soon" data-ko="논문">Publications</span>
               </div>
             </li>
@@ -1322,7 +1343,7 @@
               <p class="member-period"><time datetime="2026-11">2026.11</time> ~</p>
               <p class="member-interest"><span data-ko="관심 분야">Interests</span> <em data-ko="히트파이프 원자로 시스템 모델링">Heat-pipe reactor system modeling</em></p>
               <div class="member-links">
-                <span class="member-link is-disabled" aria-disabled="true" title="Coming soon">CV</span>
+                <span class="cv-hover" tabindex="0"><span class="member-link is-disabled" aria-disabled="true">CV</span><span class="cv-pop blank" aria-hidden="true"><svg viewBox="0 0 170 200"><g class="ruled"><line x1="12" y1="40" x2="158" y2="40"/><line x1="12" y1="62" x2="120" y2="62"/><line x1="12" y1="84" x2="140" y2="84"/></g><path class="ink" d="M14 150 C30 128 44 170 62 150 S94 128 104 148 L116 104 L128 148 L92 122 L140 122 L104 148" stroke-dashoffset="340"><animate attributeName="stroke-dashoffset" values="340;0;0;0" keyTimes="0;0.7;0.9;1" dur="3.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;1;0" keyTimes="0;0.7;0.9;1" dur="3.2s" repeatCount="indefinite"/></path><g class="pen"><animateMotion path="M14 150 C30 128 44 170 62 150 S94 128 104 148 L116 104 L128 148 L92 122 L140 122 L104 148" keyPoints="0;1;1" keyTimes="0;0.7;1" calcMode="linear" dur="3.2s" repeatCount="indefinite"/><g transform="rotate(-35)"><path class="tip" d="M0 0 L-3.500 -9 L3.500 -9 Z"/><path d="M-3.500 -9 L-3.500 -44 Q0 -49 3.500 -44 L3.500 -9 Z"/></g></g></svg><em data-ko="꿈을 그리고 있어요">We&rsquo;re drawing our future</em><small data-ko="곧 채워질 이야기">A story coming soon</small></span></span>
                 <span class="member-link is-disabled" aria-disabled="true" title="Coming soon" data-ko="논문">Publications</span>
               </div>
             </li>
@@ -1333,7 +1354,7 @@
               <p class="member-period"><time datetime="2026-11">2026.11</time> ~</p>
               <p class="member-interest"><span data-ko="관심 분야">Interests</span> <em data-ko="핵융합 블랭킷 시스템">Nuclear fusion blanket systems</em></p>
               <div class="member-links">
-                <span class="member-link is-disabled" aria-disabled="true" title="Coming soon">CV</span>
+                <span class="cv-hover" tabindex="0"><span class="member-link is-disabled" aria-disabled="true">CV</span><span class="cv-pop blank" aria-hidden="true"><svg viewBox="0 0 170 200"><g class="ruled"><line x1="12" y1="40" x2="158" y2="40"/><line x1="12" y1="62" x2="120" y2="62"/><line x1="12" y1="84" x2="140" y2="84"/></g><path class="ink" d="M14 150 C30 128 44 170 62 150 S94 128 104 148 L116 104 L128 148 L92 122 L140 122 L104 148" stroke-dashoffset="340"><animate attributeName="stroke-dashoffset" values="340;0;0;0" keyTimes="0;0.7;0.9;1" dur="3.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;1;0" keyTimes="0;0.7;0.9;1" dur="3.2s" repeatCount="indefinite"/></path><g class="pen"><animateMotion path="M14 150 C30 128 44 170 62 150 S94 128 104 148 L116 104 L128 148 L92 122 L140 122 L104 148" keyPoints="0;1;1" keyTimes="0;0.7;1" calcMode="linear" dur="3.2s" repeatCount="indefinite"/><g transform="rotate(-35)"><path class="tip" d="M0 0 L-3.500 -9 L3.500 -9 Z"/><path d="M-3.500 -9 L-3.500 -44 Q0 -49 3.500 -44 L3.500 -9 Z"/></g></g></svg><em data-ko="꿈을 그리고 있어요">We&rsquo;re drawing our future</em><small data-ko="곧 채워질 이야기">A story coming soon</small></span></span>
                 <span class="member-link is-disabled" aria-disabled="true" title="Coming soon" data-ko="논문">Publications</span>
               </div>
             </li>
@@ -3444,6 +3465,14 @@
   Array.prototype.forEach.call(document.querySelectorAll('canvas.pa-canvas'), function (c) { var m = MAKERS[c.getAttribute('data-sim')]; if (m) run(c, m); });
 })();
 
+</script>
+<script>
+  document.querySelectorAll('.cv-hover iframe[data-src]').forEach(function (f) {
+    var host = f.closest('.cv-hover');
+    function load() { if (!f.src) f.src = f.dataset.src; }
+    host.addEventListener('mouseenter', load, { once: true });
+    host.addEventListener('focusin', load, { once: true });
+  });
 </script>
 </body>
 </html>

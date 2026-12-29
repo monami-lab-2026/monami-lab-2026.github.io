@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Heesang Yoo — Curriculum Vitae | MONAMI Lab</title>
+  <meta name="description" content="Curriculum vitae of Heesang Yoo, Assistant Professor, Department of Quantum Systems Engineering, Jeonbuk National University.">
+  <link rel="icon" href="figure/monami-logo-nav.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <script>try { if (window.self !== window.top) document.documentElement.classList.add("embed"); } catch (e) { document.documentElement.classList.add("embed"); }</script>
+  <style>
+    :root {
+      --ink: #1a2230; --soft: #5a6676; --faint: #9aa3ad; --rule: #d9dee4;
+      --navy: #0f1d2e; --accent: #00799a; --chip: #eef3f6;
+      --serif: "Source Serif 4", Charter, "Bitstream Charter", Georgia, "Times New Roman", serif;
+      --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: #e9edf1; color: var(--ink); font: 11pt/1.55 var(--serif); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .bar { max-width: 210mm; margin: 0 auto; padding: 18px 0 12px; display: flex; justify-content: space-between; font: 14px/1 var(--sans); }
+    .bar a, .bar button { color: #3d4b5c; background: #fff; border: 1px solid #cfd7df; border-radius: 999px; padding: 8px 14px; font: inherit; cursor: pointer; }
+    .bar a:hover, .bar button:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .sheet { max-width: 210mm; margin: 0 auto 48px; padding: 20mm 20mm 22mm; background: #fff; box-shadow: 0 2px 18px rgba(15, 29, 46, .12); }
+
+    header { padding-bottom: 14px; border-bottom: 2px solid var(--navy); }
+    header h1 { margin: 0; color: var(--navy); font: 700 26pt/1.1 var(--sans); letter-spacing: .01em; }
+    header h1 span { margin-left: 8px; color: var(--soft); font-size: 14pt; font-weight: 500; letter-spacing: 0; }
+    header .position { margin: 8px 0 0; font: 600 11.5pt/1.4 var(--sans); }
+    header .position span { color: var(--soft); font-weight: 400; }
+    header .contact { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 8px 0 0; padding: 0; list-style: none; color: var(--soft); font: 10pt/1.5 var(--sans); }
+
+    h2 { display: flex; align-items: center; gap: 10px; margin: 24px 0 10px; color: var(--accent); font: 700 9.5pt/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+    h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+    h2 small { color: var(--soft); font-weight: 400; letter-spacing: 0; text-transform: none; font-size: 9pt; }
+
+    ul.interests { margin: 0; padding-left: 18px; }
+    ul.interests li { margin: 3px 0; }
+    ul.interests li::marker { color: var(--accent); }
+
+    .block p, .proj p { margin: 0; }
+    .row { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; margin-top: 11px; }
+    .block > .row:first-child, .proj:first-of-type .row { margin-top: 0; }
+    .row > :first-child { font-weight: 700; }
+    .row .date { flex: none; color: var(--soft); font: 400 10pt/1.4 var(--sans); font-variant-numeric: tabular-nums; }
+    .block .in, .proj .meta { padding-left: 14px; color: var(--soft); }
+    .block > p:not(.in) { color: var(--ink); }
+
+    .proj .meta { font-size: 10.5pt; }
+    .proj.past, .proj.past .meta, .proj.past .date { color: var(--faint); }
+    .proj.past .row > :first-child { font-weight: 600; }
+
+    ol.pubs { margin: 0; padding: 0; list-style: none; }
+    ol.pubs li { display: grid; grid-template-columns: 40px 1fr; margin: 0; padding: 5px 0; line-height: 1.5; font-size: 10.5pt; }
+    ol.pubs li > span:first-child { color: var(--accent); font: 600 9.5pt/1.7 var(--sans); font-variant-numeric: tabular-nums; }
+    .me { font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    .hl { display: inline-block; padding: 0 6px; border-radius: 4px; background: var(--chip); color: var(--accent); font: 600 8.5pt/1.6 var(--sans); white-space: nowrap; }
+
+    ul.plain { margin: 0; padding-left: 0; list-style: none; }
+    ul.plain li { margin: 3px 0; }
+    ul.plain li ul { margin: 2px 0 0; padding-left: 18px; list-style: none; }
+
+    html.embed body { background: #fff; overflow: hidden; }
+    html.embed .bar { display: none; }
+    html.embed .sheet { max-width: none; margin: 0; box-shadow: none; }
+    @media (max-width: 760px) {
+      body { font-size: 10.5pt; }
+      .bar { padding: 14px 14px 10px; }
+      .sheet { padding: 24px 18px 32px; margin-bottom: 0; box-shadow: none; }
+      header h1 { font-size: 22pt; }
+      .row { flex-direction: column; gap: 0; }
+    }
+    @media print {
+      @page {
+        size: A4; margin: 15mm 17mm 17mm;
+        @bottom-left { content: "Heesang Yoo \00B7  Curriculum Vitae"; font: 8.5pt "Pretendard", Arial, sans-serif; color: #8a939d; }
+        @bottom-right { content: counter(page) " / " counter(pages); font: 8.5pt "Pretendard", Arial, sans-serif; color: #8a939d; }
+      }
+      body { background: #fff; }
+      .bar { display: none; }
+      .sheet { max-width: none; margin: 0; padding: 0; box-shadow: none; }
+      a { color: inherit; }
+      .row, .proj, ol.pubs li, .block p { break-inside: avoid; }
+      h2 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="bar" aria-label="CV navigation">
+    <a href="index.html#people">&larr; MONAMI Lab</a>
+    <button type="button" onclick="window.print()">Print / Save as PDF</button>
+  </nav>
+
+  <main class="sheet">
+    <header>
+      <h1>HEESANG YOO <span lang="ko">유희상</span></h1>
+      <p class="position">Assistant Professor, Department of Quantum Systems Engineering<br><span>Jeonbuk National University (JBNU)</span></p>
+      <ul class="contact">
+        <li>54896 Jeonju, Republic of Korea</li>
+        <li><a href="mailto:heesang.yoo@jbnu.ac.kr">heesang.yoo@jbnu.ac.kr</a></li>
+        <li><a href="mailto:yhs0365@gmail.com">yhs0365@gmail.com</a></li>
+        <li><a href="https://monami-lab-2026.github.io/">monami-lab-2026.github.io</a></li>
+      </ul>
+    </header>
+
+    <h2>Research Interests</h2>
+    <ul class="interests">
+      <li>Development of HPC-based High-fidelity Multiphysics Simulation Tool for Nuclear Safety</li>
+      <li>Multiscale &amp; Multiphysics Integrated Reactor Modeling</li>
+      <li>MBSE-driven Analysis of Gen-IV Reactors and SMRs</li>
+      <li>HPC and Digital-twin Applications</li>
+    </ul>
+
+    <h2>Work Experience</h2>
+    <div class="block">
+      <div class="row"><span>Jeonbuk National University (JBNU) &ndash; Jeonju, Republic of Korea</span><span class="date">2026.09 ~ present</span></div>
+      <p>Dept. of Quantum System Engineering</p>
+      <p class="in">Assistant Professor</p>
+
+      <div class="row"><span>CEA Cadarache &ndash; Saint-Paul-lez-Durance, France</span><span class="date">2024.11 ~ 2026.08</span></div>
+      <p class="in">Postdoctoral Researcher</p>
+      <p class="in">CEA/DES/IRESNE/SESI/LEMS (Laboratory for Systems Studies and Modeling)</p>
+      <p class="in">Mentor: Dr. Claire Vaglio-Gaudard</p>
+
+      <div class="row"><span>Seoul National University Energy Policy Center &ndash; Seoul, Republic of Korea</span><span class="date">2024.03 ~ 2024.10</span></div>
+      <p class="in">Assistant Researcher</p>
+      <p class="in">Mentor: Prof. Eung Soo Kim</p>
+    </div>
+
+    <h2>Education</h2>
+    <div class="block">
+      <div class="row"><span>Seoul National University (SNU) &ndash; Seoul, Republic of Korea</span><span class="date plain">Feb, 2024</span></div>
+      <p>Ph.D. in Nuclear Engineering</p>
+      <p class="in">Advisor: Prof. Eung Soo Kim</p>
+      <p class="in">Dissertation: Multiphase ALE-SPH for Versatile Approaches on Highly Viscous Corium Simulation</p>
+
+      <div class="row"><span>Seoul National University (SNU) &ndash; Seoul, Republic of Korea</span><span class="date plain">Feb, 2017</span></div>
+      <p>B.E. in Nuclear Engineering</p>
+      <p class="in">President in Global Outreaching Club in SNU (2015) &ndash; Leadership</p>
+    </div>
+
+    <h2>Honors</h2>
+    <div class="block">
+      <div class="row"><span>Best Paper Award <span style="font-weight:400">(Co-author)</span></span><span class="date plain">2025</span></div>
+      <p>21st International Topical Meeting on Nuclear Reactor Thermal Hydraulics (NURETH-21), Busan, Korea</p>
+      <div class="row"><span>Best Paper Award <span style="font-weight:400">(</span>First Author<span style="font-weight:400">, Presenter)</span></span><span class="date plain">2024</span></div>
+      <p>Transactions of the Korean Nuclear Society (KNS) Spring Meeting, Jeju, Korea</p>
+      <div class="row"><span>Best Paper Award <span style="font-weight:400">(Co-author)</span></span><span class="date plain">2023</span></div>
+      <p>Transactions of the Korean Nuclear Society (KNS) Autumn Meeting, Gyeongju, Korea</p>
+      <div class="row"><span>Best Poster Award <span style="font-weight:400">(</span>First Author<span style="font-weight:400">, Presenter)</span></span><span class="date plain">2018</span></div>
+      <p>Transactions of the Korean Nuclear Society (KNS) Autumn Meeting, Yeosu, Korea</p>
+      <div class="row"><span>Songwon&ndash;Kim Young-Hwan Scholarship</span><span class="date plain">2014&ndash;2018</span></div>
+      <p>Seoul National University, Korea</p>
+    </div>
+
+    <h2>Research Projects</h2>
+    <div class="proj">
+      <div class="row"><span>Gap Analysis and Development Planning of Consensus Standards for Molten Salt Reactors (MSR)</span><span class="date">2026.12 ~ 2027.03</span></div>
+      <p class="meta">[Principal Investigator, Korea Advanced Reactor Industrial Technology Association, Contract Research]</p>
+      <p class="meta">With Kyung Hee University (Nuclear Engineering) and JBNU (Architectural Engineering)</p>
+    </div>
+    <div class="proj">
+      <div class="row"><span>JBNU New Faculty Research Support Program</span><span class="date">2026.09 ~ 2028.08</span></div>
+      <p class="meta">[Principal Investigator, Jeonbuk National University]</p>
+    </div>
+    <div class="proj past">
+      <div class="row"><span>Performance Evaluation of a Floating SMR Power Platform Considering Floating-Body Motion</span><span class="date">2024.03 ~ 2024.09</span></div>
+      <p class="meta">[Participating Researcher, Korea Research Institute of Ships &amp; Ocean Engineering (KRISO); PI: Prof. Eung Soo Kim]</p>
+    </div>
+    <div class="proj past">
+      <div class="row"><span>Development of Key Technologies for Next-Generation Nuclear Severe Accident Simulation Based on High-Performance GPU Computing and Particle Methods</span><span class="date">2021.04 ~ 2024.10</span></div>
+      <p class="meta">[Participating Researcher, Ministry of Science and ICT / NRF; PI: Prof. Eung Soo Kim]</p>
+    </div>
+    <div class="proj past">
+      <div class="row"><span>Development of Severe Accident Phenomena Modules of High Risk Significance for Containment</span><span class="date">2021.04 ~ 2023.12</span></div>
+      <p class="meta">[Participating Researcher, Nuclear Safety and Security Commission; PI: Prof. Hyun Sun Park]</p>
+    </div>
+    <div class="proj past">
+      <div class="row"><span>Development of an SPH-based Computational Method for In-Vessel Corium Behavior</span><span class="date">2019.04 ~ 2021.12</span></div>
+      <p class="meta">[Participating Researcher, Nuclear Safety and Security Commission; PI: Prof. Eung Soo Kim]</p>
+    </div>
+
+    <h2>Journal Publications <small>(<span class="me">underline</span> denotes main author)</small></h2>
+    <ol class="pubs">
+      <li><span>(J18)</span><span><span class="me">Yoo, H. S.</span>, Debove, J., Vaglio-Gaudard, C.*, Velardo, H., Jaboulay, J.-C., &amp; Labit, J.-M. (2026). Characterization of Full-Power Steady-State Conditions and Local Multiphysics Phenomena in CABRI Transients Using APOLLO3&reg;/CATHARE3. <i>Nuclear Science and Engineering</i>. <a href="https://doi.org/10.1080/00295639.2026.2751367">doi:10.1080/00295639.2026.2751367</a></span></li>
+      <li><span>(J17)</span><span>Kim, J.-W., et al. (2026). A coupled EISPH-TLSPH-DM method for hydroelastic fluid-structure interaction with quasi-brittle fracture. <i>Applied Mathematical Modelling</i>, 117275. <span class="hl">(2025-JCR (4.7%))</span></span></li>
+      <li><span>(J16)</span><span>Kim, S. J., Yong, H., <span class="me">Yoo, H. S.</span>, &amp; Park, I. W. (2026). From water to dielectric fluids: Pool boiling research under pressure and subcooling for next-generation cooling. <i>Renewable and Sustainable Energy Reviews</i>, 239, 116852. <span class="hl">(2024-JCR (2.4%, IF: 16.3))</span></span></li>
+      <li><span>(J15)</span><span>Kim, S. J., Song, S., Song, J., Park, I. W., <span class="me">Yoo, H. S.</span>, &amp; Park, H. S. (2026). Effects of surface characteristics of oxidized Zircaloy-4 on pool boiling heat transfer. <i>International Communications in Heat and Mass Transfer</i>, 176, 111277.</span></li>
+      <li><span>(J14)</span><span>Ahn, Y. L., Choi, N. J., <b>Yoo, H. S.</b>, &amp; Kim, E. S. (2026). Dynamic Load Balancing for Multi-GPU Smoothed Particle Hydrodynamics Using Two-Dimensional Staggered Domain Decomposition. <i>Advances in Engineering Software</i>. <span class="hl">(2024-JCR (8.9%))</span></span></li>
+      <li><span>(J13)</span><span>Kim, T. H., <b>Yoo, H. S.</b>, Kim, J. W., &amp; Kim, E. S. (2026). A Steady-State Eulerian Smoothed Particle Hydrodynamics (SPH) Approach for Incompressible Flow and Heat Transfer Using the Semi-Implicit Method for Pressure-Linked Equations (SIMPLE) Algorithm. <i>International Journal for Numerical Methods in Engineering</i>, <i>127</i>(1), e70255.</span></li>
+      <li><span>(J12)</span><span><span class="me">Yoo, H. S.</span>, &amp; Kim, E. S.* (2025). Coupled EISPH&ndash;OSPD framework for modeling hydroelastic response and brittle fracture. <i>Computational Mechanics</i>, 1&ndash;35. <span class="hl">(2024-JCR (11.4%))</span></span></li>
+      <li><span>(J11)</span><span><span class="me">Yoo, H. S.</span> &amp; Kim, E. S.* (2025). Comparative Evaluation of Matrix-Free Implicit Viscosity Solvers for GPU-Accelerated SPH Simulation of Highly Viscous Fluids. <i>Computational Particle Mechanics</i>, 1&ndash;24.</span></li>
+      <li><span>(J10)</span><span>Kim, J. H., <b>Yoo, H. S.</b>, Jo, Y. B., Park, S. S., &amp; Kim, E. S.* (2025). GPU-Parallelized SPH Solver for Accurate Simulation of Shaped Charge Jet Penetration in Concrete Structures. <i>International Journal of Fracture</i>, 249(3), 52.</span></li>
+      <li><span>(J9)</span><span><span class="me">Yoo, H. S.</span> &amp; Kim, E. S.* (2024). Numerical investigation of Spreading Phenomena of Molten Corium using EISPH method. <i>Nuclear Engineering and Technology</i>, 57(4), 103301.</span></li>
+      <li><span>(J8)</span><span>Kim, J., <b>Yoo, H. S.</b>, Jo, Y. B., &amp; Kim, E. S.* (2024). Simulation of Shockwave Propagation Characteristics in Nuclear Reactor Cavity during External Steam Explosion using Unified SPH. <i>Nuclear Engineering and Technology</i>, 57(4), 103274.</span></li>
+      <li><span>(J7)</span><span>Ahn, Y. L., <b>Yoo, H. S.</b>, Choi, N. J., &amp; Kim, E. S.* (2024). Dynamic Load Balancing of Multi-GPU Parallelization for VULCANO VE-U7 Corium Spreading Analysis using SOPHIA. <i>Nuclear Technology</i>, 1&ndash;21.</span></li>
+      <li><span>(J6)</span><span><span class="me">Yoo, H. S.</span>, Jo, Y. B., &amp; Kim, E. S.* (2024). Comparative study of WCSPH, EISPH and Explicit Incompressible-Compressible SPH (EICSPH) for Multi-Phase Flow with High Density Difference. <i>Journal of Computational Physics</i>, 112930. <span class="hl">(2024-JCR (2.5%))</span></span></li>
+      <li><span>(J5)</span><span><span class="me">Yoo, H. S.</span>, Jo, Y. B., Kim, J. W., Kim, E. S.*, &amp; Choi, T. S. (2023). A simple Eulerian&ndash;Lagrangian weakly compressible smoothed particle hydrodynamics method for fluid flow and heat transfer. <i>International Journal for Numerical Methods in Engineering</i>, <i>124</i>(4), 928&ndash;958. <span class="hl">(*Cover)</span></span></li>
+      <li><span>(J4)</span><span>Jo, Y. B., Park, S. H., <b>Yoo, H. S.</b>, &amp; Kim, E. S.* (2022). GPU-based SPH-DEM Method to Examine the Three-Phase Hydrodynamic Interactions between Multiphase Flow and Solid Particles. <i>International Journal of Multiphase Flow</i>, <i>153</i>, 104125.</span></li>
+      <li><span>(J3)</span><span><span class="me">Yoo, H. S.</span>, Choi, H. Y., Kim, T. H., &amp; Kim, E. S.* (2022). Effect of wettability on the water entry of spherical projectiles: Numerical analysis using smoothed particle hydrodynamics. <i>AIP Advances</i>, <i>12</i>(3).</span></li>
+      <li><span>(J2)</span><span>Park, S. H., Jo, Y. B., Ahn, Y., Choi, H. Y., Choi, T. S., Park, S. S., <b>Yoo, H. S.</b>, Kim, J. H. &amp; Kim, E. S.* (2020). Development of multi-GPU&ndash;based smoothed particle hydrodynamics code for nuclear thermal hydraulics and safety: potential and challenges. <i>Frontiers in Energy Research</i>, <i>8</i>, 86.</span></li>
+      <li><span>(J1)</span><span><span class="me">Yoo, H. S.</span>, Yoo, S. H., &amp; Kim, E. S.* (2019). Heat transfer enhancement in dry cask storage for nuclear spent fuel using additive high density inert gas. <i>Annals of Nuclear Energy</i>, <i>132</i>, 108&ndash;118.</span></li>
+    </ol>
+
+    <h2>Conference Presentations</h2>
+    <ol class="pubs">
+      <li><span>(C15)</span><span><span class="me">Yoo, H. S.</span>, Debove, J., Vaglio-Gaudard, C.*, Garcia-Cervantes, E.-Y., Jaboulay, J.-C., &amp; Labit, J.-M. (2026). Multiphysics Coupling of APOLLO3 and CATHARE3 via the C3PO Platform for Analysis of CABRI Power Transients, <i>International Conference on the Physics of Reactors (PHYSOR 2026)</i>, Turin, Italy, April 19&ndash;23, 2026.</span></li>
+      <li><span>(C14)</span><span>Kim, M. H., <b>Yoo, H. S.</b>, &amp; Park, I. W. (2025). Numerical Analysis of Melting and Interfacial Flow in a Direct-Contact Latent Heat Storage System Reflecting the Marangoni Effect, <i>Korean Society for Fluid Machinery (KSFM)</i>, Jeju, Korea, December 4&ndash;5, 2025 (in Korean)</span></li>
+      <li><span>(C13)</span><span>Kim, E. S.*, Ahn, Y., Kim, J.-W., Kim, J. H., Park, J., Jo, Y. B., &amp; <b>Yoo, H. S.</b> (2025). Particle-Based Approaches to Multiphysics Simulation in Nuclear Safety, <i>21st International Topical Meeting on Nuclear Reactor Thermal Hydraulics (NURETH-21)</i>, Busan, Korea, August 31 &ndash; September 5, 2025.</span></li>
+      <li><span>(C12)</span><span>Kim, J. W., <b>Yoo, H. S.</b>, Lee, T. H., Ahn, Y., Kwon, M. C., &amp; Kim, E. S.* (2025). A Smoothed Particle Hydrodynamics Model for Safety Assessment of the Ex-vessel Core Catcher under Reactor Vessel Failure, <i>21st International Topical Meeting on Nuclear Reactor Thermal Hydraulics (NURETH-21)</i>, Busan, Korea, August 31 &ndash; September 5, 2025. <span class="hl">(Best Paper)</span></span></li>
+      <li><span>(C11)</span><span>Kim, J. W., <b>Yoo, H. S.</b>, Lee, T. H., Ahn, Y., Kwon, M. C., &amp; Kim, E. S.* (2024). Numerical Investigation on the Safety Assessment of an Ex-vessel Core Catcher under Large-break Reactor Vessel Failures Using Smoothed Particle Hydrodynamics, <i>The Eleventh Korea-Japan Symposium on Nuclear Thermal Hydraulics and Safety</i>, Seoul, Korea, November 10&ndash;13, 2024</span></li>
+      <li><span>(C10)</span><span><span class="me">Yoo, H. S.</span>, &amp; Kim, E. S.* (2024). Numerical Investigation of Corium Spreading Phenomena using Smoothed Particle Hydrodynamics, <i>Transactions of the Korean Nuclear Society Spring Meeting</i>, Jeju, Korea, May 9&ndash;10, 2024 (in Korean) <span class="hl">(Best Paper)</span></span></li>
+      <li><span>(C9)</span><span>Park, K. J., Kim, T. H., <b>Yoo, H. S.</b>, Jo, Y. B., &amp; Kim, E. S.* (2024). Dynamic Modeling for 20 kWe Heat Pipe Fission Battery with Dual Power Conversion System, <i>Transactions of the Korean Nuclear Society Spring Meeting</i>, Jeju, Korea, May 9&ndash;10, 2024 (in Korean)</span></li>
+      <li><span>(C8)</span><span>Park, K. J., Kim, T. H., <b>Yoo, H. S.</b>, Kim, E. S.*, &amp; Jo, Y. B. (2023). Dynamic Modeling of Free Piston Stirling Generator for Micro Nuclear Reactors, <i>Transactions of the Korean Nuclear Society Autumn Meeting</i>, Gyeongju, Korea, October 25&ndash;27, 2023 (in Korean) <span class="hl">(Best Paper)</span></span></li>
+      <li><span>(C7)</span><span><span class="me">Yoo, H. S.</span>, Jo, Y. B., &amp; Kim, E. S.* (2022). GPU-accelerated Explicit Incompressible-Compressible SPH for multi-phase flow with large density difference, <i>Proceedings of the SPHERIC Workshop</i>, Catania, Italy</span></li>
+      <li><span>(C6)</span><span><span class="me">Yoo, H. S.</span>, &amp; Kim, E. S.* (2021). Development of an Eulerian&ndash;Lagrangian Coupling Method Using SPH, <i>Proceedings of the KSCFE Conference</i>, Seoul National University Siheung Campus, Korea (in Korean)</span></li>
+      <li><span>(C5)</span><span><span class="me">Yoo, H. S.</span>, &amp; Kim, E. S.* (2021). Comparative Analysis of Recent Pressure-Noise Reduction Methods for Free-Surface Flow and Fluid&ndash;Structure Interaction Using SPH, <i>Proceedings of the KSOE Conference</i>, Busan, Korea (in Korean)</span></li>
+      <li><span>(C4)</span><span><span class="me">Yoo, H. S.</span>, Kim, T. H., &amp; Kim, E. S.* (2021). Numerical Simulation on Spreading and Impact Behavior of a Single Droplet Using Smoothed Particle Hydrodynamics, <i>Transactions of the Korean Nuclear Society Virtual Autumn Meeting</i>, October 21&ndash;22, 2021 (in Korean)</span></li>
+      <li><span>(C3)</span><span><span class="me">Yoo, H. S.</span>, Yoo, S. H., &amp; Kim, E. S.* (2018). Heat Transfer Enhancement of Dry Cask Storage System Using Binary Helium and Heavy Inert Gas Mixture, <i>The Eleventh Korea-Japan Symposium on Nuclear Thermal Hydraulics and Safety</i>, Busan, Korea, November 18&ndash;21, 2018</span></li>
+      <li><span>(C2)</span><span><span class="me">Yoo, H. S.</span>, Kim, E. S.*, &amp; Yoo, S. H. (2018). Thermal Performance Enhancement of Dry Cask Storage System Using Helium-Based Binary Gaseous Mixture, <i>Transactions of the Korean Nuclear Society Autumn Meeting</i>, Yeosu, Korea, October 25&ndash;26, 2018 (in Korean) <span class="hl">(Best Poster)</span></span></li>
+      <li><span>(C1)</span><span>Song, M. S., <b>Yoo, H. S.</b>, Kim, J. H., &amp; Kim, E. S.* (2017). The investigation of flow characteristics in 3-pin wire-wrapped fuel bundle using laser-based measurement techniques, <i>17th International Topical Meeting on Nuclear Reactor Thermal Hydraulics (NURETH-17)</i>, Xi&rsquo;an, China, September 3&ndash;8, 2017</span></li>
+    </ol>
+
+    <h2>Professional Service</h2>
+    <ul class="plain">
+      <li>- Technical Review: The Korean Hydrogen &amp; New Energy Society, Korean Nuclear Society, Ocean Engineering, Nuclear Engineering and Technology, Physics of Fluids</li>
+      <li>- Memberships:
+        <ul><li>- Regular Member, Korean Nuclear Society (KNS)</li><li>- Member, SPHERIC International SPH Research Community</li></ul>
+      </li>
+    </ul>
+
+    <h2>Software Development</h2>
+    <ul class="plain">
+      <li>- SOPHIA, a Lagrangian-based CFD code for nuclear thermal-hydraulics and safety application, NEA-1911 (<a href="https://www.oecd-nea.org/tools/abstract/detail/nea-1911/">https://www.oecd-nea.org/tools/abstract/detail/nea-1911/</a>), PI: Kim, E. S.<br>&nbsp;&nbsp;Co-Developers: Jo, Y. B., Park, S. H., Choi, H. Y., Choi, T. S., Park, S. S., <b>Yoo, H. S.</b>, Ahn, Y. L., Kim, J. H., Lee, T. H., Chae, H., Kim, J. W., Park, J. R., Kim, D. H.</li>
+    </ul>
+
+    <h2>Leadership &amp; Extracurricular Activities</h2>
+    <ul class="plain">
+      <li>- President, SNU Global Outreaching &amp; Education Club (2015)<br>&nbsp;&nbsp;Organized academic exchange events and coordinated volunteer programs with international students.</li>
+    </ul>
+
+    <h2>Teaching &amp; Supervision Experience</h2>
+    <ul class="plain">
+      <li>- Undergraduate Thesis Supervision: Tae Hwan Kim (B.S. thesis, 2020) &ndash; awarded Best Thesis Prize</li>
+      <li>- Teaching Assistant
+        <ul><li>- Engineering of Energy Systems (2017)</li><li>- High-Performance Particle Methods for Thermal&ndash;Hydraulic Analysis (2021)</li></ul>
+      </li>
+    </ul>
+  </main>
+</body>
+</html>
